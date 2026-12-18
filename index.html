@@ -158,12 +158,12 @@ function cDRE(v,o){
  const cmvEst=comp!=null?(ei||0)+(comp||0)-(ef||0):null;
  const cmv=o.abs?g('cmv'):o.cmvMeta!=null?o.cmvMeta*R:(has('cmv')?+v.cmv:(cmvEst??0));
  const impCalc=(o.imp||0)*R;const imp=o.abs?o.abs.imp:(!o.model&&v.impostos!=null&&v.impostos!==''?+v.impostos:impCalc);
- const fin=sum(FIN,x=>g(x[0]));const desp=cmo+cmv+fix+vr+fin,ebitda=R-desp-imp-(o.model?0:g('aberto'));
+ const fin=sum(FIN,x=>g(x[0]));const abt=o.model?0:g('aberto');const desp=cmo+cmv+fix+vr+fin+abt,ebitda=R-desp-imp;
  let emp=0,atv=0;
  if(o.abs){emp=o.abs.emp;atv=o.abs.atv}
  else if(!o.model&&o.d){emp=sum(o.d.contratos||[],c=>g('c_'+c.id));atv=sum(o.d.ativos||[],a=>v['a_'+a.id]!=null?+v['a_'+a.id]:(R>0&&a.parcelas?a.total/a.parcelas:0))}
  const div_=o.model?0:g('dividendos'),apo=o.model?0:g('aportes');
- return {v,R,impCalc,ei,ef,compras:comp,cmvEst,aberto:g('aberto'),cmo,cmv,prime:cmo+cmv,imp,fix,var:vr,fin,desp,ebitda,emp,atv,div:div_,apo,ger:ebitda-atv-emp-div_+apo};
+ return {v,R,impCalc,ei,ef,compras:comp,cmvEst,aberto:g('aberto'),cmo,cmv,prime:cmo+cmv,imp,fix,var:vr,fin,abt,desp,ebitda,emp,atv,div:div_,apo,ger:ebitda-atv-emp-div_+apo};
 }
 const cPlan=(st,e,ym)=>cDRE(st.dre[e]?.vals?.[ym]?.plan,{imp:st.config.imposto[e],cmvMeta:st.config.metaCMV[e],d:st.dre[e]});
 const cReal=(st,e,ym)=>{const pe=st.dre[e]?.vals?.[addM(ym,-1)]?.real?.ef;return cDRE(st.dre[e]?.vals?.[ym]?.real,{imp:st.config.imposto[e],d:st.dre[e],eiDef:pe!=null&&pe!==''?+pe:null})};
@@ -586,7 +586,7 @@ function Caixa({st,upd,emps,ask,toast}){
 function linhasDRE(d,consol){
  const it=(k,l,x={})=>({t:'item',k,l,...x});
  return [
-  it('receita','Receitas',{b:1,rec:1}),it('aberto','(−) Valores em Aberto',{ded:1}),
+  it('receita','Receitas',{b:1,rec:1}),
   {t:'head',l:'CMO — Custo de Mão de Obra'},...CMO.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),
   {t:'sum',l:'Total CMO',f:c=>c.cmo,cost:1,b:1},{t:'ratio',l:'% CMO sobre Receita',f:c=>div(c.cmo,c.R),cost:1},{t:'ratio',l:'% CMO sobre Despesas Totais',f:c=>div(c.cmo,c.desp)},
   {t:'head',l:'Estoque e CMV contábil (realizado)'},
@@ -598,8 +598,9 @@ function linhasDRE(d,consol){
   {t:'head',l:'Despesas Fixas'},...FIX.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),{t:'sum',l:'Total Fixas',f:c=>c.fix,cost:1,b:1},
   {t:'head',l:'Despesas Variáveis'},...VAR.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),{t:'sum',l:'Total Variáveis',f:c=>c.var,cost:1,b:1},
   {t:'head',l:'Despesas Financeiras'},...FIN.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),{t:'sum',l:'Total Financeiras',f:c=>c.fin,cost:1,b:1},
-  {t:'sum',l:'Despesas Totais (CMO + CMV + Fixas + Variáveis + Financeiras)',f:c=>c.desp,cost:1,b:1},
-  {t:'total',l:'Resultado Operacional (EBITDA) = Receitas − Valores em Aberto − Impostos − Despesas Totais',f:c=>c.ebitda,good:1},
+  {t:'head',l:'Despesas em Aberto'},it('aberto','Despesas em aberto (não pagas)',{ind:1,cost:1,ded:1}),
+  {t:'sum',l:'Despesas Totais (CMO + CMV + Fixas + Variáveis + Financeiras + Em aberto)',f:c=>c.desp,cost:1,b:1},
+  {t:'total',l:'Resultado Operacional (EBITDA)',f:c=>c.ebitda,good:1},
   {t:'head',l:'Movimentações não operacionais e geração de caixa'},
   it('dividendos','(−) Dividendos',{nop:1}),
   {t:'sum',l:'(−) Empréstimos',f:c=>c.emp,nop:1,b:1},...(consol?[]:d.contratos.map(c=>it('c_'+c.id,c.nome,{ind:1,nop:1}))),
@@ -756,7 +757,7 @@ function DREConsol({st,pdf}){
 const nrm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const FX_ESP=[['TIN','Transf. entrada'],['TOUT','Transf. saída'],['DNO','Desp. não operacional'],['RNO','Rec. não operacional'],['PBA','Pagamentos B&A'],['RBA','Receitas B&A'],['BAB','Baixa em aberto']];
 const FX_IN=new Set(['receita','aportes','RNO','RBA','TIN']);
-const FX_GRUPOS=[{g:'Resultado',items:[['receita','Receitas'],['aberto','Em aberto (deduz do resultado)'],['compras','Compras (CMV)'],['impostos','Impostos']]},{g:'CMO',items:CMO},{g:'Despesas fixas',items:FIX},{g:'Despesas variáveis',items:VAR},{g:'Despesas financeiras',items:FIN},
+const FX_GRUPOS=[{g:'Resultado',items:[['receita','Receitas'],['compras','Compras (CMV)'],['impostos','Impostos']]},{g:'CMO',items:CMO},{g:'Despesas fixas',items:FIX},{g:'Despesas variáveis',items:VAR},{g:'Despesas financeiras',items:FIN},{g:'Despesas em aberto',items:[['aberto','Despesas em aberto (não pagas)']]},
  {g:'Não operacionais (DRE)',items:[['dividendos','Dividendos'],['emprestimos','Empréstimos'],['ativos','Ativos / Investimentos'],['aportes','Aportes e novos empréstimos']]},{g:'Indicadores (fora do resultado)',items:[...FX_ESP,['ign','Ignorar']]}];
 const FX_LABEL=Object.fromEntries(FX_GRUPOS.flatMap(g=>g.items));
 const DEPARA_PADRAO={credito:'receita',debito:'receita',pix:'receita',dinheiro:'receita','receita nao identificada':'receita','custo dos produtos':'compras','custo embalagem':'compras',consumiveis:'consumiveis',salario:'salarios',salarios:'salarios','encargos trabalhistas':'encargos',encargos:'encargos',extra:'extras',extras:'extras','horas extras':'horasExtras','custo extra':'custoExtra','comissao (10%)':'comissao',comissao:'comissao','vale transporte':'transporte',ferias:'ferias','13o salario':'decimo','13 salario':'decimo','decimo terceiro':'decimo',rescisao:'turnover',uniforme:'uniforme','custo gestao':'gestao',gestao:'gestao',contabilidade:'contab',aluguel:'aluguel','custo compartilhado':'compartilhado',internet:'internet','locacao de equipamentos':'cameras',sistema:'sistemas',sistemas:'sistemas','mensalidade bancaria':'bancaria','em aberto':'aberto','valores em aberto':'aberto','valor em aberto':'aberto','baixa em aberto':'BAB','baixa de em aberto':'BAB','pagamento em aberto':'BAB','pagamentos em aberto':'BAB','quitacao em aberto':'BAB',seguro:'seguro',seguros:'seguro','despesa financeira':'despFin','desp nao identificada':'naoIdent','desp. nao identificada':'naoIdent','despesa nao identificada':'naoIdent','despesas nao identificadas':'naoIdent','despesas financeiras':'despFin','apoios e convenios':'apoios',agua:'agua',energia:'energia',gas:'gas',logistica:'motoboy',motoboy:'motoboy',manutencao:'manutencao','despesa artistas':'atracoes',atracoes:'atracoes',marketing:'marketing',comercial:'marketing',impostos:'impostos',dividendos:'dividendos',aportes:'aportes','transf entrada':'TIN','transf. entrada':'TIN','transf saida':'TOUT','transf. saida':'TOUT','desp nao operacional':'DNO','desp. nao operacional':'DNO','despesa nao operacional':'DNO','rec nao operacional':'RNO','rec. nao operacional':'RNO','receita nao operacional':'RNO'};
@@ -842,8 +843,8 @@ function FxImport({st,upd,emp0,onClose,toast,ask}){
   </div></Modal>;
 }
 function abertoHist(fx,e,dp){let saldo=0;const out=[];for(const ym of Object.keys(fx[e]||{}).sort()){const R=fxCalc([{e,rows:fx[e][ym].rows}],dp);const ab=R.aberto||0,bx=R.t.BAB||0;const ini=saldo;saldo=ini+ab-bx;out.push({ym,ini,ab,bx,fim:saldo,exc:bx>ini+ab+0.01})}return out}
-const FX_LINHAS=[{h:'Receitas'},{k:'receita',l:'Receitas',b:1},{k:'aberto',l:'(−) Em aberto'},{h:'CMV'},{k:'compras',l:'Compras (custo dos produtos)'},{h:'CMO'},...CMO.map(([k,l])=>({k,l,ind:1})),{s:'cmo',l:'Total CMO',b:1},{k:'impostos',l:'Impostos'},
- {h:'Despesas fixas'},...FIX.map(([k,l])=>({k,l,ind:1})),{s:'fix',l:'Total fixas',b:1},{h:'Despesas variáveis'},...VAR.map(([k,l])=>({k,l,ind:1})),{s:'var',l:'Total variáveis',b:1},{h:'Despesas financeiras'},...FIN.map(([k,l])=>({k,l,ind:1})),{s:'fin',l:'Total financeiras',b:1},
+const FX_LINHAS=[{h:'Receitas'},{k:'receita',l:'Receitas',b:1},{h:'CMV'},{k:'compras',l:'Compras (custo dos produtos)'},{h:'CMO'},...CMO.map(([k,l])=>({k,l,ind:1})),{s:'cmo',l:'Total CMO',b:1},{k:'impostos',l:'Impostos'},
+ {h:'Despesas fixas'},...FIX.map(([k,l])=>({k,l,ind:1})),{s:'fix',l:'Total fixas',b:1},{h:'Despesas variáveis'},...VAR.map(([k,l])=>({k,l,ind:1})),{s:'var',l:'Total variáveis',b:1},{h:'Despesas financeiras'},...FIN.map(([k,l])=>({k,l,ind:1})),{s:'fin',l:'Total financeiras',b:1},{h:'Despesas em aberto'},{k:'aberto',l:'Despesas em aberto (não pagas)',ind:1},
  {s:'saidasOp',l:'Saídas operacionais',b:1},{s:'resOp',l:'Resultado operacional de caixa',tot:1},{h:'Não operacionais (entram no DRE)'},{k:'dividendos',l:'(−) Dividendos'},{k:'emprestimos',l:'(−) Empréstimos'},{k:'ativos',l:'(−) Ativos / Investimentos'},{k:'aportes',l:'(+) Aportes e novos empréstimos'},{s:'ger',l:'Geração de caixa',tot:1}];
 function FxComparar({st,emps,dp,mesesDisp,pdf,toast}){
  const fx=st.fluxo||{};const grupo=emps.length>1;const e1=grupo?null:emps[0];
@@ -923,7 +924,7 @@ function Fluxo({st,upd,emps,filtro,ask,toast,pdf}){
  const compRows=baList.filter(b=>b.pag||b.rec||b.cc).map(b=>({k:b.e+b.h,nome:`Compensação ${casaNome(b.h)} x ${EMAP[b.e].nome}`,in:b.pag,out:b.rec+b.cc}));
  const gerarPDF=()=>{const B=c=>({content:c,styles:{fontStyle:'bold'}});const nomeV=grupo?'Grupo B&A ('+lists.map(l=>EMAP[l.e].curto).join(', ')+')':EMAP[e1].nome;
   const corpoDRE=FX_LINHAS.filter(r=>r.h||r.s||(R.n[r.k]||0)>0||r.b).map(r=>{if(r.h)return [{content:r.h,colSpan:4,styles:{fontStyle:'bold',fillColor:[243,241,237],halign:'left'}}];const v=r.s?R[r.s]:(R.t[r.k]||0);const c=[(r.ind?'    ':'')+r.l,brl(v),pct(pct_(v)),r.k?nf(R.n[r.k]||0):''];return r.b||r.tot?c.map(B):c});
-  const ind=[['Em aberto do mês (deduz do resultado)',brl(R.aberto||0)],['Baixa em aberto',brl(R.t.BAB||0)],['Transf. entrada',brl(R.t.TIN||0)],['Transf. saída',brl(R.t.TOUT||0)],[B('Diferença das transferências'),B(difOk?'Conferem':brl(R.difTransf))],['Desp. não operacional',brl(R.t.DNO||0)],['Rec. não operacional',brl(R.t.RNO||0)],[B('Saldo não operacional'),B(brl((R.t.RNO||0)-(R.t.DNO||0)))],['Pagamentos B&A',brl(R.t.PBA||0)],['Receitas B&A',brl(R.t.RBA||0)]];
+  const ind=[['Despesas em aberto do mês (já no resultado)',brl(R.aberto||0)],['Baixa em aberto',brl(R.t.BAB||0)],['Transf. entrada',brl(R.t.TIN||0)],['Transf. saída',brl(R.t.TOUT||0)],[B('Diferença das transferências'),B(difOk?'Conferem':brl(R.difTransf))],['Desp. não operacional',brl(R.t.DNO||0)],['Rec. não operacional',brl(R.t.RNO||0)],[B('Saldo não operacional'),B(brl((R.t.RNO||0)-(R.t.DNO||0)))],['Pagamentos B&A',brl(R.t.PBA||0)],['Receitas B&A',brl(R.t.RBA||0)]];
   const ba=baList.map(b=>[EMAP[b.e].nome,casaNome(b.h),brl(b.pag),brl(b.rec),brl(b.cc),B(brl(b.saldo))]);
   const contas=Object.entries(R.contas).sort((a,b)=>b[1].in+b[1].out-a[1].in-a[1].out).map(([c,v])=>[c,brl(v.in),brl(v.out),brl(v.in-v.out)]);
   const tc=Object.values(R.contas);contas.push([B('Total contas'),B(brl(sum(tc,v=>v.in))),B(brl(sum(tc,v=>v.out))),B(brl(sum(tc,v=>v.in-v.out)))]);
@@ -966,7 +967,7 @@ function Fluxo({st,upd,emps,filtro,ask,toast,pdf}){
      <table className="t"><tbody>
       {[['TIN','Transf. entrada'],['TOUT','Transf. saída']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(R.t[k]||0)}</td></tr>)}
       <tr className={difOk?'':'negb'}><td className="l b">Diferença das transferências</td><td className={`b ${difOk?'pos':'neg'}`}>{difOk?<span className="inline-flex items-center gap-1"><Ic n="CheckCircle2" s={14}/>Conferem</span>:brl(R.difTransf)}</td></tr>
-      {[['aberto','Em aberto do mês (deduz do resultado)'],['BAB','Baixa em aberto (pagamento de meses anteriores)']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(k==='aberto'?R.aberto:(R.t.BAB||0))}</td></tr>)}
+      {[['aberto','Despesas em aberto do mês (já no resultado)'],['BAB','Baixa em aberto (pagamento de meses anteriores)']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(k==='aberto'?R.aberto:(R.t.BAB||0))}</td></tr>)}
       {[['DNO','Desp. não operacional'],['RNO','Rec. não operacional']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(R.t[k]||0)}</td></tr>)}
       <tr><td className="l b">Saldo não operacional</td><td className={`b ${cor((R.t.RNO||0)-(R.t.DNO||0),true)}`}>{brl((R.t.RNO||0)-(R.t.DNO||0))}</td></tr>
       {[['PBA','Pagamentos B&A'],['RBA','Receitas B&A']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(R.t[k]||0)}</td></tr>)}
