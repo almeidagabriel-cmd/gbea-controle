@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controle Executivo & Financeiro — Grupo B&A</title>
+<script src="https://cdn.tailwindcss.com/3.4.5"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pn:light-dark(#ffffff,#211e1b);--pn2:light-dark(#f3f1ed,#2a2622);--ink:light-dark(#151311,#f0ece6);--mu:light-dark(#615b54,#a8a096);--ln:light-dark(#d9d4cc,#3a342e);--acc:light-dark(#c8371e,#e5563b);--pos:light-dark(#17703a,#5ccb88);--neg:light-dark(#c42b1c,#ff7a6b);--posb:light-dark(#e2f2e7,#15301f);--negb:light-dark(#fbe1dd,#3f1a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.pn{background:var(--pn);border:1px solid var(--ln)}.mu{color:var(--mu)}.pos{color:var(--pos)}.neg{color:var(--neg)}.negb{background:var(--negb)!important}.posb{background:var(--posb)}.acc{color:var(--acc)}
+.scroll{overflow-x:auto}h1,h2,h3{line-height:1.1}
+table.t{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;font-variant-numeric:tabular-nums}.t th,.t td{border-bottom:1px solid var(--ln);padding:4px 8px;white-space:nowrap;text-align:right}.t th{font-weight:600;color:var(--mu);background:var(--pn2)}.t .l{text-align:left}.t .stk{position:sticky;left:0;background:var(--pn);z-index:1;text-align:left;border-right:1px solid var(--ln)}.t th.stk{background:var(--pn2)}.t tr.hd td{background:var(--pn2);font-weight:700;text-align:left}.t tr.tt td{font-weight:700;border-top:2px solid var(--ink)}.t td.b{font-weight:700}.t tr.hl td{background:var(--pn2)}.t .sep{border-left:1px solid var(--ln)}.t .tcol{background:light-dark(#fbebe5,#3a2019)!important;font-weight:700}.t th.tcol{color:var(--acc)}
+.nin{background:transparent;border:1px solid transparent;border-radius:4px;padding:2px 5px;text-align:right;font:inherit;color:inherit;width:100%;font-variant-numeric:tabular-nums}.nin:hover{border-color:var(--ln)}.nin:focus{outline:2px solid var(--acc);background:var(--pn)}.nin::placeholder{color:var(--mu);opacity:.6}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:6px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.sm{min-height:30px;padding:0 8px;font-size:12px}.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tab:focus-visible,select:focus-visible,.fld:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select,.fld{min-height:38px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:6px;padding:0 10px;font:inherit;font-size:14px}
+@media(max-width:700px){.nin,select,.fld{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.lg{min-height:100vh;display:grid;place-items:center;padding:20px}.lg form{width:100%;max-width:380px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:28px;display:grid;gap:14px}
+.lg h1{font-size:26px;font-weight:800;margin:0}.lg p{margin:0}.lg label{display:grid;gap:4px;font-size:13px;color:var(--mu)}.lg input{min-height:44px;border:1px solid var(--ln);border-radius:6px;padding:0 12px;font:inherit;font-size:16px;background:var(--pn);color:var(--ink)}
+.lg button{min-height:44px;border:0;border-radius:6px;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.lg .lk{background:none;color:var(--mu);font-size:13px;min-height:auto;text-decoration:underline;font-weight:400}.lg .er{color:var(--neg);font-size:14px}.lg .ok{color:var(--pos);font-size:14px}
+</style>
+</head>
+<body>
+<div id="root"><div style="padding:48px 20px;max-width:1240px;margin:auto"><h1 style="font-size:36px;font-weight:800;margin:0 0 8px">Controle Executivo &amp; Financeiro — Grupo B&amp;A</h1><p class="mu" id="boot">Carregando o painel…</p></div></div>
+
+<script>window.addEventListener('error',function(e){var b=document.getElementById('boot');if(b)b.textContent='Não foi possível carregar o painel: '+(e.message||'erro de script')+'. Recarregue a página.'});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js"></script>
+<script>window.react=window.React;</script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.263.1/dist/umd/lucide-react.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/plain" id="app-src">
+const {useState,useEffect,useMemo,useRef,useCallback,Fragment}=React;
+const RC=window.Recharts||{};
+const {ResponsiveContainer,BarChart,Bar,XAxis,YAxis,Tooltip,Legend,CartesianGrid,LineChart,Line,ReferenceLine,Cell}=RC;
+const HAS_RC=!!RC.ResponsiveContainer;
+const KEY='gba-controle-v1';
+
+/* ---------- Cadastro ---------- */
+const EMPRESAS=[
+ {id:'conego',nome:'Casa Cônego',curto:'Cônego',tipo:'Restaurante e Padaria',cor:'#c8371e'},
+ {id:'serra',nome:'Serra Carioca',curto:'Serra',tipo:'Casa da Serra · Cervejaria e Taproom',cor:'#d1901c'},
+ {id:'feitoria',nome:'Feitoria',curto:'Feitoria',tipo:'Restaurante',cor:'#2f6db5'},
+ {id:'sava',nome:'Savá Padaria',curto:'Savá',tipo:'Padaria e Confeitaria',cor:'#8b5a3a'},
+ {id:'rua',nome:'Rua Burguer',curto:'Rua',tipo:'Hamburgueria / Pizzaria',cor:'#169c85'},
+ {id:'cd',nome:'CD Padaria',curto:'CD',tipo:'Centro de Distribuição / Produção',cor:'#6a5bb0'},
+];
+const EIDS=EMPRESAS.map(e=>e.id);
+const EMAP=Object.fromEntries(EMPRESAS.map(e=>[e.id,e]));
+const VOLDEF={baguete:'Baguete (und)',pao:'Pão Francês (kg)',expresso:'Expresso (und)',pizza:'Pizza (und)',sobremesa:'Sobremesa (und)',burguer:'Burguer (und)',combos:'Combos (und)',auto:'Autosserviço (%)',hop:'Hop Lager (L)',leve:'Leve (L)'};
+const VOL={conego:['baguete','pao','expresso'],sava:['baguete','pao','expresso'],cd:['baguete','pao','expresso'],rua:['pizza','burguer','combos','auto'],feitoria:['pizza','sobremesa','expresso'],serra:['hop','leve']};
+const CMO=[['salarios','Salários'],['encargos','Encargos'],['decimo','13º Salário'],['ferias','Férias'],['comissao','Comissão'],['transporte','Aux. Transporte'],['extras','Extras'],['horasExtras','Horas Extras'],['custoExtra','Custo Extra'],['uniforme','Uniforme / ASO / Alimentação'],['turnover','Turnovers (Rescisões)']];
+const FIX=[['aluguel','Aluguel'],['compartilhado','Custo Compartilhado'],['gestao','Gestão'],['contab','Contabilidade'],['internet','Internet'],['cameras','Locação de Equipamentos'],['sistemas','Sistemas'],['bancaria','Mensalidade Bancária'],['seguro','Seguro'],['apoios','Apoios e Convênios']];
+const VAR=[['agua','Água'],['energia','Energia'],['gas','Gás'],['motoboy','Motoboy'],['taxas','Taxas de Cartão / App'],['consumiveis','Consumíveis'],['manutencao','Manutenção'],['atracoes','Atrações'],['marketing','Comercial'],['naoIdent','Desp. Não Identificada'],['outrosF','Outros']];
+const FIN=[['despFin','Despesas Financeiras']];
+const OPK=[...CMO,...FIX,...VAR,...FIN].map(x=>x[0]);
+const IDEAL={seguro:0,despFin:0,naoIdent:0,salarios:.13,encargos:.045,decimo:0,ferias:0,horasExtras:0,custoExtra:0,compartilhado:0,bancaria:0,apoios:0,comissao:.025,transporte:.012,extras:.012,uniforme:.01,turnover:.006,aluguel:.055,gestao:.03,contab:.008,internet:.003,cameras:.002,sistemas:.006,marketing:.015,outrosF:.006,agua:.008,energia:.028,gas:.01,motoboy:.008,taxas:.028,consumiveis:.014,manutencao:.009,atracoes:0};
+const IDEAL_OV={rua:{motoboy:.035,taxas:.045},serra:{atracoes:.05,energia:.04},feitoria:{atracoes:.015},conego:{atracoes:.008},cd:{comissao:0,motoboy:.02,taxas:.005,marketing:.002,aluguel:.04},sava:{gas:.015}};
+const idealFor=e=>({...IDEAL,...(IDEAL_OV[e]||{})});
+const baseConfig=()=>({limitePct:{conego:.2,serra:.2,feitoria:.2,sava:.2,rua:.2,cd:.5},metaCMV:{conego:.32,serra:.28,feitoria:.30,sava:.35,rua:.33,cd:.50},imposto:{conego:.1027,serra:.085,feitoria:.1027,sava:.06,rua:.077,cd:.06}});
+
+/* ---------- Utilidades ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const difD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const wdi=s=>(pd(s).getDay()+6)%7;
+const diasMes=ym=>{const[y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();return Array.from({length:n},(_,i)=>`${ym}-${pad(i+1)}`)};
+const addM=(ym,n)=>{const[y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+n,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const nomeMes=ym=>{const[y,m]=ym.split('-');return `${MESES[+m-1]} ${y}`};
+const mesCurto=ym=>{const[y,m]=ym.split('-');return `${MESES[+m-1].slice(0,3)}/${y}`};
+const fd=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}`:'';
+const fdl=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}/${s.slice(0,4)}`:'';
+const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const semMes=s=>{const d=pd(s);const off=(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7;return Math.floor((d.getDate()-1+off)/7)+1};
+const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
+const div=(a,b)=>b?a/b:null;
+const ok=v=>v!=null&&isFinite(v);
+const brl=(v,d=2)=>!ok(v)?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:d,maximumFractionDigits:d});
+const brl0=v=>brl(v,0);
+const kbrl=v=>!ok(v)?'':Math.abs(v)>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':Math.abs(v)>=1e3?'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':'R$ '+Math.round(v);
+const pct=(v,d=1)=>!ok(v)?'—':(v*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const spct=(v,d=1)=>!ok(v)?'—':(v>0?'+':'')+pct(v,d);
+const nf=(v,d=0)=>!ok(v)?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:d});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const hoje=()=>ds(new Date());
+const parseNum=s=>{if(typeof s==='number')return s;if(s==null)return null;s=String(s).trim().replace(/[R$\s%]/g,'');if(!s||s==='-')return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=Number(s);return isFinite(v)?v:null};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+/* ---------- Modelo de dados ---------- */
+const novoMes=()=>({variacao:{geral:0,por:{}},dias:{},aa:{}});
+const getDia=(st,d,e)=>st.meses[d.slice(0,7)]?.dias?.[d]?.[e];
+const ensureDia=(s,d,e)=>{const ym=d.slice(0,7);const m=s.meses[ym]||(s.meses[ym]=novoMes());const dd=m.dias[d]||(m.dias[d]={});return dd[e]||(dd[e]={prev:null,real:null})};
+const genDatas=(data,step)=>{const r=[];for(let n=0;n<=45;n+=step)r.push(addD(data,n));if(r[r.length-1]!==addD(data,45))r.push(addD(data,45));return r};
+const segunda=s=>addD(s,-wdi(s));
+const semAnterior=()=>addD(segunda(hoje()),-7);
+function criarSemana(s,ni){const ant=[...s.semanas].filter(x=>x.inicio<ni).sort((a,b)=>a.inicio<b.inicio?-1:1).pop();const d={};for(const e of EIDS){d[e]={estIni:ant?.dados?.[e]?.estFinal??null,fatPrev:sumDaily(s,ni,e,'prev'),fatReal:sumDaily(s,ni,e,'real')}}s.semanas.push({inicio:ni,dados:d});return ant}
+const semanasOrd=st=>[...st.semanas].sort((a,b)=>a.inicio<b.inicio?-1:1);
+const snapsOrd=st=>[...(st.ff?.snaps||[])].sort((a,b)=>a.data<b.data?-1:1);
+
+function gerarPrev(s,ym,geral,por,emps){
+ if(!s.meses[ym])s.meses[ym]=novoMes();
+ const hist=[addM(ym,-1),addM(ym,-2)];
+ for(const e of emps){
+  const v=por?.[e]!=null?por[e]:geral;
+  const acc=Array.from({length:7},()=>[0,0]);
+  for(const h of hist)for(const d of diasMes(h)){const x=getDia(s,d,e);const val=x?.real??x?.prev;if(val>0){acc[wdi(d)][0]+=val;acc[wdi(d)][1]++}}
+  for(const d of diasMes(ym)){const a=acc[wdi(d)];if(!a[1])continue;ensureDia(s,d,e).prev=Math.round(a[0]/a[1]*(1+v))}
+ }
+ s.meses[ym].variacao={geral,por:{...(por||{})}};
+}
+function resumoMes(mes,e,ym){
+ let orig=0,real=0,rest=0,prevL=0,nReal=0;
+ for(const d of diasMes(ym)){const x=mes?.dias?.[d]?.[e];const p=+x?.prev||0;orig+=p;if(x?.real!=null){real+=+x.real;prevL+=p;nReal++}else rest+=p}
+ const proj=real+rest,aa=mes?.aa?.[e];
+ return {orig,real,rest,proj,prevL,nReal,vsOrig:orig?proj/orig-1:null,desvio:prevL?real/prevL-1:null,aa:aa??null,yoy:aa?proj/aa-1:null};
+}
+const somaRes=rs=>{const t={};for(const k of ['orig','real','rest','proj','prevL','nReal'])t[k]=sum(rs,r=>r[k]);const aas=rs.filter(r=>r.aa!=null);t.aa=aas.length?sum(aas,r=>r.aa):null;t.vsOrig=t.orig?t.proj/t.orig-1:null;t.desvio=t.prevL?t.real/t.prevL-1:null;t.yoy=t.aa?t.proj/t.aa-1:null;return t};
+
+const SEMK=['fatPrev','fatReal','compras','estIni','estFinal','delivery','extra','atend','descontos','atracoes','couvert','conta'];
+function calcSem(x,xp,lp,meta){
+ x=x||{};const g=k=>+x[k]||0;const fr=g('fatReal');
+ const lim=lp*fr,limPrev=xp&&xp.fatReal!=null?lp*(+xp.fatReal||0):null;
+ const cmvR=g('estIni')+g('compras')-g('estFinal');
+ const ref=limPrev??lim;
+ return {fp:x.fatPrev??null,fr,varFat:x.fatPrev?fr/x.fatPrev-1:null,lim,limPrev,compras:g('compras'),varLim:limPrev?g('compras')/limPrev-1:null,
+  cmvCaixa:div(g('compras'),fr),cmvContabil:fr&&(x.estFinal!=null)?cmvR/fr:null,cmvR,meta,delivP:div(g('delivery'),fr),extraP:div(g('extra'),fr),
+  ticket:div(fr,g('atend')),descP:div(g('descontos'),fr),saldoCouv:g('couvert')-g('atracoes'),estourou:ref>0&&g('compras')>ref,ref};
+}
+function calcSemG(sem,semP,emps,cfg){
+ const sx={};for(const k of SEMK)sx[k]=sum(emps,e=>sem?.dados?.[e]?.[k]);
+ const per=emps.map(e=>calcSem(sem?.dados?.[e],semP?.dados?.[e],cfg.limitePct[e]??.2,cfg.metaCMV[e]));
+ const r=calcSem(sx,null,0,0);
+ r.lim=sum(per,p=>p.lim);r.limPrev=semP?sum(per,p=>p.limPrev):null;r.varLim=r.limPrev?r.compras/r.limPrev-1:null;
+ r.meta=div(sum(emps,e=>(cfg.metaCMV[e]||0)*(+sem?.dados?.[e]?.fatReal||0)),r.fr);r.ref=r.limPrev??r.lim;r.estourou=r.ref>0&&r.compras>r.ref;
+ r.cmvContabil=r.fr?r.cmvR/r.fr:null;return r;
+}
+function sumDaily(st,inicio,e,f){let t=0,n=0;for(let i=0;i<7;i++){const v=getDia(st,addD(inicio,i),e)?.[f];if(v!=null){t+=+v;n++}}return n?Math.round(t*100)/100:null}
+
+function cDRE(v,o){
+ v=v||{};const g=k=>+v[k]||0;const R=g('receita');
+ const cmo=sum(CMO,x=>g(x[0])),fix=sum(FIX,x=>g(x[0])),vr=sum(VAR,x=>g(x[0]));
+ const has=k=>v[k]!=null&&v[k]!=='';
+ const ei=has('ei')?+v.ei:(o.eiDef??null),ef=has('ef')?+v.ef:null,comp=has('compras')?+v.compras:null;
+ const cmvEst=comp!=null?(ei||0)+(comp||0)-(ef||0):null;
+ const cmv=o.abs?g('cmv'):o.cmvMeta!=null?o.cmvMeta*R:(has('cmv')?+v.cmv:(cmvEst??0));
+ const impCalc=(o.imp||0)*R;const imp=o.abs?o.abs.imp:(!o.model&&v.impostos!=null&&v.impostos!==''?+v.impostos:impCalc);
+ const fin=sum(FIN,x=>g(x[0]));const desp=cmo+cmv+fix+vr+fin,ebitda=R-desp-imp-(o.model?0:g('aberto'));
+ let emp=0,atv=0;
+ if(o.abs){emp=o.abs.emp;atv=o.abs.atv}
+ else if(!o.model&&o.d){emp=sum(o.d.contratos||[],c=>g('c_'+c.id));atv=sum(o.d.ativos||[],a=>v['a_'+a.id]!=null?+v['a_'+a.id]:(R>0&&a.parcelas?a.total/a.parcelas:0))}
+ const div_=o.model?0:g('dividendos'),apo=o.model?0:g('aportes');
+ return {v,R,impCalc,ei,ef,compras:comp,cmvEst,aberto:g('aberto'),cmo,cmv,prime:cmo+cmv,imp,fix,var:vr,fin,desp,ebitda,emp,atv,div:div_,apo,ger:ebitda-atv-emp-div_+apo};
+}
+const cPlan=(st,e,ym)=>cDRE(st.dre[e]?.vals?.[ym]?.plan,{imp:st.config.imposto[e],cmvMeta:st.config.metaCMV[e],d:st.dre[e]});
+const cReal=(st,e,ym)=>{const pe=st.dre[e]?.vals?.[addM(ym,-1)]?.real?.ef;return cDRE(st.dre[e]?.vals?.[ym]?.real,{imp:st.config.imposto[e],d:st.dre[e],eiDef:pe!=null&&pe!==''?+pe:null})};
+function lastClosed(st,e){const d=st.dre[e];if(!d)return null;const ms=(d.meses||[]).filter(ym=>+d.vals?.[ym]?.real?.receita>0).sort();const ym=ms[ms.length-1];return ym?{ym,p:cPlan(st,e,ym),r:cReal(st,e,ym)}:null}
+
+function pickMes(st){
+ const ks=Object.keys(st.meses).sort();const h=hoje().slice(0,7);
+ const temReal=ym=>Object.values(st.meses[ym]?.dias||{}).some(dd=>Object.values(dd).some(x=>x?.real!=null));
+ if(st.meses[h]&&temReal(h))return h;
+ const r=ks.filter(temReal);return r[r.length-1]||(st.meses[h]?h:ks[ks.length-1])||h;
+}
+function ffSerie(snap,emps){
+ const ds_=[...(snap?.datas||[])].sort();
+ return ds_.map(d=>{const row={d};let t=0,n=0;for(const e of emps){const v=snap.saldos?.[e]?.[d];if(v!=null){row[e]=+v;t+=+v;n++}else row[e]=null}row.cons=n?t:null;return row});
+}
+function alertas(st,emps){
+ const out=[];const sems=semanasOrd(st);const s=sems[sems.length-1],sp=sems[sems.length-2];
+ for(const e of emps){const c=calcSem(s?.dados?.[e],sp?.dados?.[e],st.config.limitePct[e]??.2,st.config.metaCMV[e]);const n=EMAP[e].nome;
+  if(c.estourou)out.push({t:'compra',e,txt:`${n}: compras de ${brl0(c.compras)} acima do limite de ${brl0(c.ref)} (${spct(c.compras/c.ref-1)})`});
+  if(ok(c.cmvContabil)&&c.cmvContabil>c.meta)out.push({t:'cmv',e,txt:`${n}: CMV contábil de ${pct(c.cmvContabil)} acima da meta de ${pct(c.meta)}`});}
+ const snap=snapsOrd(st).slice(-1)[0];
+ if(snap){const ser=ffSerie(snap,EIDS);const lista=[...emps.map(e=>[e,EMAP[e].nome])];if(emps.length>1)lista.unshift(['cons','Grupo consolidado']);
+  for(const [k,n] of lista){const neg=ser.filter(r=>r[k]!=null&&r[k]<0);if(neg.length){const mn=neg.reduce((a,b)=>b[k]<a[k]?b:a);out.push({t:'caixa',e:k,txt:`${n}: caixa negativo a partir de ${fdl(neg[0].d)} (mínimo ${brl0(mn[k])} em ${fd(mn.d)})`})}}}
+ return out;
+}
+
+/* ---------- Dados de exemplo ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PERFIL={conego:{base:9000,mult:[.75,.8,.85,.95,1.25,1.45,1.2]},serra:{base:10500,mult:[.4,.5,.7,.9,1.5,1.9,1.4]},feitoria:{base:8200,mult:[.6,.75,.85,.95,1.3,1.5,1.3]},sava:{base:5400,mult:[.95,.95,.95,1,1.05,1.25,1.15]},rua:{base:6800,mult:[.7,.75,.8,.95,1.35,1.5,1.3]},cd:{base:5800,mult:[1.1,1.1,1.1,1.1,1.2,.9,.4]}};
+const CONTR={conego:[['cef','CEF',18400],['sicredi','Sicredi',9600]],serra:[['bradesco','Bradesco',22500],['br4','BR4',12800]],feitoria:[['agerio','Agerio',8300],['sicredi','Sicredi',6100]],sava:[['cef','CEF',5200]],rua:[['br4','BR4',7400]],cd:[['agerio','Agerio',10200],['bradesco','Bradesco',4100]]};
+const ATIV={conego:[['forno','Forno de lastro',42000,12,5],['reforma','Reforma do salão',96000,16,3]],serra:[['tanques','Tanques de fermentação',180000,20,7]],feitoria:[['camara','Câmara fria',50400,12,4]],sava:[['vitrine','Vitrine refrigerada',25200,12,6]],rua:[['fornopz','Forno de pizza',45600,12,8]],cd:[['masseira','Masseira',34800,12,2],['divisora','Divisora',21600,12,2]]};
+function gerarExemplo(){
+ const r=rng(20261214),R=Math.round;
+ const st={v:1,exemplo:true,config:baseConfig(),meses:{},semanas:[],ff:{snaps:[]},dre:{}};
+ const season={'2026-09':.97,'2026-10':1,'2026-11':1.04,'2026-12':1.16};
+ for(const ym of ['2026-09','2026-10','2026-11']){const m=novoMes();m.variacao.geral=.05;st.meses[ym]=m;
+  for(const d of diasMes(ym)){m.dias[d]={};for(const e of EIDS){const p=PERFIL[e];const real=R(p.base*p.mult[wdi(d)]*season[ym]*(.88+.24*r()));m.dias[d][e]={prev:R(real*(.93+.14*r())),real}}}
+  for(const e of EIDS)m.aa[e]=R(sum(diasMes(ym),d=>m.dias[d][e].real)/(1.05+.09*r()));}
+ gerarPrev(st,'2026-12',.12,{},EIDS);
+ for(const d of diasMes('2026-12')){if(d>'2026-12-13')break;for(const e of EIDS){const p=PERFIL[e];ensureDia(st,d,e).real=R(p.base*p.mult[wdi(d)]*season['2026-12']*(.86+.24*r()))}}
+ for(const e of EIDS)st.meses['2026-12'].aa[e]=R(sum(diasMes('2026-12'),d=>st.meses['2026-12'].dias[d][e].prev)/(1.07+.08*r()));
+ gerarPrev(st,'2027-01',-.08,{serra:.05,sava:-.12},EIDS);
+ for(const e of EIDS)st.meses['2027-01'].aa[e]=R(sum(diasMes('2027-01'),d=>st.meses['2027-01'].dias[d][e].prev)/(.96+.08*r()));
+ st.meses['2027-02']=novoMes();st.meses['2027-03']=novoMes();
+ // semanas
+ const DLV={conego:.10,serra:.03,feitoria:.15,sava:.08,rua:.36,cd:0},TK={conego:78,serra:92,feitoria:118,sava:31,rua:64,cd:520},ATR={serra:6200,feitoria:1600,conego:900};
+ const VK={conego:{baguete:210,pao:55,expresso:380},sava:{baguete:320,pao:120,expresso:260},cd:{baguete:900,pao:380,expresso:0},feitoria:{pizza:140,sobremesa:95,expresso:210},rua:{pizza:160,burguer:420,combos:180},serra:{hop:780,leve:520}};
+ const ws=['2026-11-16','2026-11-23','2026-11-30','2026-12-07'];let prevS=null;
+ ws.forEach((w,i)=>{const s={inicio:w,dados:{}};const last=i===ws.length-1;
+  for(const e of EIDS){const fr=sumDaily(st,w,e,'real'),fp=sumDaily(st,w,e,'prev');const cfg=st.config;
+   const estIni=prevS?prevS.dados[e].estFinal:R(fr*(e==='cd'?.6:.38));
+   let pc=cfg.limitePct[e]*(.84+.2*r());if(last&&(e==='rua'||e==='serra'))pc=cfg.limitePct[e]*1.22;
+   const compras=R(fr*pc);let cm=cfg.metaCMV[e]*(.93+.1*r());if(last&&e==='feitoria')cm=cfg.metaCMV[e]+.045;
+   const atr=ATR[e]?R(ATR[e]*(.8+.4*r())):0;const k=fr/(PERFIL[e].base*7);
+   const vol={};for(const [vk,b] of Object.entries(VK[e]))vol[vk]=e==='cd'&&vk==='expresso'?0:R(b*k*(.9+.2*r())*(vk==='pao'?1:1));if(e==='rua')vol.auto=+(.55+.12*r()).toFixed(3);
+   s.dados[e]={fatPrev:fp,fatReal:fr,compras,estIni,estFinal:R(estIni+compras-fr*cm),delivery:R(fr*DLV[e]*(.85+.3*r())),extra:R(fr*(.012+.025*r())),atend:R(fr/(TK[e]*(.92+.16*r()))),descontos:R(fr*(.008+.025*r())),atracoes:atr,couvert:atr?R(atr*(.72+.45*r())):0,conta:['conego','feitoria','serra'].includes(e)?R(fr*.012*r()):0,vol};}
+  st.semanas.push(s);prevS=s;});
+ // fluxo de caixa
+ const S0={conego:82000,serra:118000,feitoria:34000,sava:21000,rua:16000,cd:41000},DR={conego:650,serra:900,feitoria:280,sava:210,rua:140,cd:300},DEC={conego:36000,serra:41000,feitoria:44000,sava:14000,rua:21000,cd:18000};
+ for(const [data,ajuste] of [['2026-12-02',1.06],['2026-12-09',1]]){const sn={id:uid(),data,datas:genDatas(data,5),saldos:{},aux:{}};
+  for(const e of EIDS){sn.saldos[e]={};for(const d of sn.datas){const n=difD('2026-12-09',d);let v=S0[e]*ajuste+DR[e]*n*(.85+.3*r());if(d>='2026-12-20')v-=DEC[e];if(d>='2027-01-05')v-=DEC[e]*.5;if(e==='feitoria'&&d>='2026-12-28')v+=15000;sn.saldos[e][d]=R(v)}
+   const lw=st.semanas[st.semanas.length-1].dados[e];sn.aux[e]={emp:DEC[e]+sum(CONTR[e],c=>c[2]),apo:e==='feitoria'?15000:0,lim:R(lw.fatReal*st.config.limitePct[e]),meta:R(sum(diasMes('2026-12'),d=>st.meses['2026-12'].dias[d][e].prev))}}
+  st.ff.snaps.push(sn);}
+ // DRE
+ for(const e of EIDS){const ideal=idealFor(e);const atual={};for(const k of OPK)atual[k]=+(ideal[k]*(.98+.12*r())).toFixed(4);atual.cmv=+(st.config.metaCMV[e]*(.99+.07*r())).toFixed(4);
+  const d={atual,ideal,meses:['2026-09','2026-10','2026-11','2026-12'],vals:{},contratos:CONTR[e].map(c=>({id:c[0],nome:c[1]})),ativos:ATIV[e].map(a=>({id:a[0],nome:a[1],total:a[2],parcelas:a[3],pagas:a[4]}))};
+  for(const ym of d.meses){const mes=st.meses[ym];const Rp=R(sum(diasMes(ym),x=>mes.dias[x][e].prev));const plan={receita:Rp};for(const k of OPK)plan[k]=R(ideal[k]*Rp);
+   for(const c of CONTR[e])plan['c_'+c[0]]=c[2];plan.dividendos=e==='serra'?12000:e==='conego'&&ym>='2026-10'?(ym==='2026-12'?10000:8000):0;plan.aportes=e==='feitoria'&&ym==='2026-12'?15000:0;
+   const v={plan};
+   if(ym<'2026-12'){const Rr=R(sum(diasMes(ym),x=>mes.dias[x][e].real));const real={receita:Rr,aberto:R(Rr*.015*(.5+r())),cmv:R(Rr*atual.cmv*(.96+.08*r()))};for(const k of OPK)real[k]=R(atual[k]*Rr*(.93+.14*r()));
+    for(const c of CONTR[e])real['c_'+c[0]]=c[2];real.dividendos=plan.dividendos;real.aportes=e==='rua'&&ym==='2026-11'?10000:0;v.real=real}else v.real={};
+   d.vals[ym]=v;}
+  st.dre[e]=d;}
+ return st;
+}
+function vazio(){
+ const h=hoje(),ym=h.slice(0,7);
+ const st={v:1,exemplo:false,config:baseConfig(),meses:{[ym]:novoMes()},semanas:[{inicio:semAnterior(),dados:{}}],ff:{snaps:[{id:uid(),data:h,datas:genDatas(h,5),saldos:{},aux:{}}]},dre:{}};
+ for(const e of EIDS){const i=idealFor(e);st.dre[e]={atual:{...i,cmv:st.config.metaCMV[e]},ideal:i,meses:[ym],vals:{},contratos:[],ativos:[]}}
+ return st;
+}
+function carregar(){try{const s=JSON.parse(lsGet(KEY));if(s&&s.v===1&&s.meses&&s.semanas)return s}catch(e){}return null}
+
+/* ---------- CSV ---------- */
+function toCSV(st){
+ const L=['tipo;ref1;ref2;campo;valor'];const p=(...a)=>L.push(a.map(x=>x==null?'':String(x).replace(/[;\n]/g,' ')).join(';'));
+ for(const k of ['limitePct','metaCMV','imposto'])for(const e of EIDS)p('config',k,e,'',st.config[k][e]);
+ for(const s of semanasOrd(st))for(const e of EIDS){const x=s.dados[e]||{};p('semana',s.inicio,e,'','');for(const [k,v] of Object.entries(x)){if(k==='vol'){for(const [vk,vv] of Object.entries(v||{}))p('semanal',s.inicio,e,'vol.'+vk,vv)}else p('semanal',s.inicio,e,k,v)}}
+ for(const ym of Object.keys(st.meses).sort()){const m=st.meses[ym];p('mes',ym,'','','');p('variacao',ym,'geral','',m.variacao?.geral);for(const [e,v] of Object.entries(m.variacao?.por||{}))p('variacao',ym,e,'',v);for(const [e,v] of Object.entries(m.aa||{}))p('aa',ym,e,'',v);
+  for(const d of Object.keys(m.dias).sort())for(const e of EIDS){const x=m.dias[d][e];if(!x)continue;if(x.prev!=null)p('diario',d,e,'prev',x.prev);if(x.real!=null)p('diario',d,e,'real',x.real)}}
+ for(const sn of snapsOrd(st)){p('ffsnap',sn.id,sn.data,'datas',sn.datas.join('|'));for(const e of EIDS){for(const [d,v] of Object.entries(sn.saldos?.[e]||{}))p('ff',sn.id,e,d,v);for(const [k,v] of Object.entries(sn.aux?.[e]||{}))p('ffaux',sn.id,e,k,v)}}
+ for(const e of EIDS){const d=st.dre[e];if(!d)continue;for(const side of ['atual','ideal'])for(const [k,v] of Object.entries(d[side]||{}))p('dremod',e,side,k,v);
+  for(const ym of d.meses)p('dremes',e,ym,'','');for(const c of d.contratos)p('drecontrato',e,c.id,'nome',c.nome);for(const a of d.ativos)for(const f of ['nome','total','parcelas','pagas'])p('dreativo',e,a.id,f,a[f]);
+  for(const [ym,v] of Object.entries(d.vals||{}))for(const side of ['plan','real'])for(const [k,val] of Object.entries(v[side]||{}))p('dre',e,ym,side+'.'+k,val);}
+ return L.join('\n');
+}
+function fromCSV(txt,base){
+ const s=structuredClone(base);let n=0;
+ for(const line of txt.split(/\r?\n/)){const c=line.split(/;|\t/);if(c.length<2||c[0]==='tipo')continue;const [t,a,b,f,raw]=c;const v=parseNum(raw);n++;
+  try{switch(t){
+   case 'config':if(s.config[a])s.config[a][b]=v;break;
+   case 'semana':{if(!s.semanas.find(x=>x.inicio===a))s.semanas.push({inicio:a,dados:{}});break}
+   case 'semanal':{let w=s.semanas.find(x=>x.inicio===a);if(!w){w={inicio:a,dados:{}};s.semanas.push(w)}const x=w.dados[b]||(w.dados[b]={});if(f.startsWith('vol.'))(x.vol||(x.vol={}))[f.slice(4)]=v;else x[f]=v;break}
+   case 'mes':if(!s.meses[a])s.meses[a]=novoMes();break;
+   case 'variacao':{const m=s.meses[a]||(s.meses[a]=novoMes());if(b==='geral')m.variacao.geral=v??0;else m.variacao.por[b]=v;break}
+   case 'aa':{const m=s.meses[a]||(s.meses[a]=novoMes());m.aa[b]=v;break}
+   case 'diario':ensureDia(s,a,b)[f]=v;break;
+   case 'ffsnap':{let sn=s.ff.snaps.find(x=>x.id===a);if(!sn){sn={id:a,data:b,datas:[],saldos:{},aux:{}};s.ff.snaps.push(sn)}sn.data=b;sn.datas=raw.split('|').filter(Boolean);break}
+   case 'ff':{const sn=s.ff.snaps.find(x=>x.id===a);if(sn){(sn.saldos[b]||(sn.saldos[b]={}))[f]=v;if(!sn.datas.includes(f))sn.datas.push(f)}break}
+   case 'ffaux':{const sn=s.ff.snaps.find(x=>x.id===a);if(sn)(sn.aux[b]||(sn.aux[b]={}))[f]=v;break}
+   case 'dremod':if(s.dre[a])(s.dre[a][b]||(s.dre[a][b]={}))[f]=v;break;
+   case 'dremes':if(s.dre[a]&&!s.dre[a].meses.includes(b))s.dre[a].meses.push(b);break;
+   case 'drecontrato':if(s.dre[a]){let k=s.dre[a].contratos.find(x=>x.id===b);if(!k)s.dre[a].contratos.push(k={id:b});k.nome=raw}break;
+   case 'dreativo':if(s.dre[a]){let k=s.dre[a].ativos.find(x=>x.id===b);if(!k)s.dre[a].ativos.push(k={id:b,nome:'',total:0,parcelas:1,pagas:0});k[f]=f==='nome'?raw:v}break;
+   case 'dre':if(s.dre[a]){const [side,k]=f.split('.');const vv=s.dre[a].vals[b]||(s.dre[a].vals[b]={plan:{},real:{}});(vv[side]||(vv[side]={}))[k]=v;if(!s.dre[a].meses.includes(b))s.dre[a].meses.push(b)}break;
+   default:n--;
+  }}catch(err){}
+ }
+ for(const e of EIDS)s.dre[e]?.meses.sort();
+ return {s,n};
+}
+
+/* ---------- Componentes base ---------- */
+const Ic=({n,s=16,...p})=>{const C=window.LucideReact?.[n];return C?<C size={s} strokeWidth={2} aria-hidden="true" {...p}/>:<span style={{display:'inline-block',width:s,height:s}}/>};
+function NumIn({value,onChange,kind='brl',ph,cls='',title}){
+ const [ed,setEd]=useState(null);const esc=useRef(false);
+ const shown=ed!=null?ed:value==null||value===''?'':kind==='pct'?(value*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%':kind==='int'?(+value).toLocaleString('pt-BR',{maximumFractionDigits:0}):(+value).toLocaleString('pt-BR',{minimumFractionDigits:kind==='brl'?2:0,maximumFractionDigits:2});
+ const commit=()=>{if(esc.current){esc.current=false;setEd(null);return}if(ed==null)return;const v=parseNum(ed);const val=v==null?null:kind==='pct'?v/100:v;setEd(null);if(val!==value)onChange(val)};
+ return <input className={`nin ${cls}`} inputMode="decimal" value={shown} placeholder={ph} title={title} aria-label={title}
+  onFocus={()=>setEd(value==null?'':kind==='pct'?String(+(value*100).toFixed(4)).replace('.',','):String(value).replace('.',','))}
+  onChange={e=>setEd(e.target.value)} onBlur={commit} onKeyDown={e=>{if(e.key==='Enter')e.target.blur();if(e.key==='Escape'){esc.current=true;e.target.blur()}}}/>;
+}
+const Card=({title,sub,right,children,className=''})=>(<section className={`pn rounded-lg p-4 ${className}`}><div className="flex items-start justify-between gap-3 mb-3 flex-wrap"><div><h3 className="font-bold text-[16px]">{title}</h3>{sub&&<p className="mu text-[13px]">{sub}</p>}</div>{right&&<div className="flex gap-2 flex-wrap items-center">{right}</div>}</div>{children}</section>);
+const Sel=({value,onChange,children,label,cls=''})=>(<label className={`flex items-center gap-2 text-[13px] ${cls}`}>{label&&<span className="mu">{label}</span>}<select value={value} onChange={e=>onChange(e.target.value)}>{children}</select></label>);
+const cor=(v,good)=>!ok(v)?'':(good?v>=0:v<=0)?'pos':'neg';
+const Dot=({c})=><span style={{display:'inline-block',width:9,height:9,borderRadius:2,background:c,marginRight:6,flex:'none'}}/>;
+const ttStyle={background:'var(--pn)',border:'1px solid var(--ln)',borderRadius:6,fontSize:12,color:'var(--ink)'};
+const axTick={fill:'var(--mu)',fontSize:11};
+function Modal({title,onClose,children,w='max-w-2xl'}){
+ useEffect(()=>{const k=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[onClose]);
+ return <div className="fixed inset-0 z-50 grid place-items-center p-4" style={{background:'rgba(0,0,0,.5)'}} onClick={onClose}><div role="dialog" aria-modal="true" aria-label={title} className={`pn rounded-lg w-full ${w} p-5 max-h-[90vh] overflow-auto`} onClick={e=>e.stopPropagation()}><div className="flex justify-between items-center mb-3 gap-3"><h3 className="font-bold text-[18px]">{title}</h3><button className="btn sm" onClick={onClose} aria-label="Fechar"><Ic n="X"/></button></div>{children}</div></div>;
+}
+function Chart({h=260,children}){return HAS_RC?<div style={{width:'100%',height:h}}><ResponsiveContainer>{children}</ResponsiveContainer></div>:<p className="mu text-sm">Gráfico indisponível (biblioteca não carregou).</p>}
+
+/* ---------- Módulo 1: Dashboard ---------- */
+function Dashboard({st,emps,go}){
+ const ym=pickMes(st),mes=st.meses[ym];
+ const res=Object.fromEntries(emps.map(e=>[e,resumoMes(mes,e,ym)]));const tot=somaRes(Object.values(res));
+ const sems=semanasOrd(st),sem=sems[sems.length-1],semP=sems[sems.length-2];
+ const semC=Object.fromEntries(emps.map(e=>[e,calcSem(sem?.dados?.[e],semP?.dados?.[e],st.config.limitePct[e]??.2,st.config.metaCMV[e])]));
+ const cmvMed=div(sum(emps,e=>semC[e].cmvR),sum(emps,e=>semC[e].fr));const metaMed=div(sum(emps,e=>semC[e].meta*semC[e].fr),sum(emps,e=>semC[e].fr));
+ const snap=snapsOrd(st).slice(-1)[0];const ser=snap?ffSerie(snap,emps):[];const last=ser[ser.length-1];const mn=ser.filter(r=>r.cons!=null).reduce((a,b)=>!a||b.cons<a.cons?b:a,null);
+ const lc=Object.fromEntries(emps.map(e=>[e,lastClosed(st,e)]));const lcs=emps.map(e=>lc[e]).filter(Boolean);
+ const prime=div(sum(lcs,x=>x.r.prime),sum(lcs,x=>x.r.R)),cmoP=div(sum(lcs,x=>x.r.cmo),sum(lcs,x=>x.r.R)),cmvP=div(sum(lcs,x=>x.r.cmv),sum(lcs,x=>x.r.R));
+ const lcYm=lcs.map(x=>x.ym).sort().slice(-1)[0];
+ const al=alertas(st,emps);
+ const minE=e=>{const s=snap?ffSerie(snap,[e]):[];return s.filter(r=>r[e]!=null).reduce((a,b)=>!a||b[e]<a[e]?b:a,null)};
+ const kpis=[
+  {l:'Faturamento real vs. previsto',v:spct(tot.desvio),c:cor(tot.desvio,true),s:`${brl0(tot.real)} realizados contra ${brl0(tot.prevL)} previstos em ${tot.nReal/Math.max(1,emps.length)|0} dias lançados`,bar:div(tot.real,tot.orig)},
+  {l:'Projeção de fechamento do mês',v:brl0(tot.proj),c:'',s:`Realizado + previsão restante · ${spct(tot.vsOrig)} vs. previsão original de ${brl0(tot.orig)}`},
+  {l:'Saldo consolidado projetado (45 dias)',v:brl0(last?.cons),c:cor(last?.cons,true),s:mn?`Em ${fdl(last?.d)} · menor saldo ${brl0(mn.cons)} em ${fd(mn.d)}`:'Sem fotografia de caixa'},
+  {l:'Primecost médio',v:pct(prime),c:'',s:lcYm?`CMO ${pct(cmoP)} + CMV ${pct(cmvP)} · DRE realizado ${mesCurto(lcYm)}`:'Sem DRE realizado'},
+  {l:'CMV médio (contábil)',v:pct(cmvMed),c:ok(cmvMed)&&cmvMed>metaMed?'neg':'pos',s:sem?`Semana de ${fdl(sem.inicio)} · meta ponderada ${pct(metaMed)}`:'Sem semana lançada'},
+ ];
+ const dFat=emps.map(e=>({n:EMAP[e].curto,'Previsão original':res[e].orig,'Projeção':res[e].proj,'Realizado':res[e].real}));
+ const dMar=emps.map(e=>({n:EMAP[e].curto,Planejado:lc[e]?div(lc[e].p.ebitda,lc[e].p.R)*100:null,Realizado:lc[e]?div(lc[e].r.ebitda,lc[e].r.R)*100:null}));
+ const dSem=sems.slice(-8).map(s=>{const o={n:fd(s.inicio)};for(const e of emps)o[EMAP[e].curto]=+s.dados?.[e]?.fatReal||null;return o});
+ return <div className="grid gap-4">
+  <div className="pt-2"><p className="mu text-[13px] mb-1">Visão executiva · {nomeMes(ym)}</p>
+   <h2 className="text-[30px] md:text-[40px] font-extrabold tracking-tight">Projeção de {brl0(tot.proj)} para {nomeMes(ym).toLowerCase()}, <span className={cor(tot.vsOrig,true)}>{spct(tot.vsOrig)}</span> sobre a previsão</h2></div>
+  <div className="grid gap-3" style={{gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))'}}>
+   {kpis.map(k=><div key={k.l} className="pn rounded-lg p-4"><p className="mu text-[13px]">{k.l}</p><p className={`text-[28px] font-extrabold leading-tight mt-1 ${k.c}`}>{k.v}</p>{k.bar!=null&&<div className="h-1.5 rounded mt-2" style={{background:'var(--pn2)'}}><div className="h-1.5 rounded" style={{width:Math.min(100,k.bar*100)+'%',background:'var(--acc)'}}/></div>}<p className="mu text-[12px] mt-2">{k.s}</p></div>)}
+  </div>
+  <Card title={al.length?`${al.length} alerta${al.length>1?'s':''} pedem atenção`:'Nenhum alerta ativo'} sub="Limite de compra semanal, CMV contábil acima da meta e caixa negativo nos próximos 45 dias">
+   {al.length?<ul className="grid gap-2">{al.map((a,i)=><li key={i} className="flex gap-3 items-start rounded-md p-2.5 negb"><span className="neg mt-0.5"><Ic n="AlertTriangle"/></span><span className="text-[14px] flex-1">{a.txt}</span><button className="btn sm" onClick={()=>go(a.t==='caixa'?'ff':'semanal')}>{a.t==='caixa'?'Ver caixa':'Ver semana'}</button></li>)}</ul>:<p className="pos text-[14px]">Todas as operações dentro do limite de compra, com CMV na meta e caixa positivo.</p>}
+  </Card>
+  <div className="grid gap-4 lg:grid-cols-2">
+   <Card title="Faturamento do mês por unidade" sub={`${nomeMes(ym)} · previsão original, projeção e realizado até agora`}>
+    <Chart><BarChart data={dFat} margin={{top:5,right:5,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={kbrl} tick={axTick} width={70} stroke="var(--ln)"/><Tooltip formatter={v=>brl(v)} contentStyle={ttStyle} cursor={{fill:'var(--pn2)'}}/><Legend wrapperStyle={{fontSize:12}}/><Bar dataKey="Previsão original" fill="#b9b2a8" radius={[3,3,0,0]}/><Bar dataKey="Projeção" fill="#c8371e" radius={[3,3,0,0]}/><Bar dataKey="Realizado" fill="#151311" radius={[3,3,0,0]}/></BarChart></Chart>
+   </Card>
+   <Card title="Margem operacional (EBITDA %)" sub={`Último mês fechado no DRE${lcYm?' · '+mesCurto(lcYm):''} · planejado vs. realizado`}>
+    <Chart><BarChart data={dMar} margin={{top:5,right:5,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={v=>v.toFixed(0)+'%'} tick={axTick} width={44} stroke="var(--ln)"/><Tooltip formatter={v=>pct(v/100)} contentStyle={ttStyle} cursor={{fill:'var(--pn2)'}}/><Legend wrapperStyle={{fontSize:12}}/><ReferenceLine y={0} stroke="var(--mu)"/><Bar dataKey="Planejado" fill="#b9b2a8" radius={[3,3,0,0]}/><Bar dataKey="Realizado" radius={[3,3,0,0]}>{dMar.map((d,i)=><Cell key={i} fill={d.Realizado<0?'#d32f2f':d.Realizado<d.Planejado?'#e08a2a':'#1f8a4c'}/>)}</Bar></BarChart></Chart>
+   </Card>
+  </div>
+  <Card title="Faturamento semanal real por unidade" sub="Últimas semanas lançadas em KPIs Semanais">
+   <Chart h={240}><LineChart data={dSem} margin={{top:5,right:10,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={kbrl} tick={axTick} width={70} stroke="var(--ln)"/><Tooltip formatter={v=>brl(v)} contentStyle={ttStyle}/><Legend wrapperStyle={{fontSize:12}}/>{emps.map(e=><Line key={e} dataKey={EMAP[e].curto} stroke={EMAP[e].cor} strokeWidth={2} dot={{r:3}}/>)}</LineChart></Chart>
+  </Card>
+  <Card title="Comparativo das unidades" sub="Mês corrente, última semana, último DRE fechado e fotografia de caixa mais recente">
+   <div className="scroll"><table className="t"><thead><tr><th className="stk">Unidade</th><th>Realizado mês</th><th>Desvio vs. prev.</th><th>Projeção</th><th>vs. ano anterior</th><th>Compras / limite</th><th>CMV contábil</th><th>Primecost</th><th>EBITDA %</th><th>Menor saldo 45d</th></tr></thead>
+   <tbody>{emps.map(e=>{const r=res[e],c=semC[e],l=lc[e],m=minE(e);return <tr key={e}><td className="stk"><span className="flex items-center"><Dot c={EMAP[e].cor}/>{EMAP[e].nome}</span></td><td>{brl0(r.real)}</td><td className={cor(r.desvio,true)}>{spct(r.desvio)}</td><td>{brl0(r.proj)}</td><td className={cor(r.yoy,true)}>{spct(r.yoy)}</td><td className={c.estourou?'neg':'pos'}>{pct(div(c.compras,c.ref))}</td><td className={ok(c.cmvContabil)&&c.cmvContabil>c.meta?'neg':'pos'}>{pct(c.cmvContabil)}</td><td>{l?pct(div(l.r.prime,l.r.R)):'—'}</td><td className={l?cor(l.r.ebitda,true):''}>{l?pct(div(l.r.ebitda,l.r.R)):'—'}</td><td className={m?cor(m[e],true):''}>{m?`${brl0(m[e])} · ${fd(m.d)}`:'—'}</td></tr>})}</tbody></table></div>
+  </Card>
+ </div>;
+}
+
+/* ---------- Módulo 2: KPIs semanais ---------- */
+const LS=[
+ {h:'Faturamento'},{k:'fatPrev',l:'Faturamento Previsto (R$)'},{k:'fatReal',l:'Faturamento Real (R$)'},{c:'varFat',l:'Variação Fat. (%)',t:'pct',cl:v=>cor(v,true)},
+ {h:'Compras e estoque'},{c:'lim',l:'Limite de Compra da Semana (R$)',t:'brl',hint:'% configurável sobre o Fat. Real'},{k:'compras',l:'Compras da Semana (R$)',cl:(v,r)=>r.estourou?'neg':''},
+ {c:'varLim',l:'Variação Limite de Compra (%)',t:'pct',cl:v=>ok(v)?(v>0?'neg':'pos'):'',hint:'Compras atuais ÷ limite da semana anterior − 1'},
+ {k:'estIni',l:'Estoque Inicial (R$)'},{k:'estFinal',l:'Estoque Final (R$)'},
+ {c:'cmvCaixa',l:'CMV de Caixa (%)',t:'pct',cl:(v,r)=>ok(v)?(v>r.meta?'neg':'pos'):''},{c:'cmvContabil',l:'CMV Contábil (%)',t:'pct',cl:(v,r)=>ok(v)?(v>r.meta?'neg':'pos'):''},{c:'meta',l:'Meta de CMV (%)',t:'pct',mu:1},
+ {h:'Operação'},{k:'delivery',l:'Delivery (R$)'},{c:'delivP',l:'Delivery (%)',t:'pct'},{k:'extra',l:'Custo Equipe Extra (R$)'},{c:'extraP',l:'Equipe Extra (%)',t:'pct'},
+ {k:'atend',l:'Atendimentos (qtd)',in:'int'},{c:'ticket',l:'Ticket Médio (R$)',t:'brl'},{k:'descontos',l:'Descontos (R$)'},{c:'descP',l:'Descontos (%)',t:'pct'},
+ {h:'Couvert, atrações e conta assinada'},{k:'atracoes',l:'Custo Atrações (R$)'},{k:'couvert',l:'Recebimento de Couvert (R$)'},{c:'saldoCouv',l:'Saldo Couvert (R$)',t:'brl',cl:v=>v?cor(v,true):''},{k:'conta',l:'Conta Assinada (R$)'},
+];
+function Semanal({st,upd,emps,ask,toast}){
+ const sems=semanasOrd(st);const [ini,setIni]=useState(sems[sems.length-1]?.inicio);const [par,setPar]=useState(false);
+ const i=Math.max(0,sems.findIndex(s=>s.inicio===ini));const sem=sems[i],semP=sems[i-1];
+ useEffect(()=>{if(!sems.find(s=>s.inicio===ini))setIni(sems[sems.length-1]?.inicio)},[st.semanas.length]);
+ const sugerida=()=>{const ex=new Set(sems.map(x=>x.inicio));let d=semAnterior();if(!ex.has(d))return d;d=segunda(hoje());if(!ex.has(d))return d;d=addD(sems[sems.length-1].inicio,7);return d};
+ const [pn,setPn]=useState(null);const [pd_,setPd]=useState('');
+ const abrir=m=>{setPn(m);setPd(m==='nova'?sugerida():sem?.inicio||semAnterior())};
+ const confirmar=()=>{if(!pd_)return;const ni=segunda(pd_);if(sems.some(x=>x.inicio===ni)&&!(pn==='mover'&&ni===sem.inicio)){toast(`A semana de ${fdl(ni)} já existe`);setIni(ni);setPn(null);return}
+  if(pn==='nova'){let ant;upd(s=>{ant=criarSemana(s,ni)});setIni(ni);toast(`Semana de ${fdl(ni)} a ${fdl(addD(ni,6))} criada${sems.some(x=>x.inicio<ni)?' com estoque inicial da semana anterior':''}`)}
+  else{const old=sem.inicio;upd(s=>{s.semanas.find(x=>x.inicio===old).inicio=ni});setIni(ni);toast(`Semana movida para ${fdl(ni)} a ${fdl(addD(ni,6))}`)}
+  setPn(null)};
+ const painel=pn&&<Card title={pn==='nova'?'Criar semana':'Mudar a data desta semana'} sub="Escolha qualquer dia: a semana vai de segunda a domingo. O padrão é a semana anterior, a que se fecha na segunda.">
+  <div className="flex flex-wrap gap-3 items-end"><label className="grid gap-1 text-[13px]"><span className="mu">Dia da semana desejada</span><input type="date" className="fld" value={pd_} onChange={e=>setPd(e.target.value)}/></label>
+   {pd_&&<p className="text-[14px] pb-2">Semana de <b>{fdl(segunda(pd_))}</b> a <b>{fdl(addD(segunda(pd_),6))}</b></p>}
+   <button className="btn" onClick={()=>setPd(semAnterior())}>Semana anterior</button>
+   <button className="btn pri" onClick={confirmar} disabled={!pd_}><Ic n="Check"/>{pn==='nova'?'Criar':'Mover'}</button><button className="btn" onClick={()=>setPn(null)}>Cancelar</button></div></Card>;
+ if(!sem)return <div className="grid gap-4 pt-2">{painel||<Card title="Nenhuma semana lançada"><button className="btn pri" onClick={()=>abrir('nova')}><Ic n="Plus"/>Criar semana</button></Card>}</div>;
+ const grupo=emps.length>1;
+ const calc=Object.fromEntries(emps.map(e=>[e,calcSem(sem.dados[e],semP?.dados?.[e],st.config.limitePct[e]??.2,st.config.metaCMV[e])]));
+ const g=grupo?calcSemG(sem,semP,emps,st.config):null;
+ const set=(e,k,v)=>upd(s=>{const w=s.semanas.find(x=>x.inicio===sem.inicio);const x=w.dados[e]||(w.dados[e]={});x[k]=v});
+ const setVol=(e,k,v)=>upd(s=>{const w=s.semanas.find(x=>x.inicio===sem.inicio);const x=w.dados[e]||(w.dados[e]={});(x.vol||(x.vol={}))[k]=v});
+ const copiarEst=()=>{if(!semP)return;upd(s=>{const w=s.semanas.find(x=>x.inicio===sem.inicio);for(const e of emps){(w.dados[e]||(w.dados[e]={})).estIni=semP.dados[e]?.estFinal??null}});toast('Estoque inicial copiado do estoque final da semana anterior')};
+ const puxar=()=>{upd(s=>{const w=s.semanas.find(x=>x.inicio===sem.inicio);for(const e of emps){const x=w.dados[e]||(w.dados[e]={});const p=sumDaily(s,sem.inicio,e,'prev'),r=sumDaily(s,sem.inicio,e,'real');if(p!=null)x.fatPrev=p;if(r!=null)x.fatReal=r}});toast('Faturamento puxado do lançamento diário')};
+ const remover=()=>ask(`Remover a semana de ${fdl(sem.inicio)} e todos os seus lançamentos?`,()=>upd(s=>{s.semanas=s.semanas.filter(x=>x.inicio!==sem.inicio)}));
+ const volKeys=Object.keys(VOLDEF).filter(k=>emps.some(e=>VOL[e].includes(k)));
+ const valCalc=(r,row)=>{const v=r[row.c];return row.t==='pct'?pct(v):brl(v)};
+ return <div className="grid gap-4">
+  <div className="flex flex-wrap gap-2 items-end justify-between pt-2">
+   <div><p className="mu text-[13px]">Controle operacional</p><h2 className="text-[30px] font-extrabold">KPIs semanais</h2></div>
+   <div className="flex flex-wrap gap-2 items-center">
+    <Sel label="Semana iniciando em" value={sem.inicio} onChange={setIni}>{sems.map(s=><option key={s.inicio} value={s.inicio}>{fdl(s.inicio)} a {fd(addD(s.inicio,6))}</option>)}</Sel>
+    <button className="btn pri" onClick={()=>abrir('nova')}><Ic n="Plus"/>Nova semana</button>
+    <button className="btn" onClick={()=>abrir('mover')} title="Corrigir a data de início desta semana"><Ic n="CalendarDays"/>Mudar data</button>
+    <button className="btn" onClick={copiarEst} disabled={!semP} title="Estoque inicial = estoque final da semana anterior"><Ic n="Copy"/>Copiar estoques</button>
+    <button className="btn" onClick={puxar}><Ic n="RefreshCw"/>Puxar fat. do diário</button>
+    <button className="btn" onClick={()=>setPar(!par)}><Ic n="Settings2"/>Parâmetros</button>
+    <button className="btn" onClick={remover} aria-label="Remover semana"><Ic n="Trash2"/></button>
+   </div>
+  </div>
+  {painel}
+  {par&&<Card title="Parâmetros por unidade" sub="Limite de compra = % sobre o Fat. Real da semana · meta de CMV usada nos alertas e no DRE">
+   <div className="scroll"><table className="t"><thead><tr><th className="stk">Parâmetro</th>{EIDS.map(e=><th key={e}>{EMAP[e].curto}</th>)}</tr></thead><tbody>
+    {[['limitePct','Limite de compra (% Fat. Real)'],['metaCMV','Meta de CMV (%)']].map(([k,l])=><tr key={k}><td className="stk">{l}</td>{EIDS.map(e=><td key={e}><NumIn kind="pct" value={st.config[k][e]} onChange={v=>upd(s=>{s.config[k][e]=v??0})} title={`${l} ${EMAP[e].nome}`}/></td>)}</tr>)}
+   </tbody></table></div></Card>}
+  <Card title={`Semana de ${fdl(sem.inicio)} a ${fdl(addD(sem.inicio,6))}`} sub={semP?`Comparação de limite com a semana de ${fdl(semP.inicio)}`:'Primeira semana: sem limite anterior para comparar'}>
+   <div className="scroll"><table className="t"><thead><tr><th className="stk">Indicador</th>{emps.map(e=><th key={e} style={{minWidth:120}}><span className="inline-flex items-center"><Dot c={EMAP[e].cor}/>{EMAP[e].curto}</span></th>)}{grupo&&<th style={{minWidth:120}}>Total grupo</th>}</tr></thead>
+   <tbody>
+    {LS.map((row,ix)=>row.h?<tr key={ix} className="hd"><td className="stk" colSpan={1}>{row.h}</td><td colSpan={emps.length+(grupo?1:0)}></td></tr>:
+     <tr key={ix}><td className="stk" title={row.hint}>{row.l}{row.hint&&<span className="mu"> ⓘ</span>}</td>
+      {emps.map(e=>{const r=calc[e];if(row.k){const v=sem.dados[e]?.[row.k];return <td key={e} className={row.cl?row.cl(v,r)+(r.estourou&&row.k==='compras'?' negb':''):''}><NumIn kind={row.in||'brl'} value={v??null} onChange={nv=>set(e,row.k,nv)} title={`${row.l} ${EMAP[e].nome}`}/></td>}
+       return <td key={e} className={(row.cl?row.cl(r[row.c],r):'')+(row.mu?' mu':'')}>{valCalc(r,row)}</td>})}
+      {grupo&&<td className={'b '+(row.k?(row.k==='compras'&&g.estourou?'neg':''):(row.cl?row.cl(g[row.c],g):''))}>{row.k?(row.in==='int'?nf(sum(emps,e=>sem.dados[e]?.[row.k])):brl(sum(emps,e=>sem.dados[e]?.[row.k]))):valCalc(g,row)}</td>}
+     </tr>)}
+    <tr className="hd"><td className="stk">Indicadores de volume</td><td colSpan={emps.length+(grupo?1:0)}></td></tr>
+    {volKeys.map(k=><tr key={k}><td className="stk">{VOLDEF[k]}</td>{emps.map(e=><td key={e}>{VOL[e].includes(k)?<NumIn kind={k==='auto'?'pct':'num'} value={sem.dados[e]?.vol?.[k]??null} onChange={v=>setVol(e,k,v)} title={`${VOLDEF[k]} ${EMAP[e].nome}`}/>:<span className="mu">·</span>}</td>)}{grupo&&<td className="b">{k==='auto'?'—':nf(sum(emps,e=>sem.dados[e]?.vol?.[k]),1)}</td>}</tr>)}
+   </tbody></table></div>
+  </Card>
+ </div>;
+}
+
+/* ---------- Módulo 3: Faturamento mensal ---------- */
+function RelDia({st,toast,pdf}){
+ const ultimo=()=>{const h=hoje();let best=null;for(const ym of Object.keys(st.meses))for(const [d,dd] of Object.entries(st.meses[ym].dias||{}))if(d<=h&&Object.values(dd).some(x=>x?.real!=null)&&(!best||d>best))best=d;return best||addD(h,-1)};
+ const [dia,setDia]=useState(ultimo);
+ const ym=dia.slice(0,7),mes=st.meses[ym];
+ const lin=EIDS.map(e=>{const x=mes?.dias?.[dia]?.[e];const p=x?.prev??null,r=x?.real??null;
+  let pa=0,ra=0,pl=0;for(const d of diasMes(ym)){if(d>dia)break;const y=mes?.dias?.[d]?.[e];if(y?.real!=null){ra+=+y.real;pl+=+y.prev||0}pa+=+y?.prev||0}
+  return {e,p,r,dv:p&&r!=null?r/p-1:null,dif:r!=null&&p!=null?r-p:null,pa,ra,pl,dva:pl?ra/pl-1:null}});
+ const T={p:sum(lin,l=>l.p),r:sum(lin.filter(l=>l.r!=null),l=>l.r),pr:sum(lin.filter(l=>l.r!=null),l=>l.p),ra:sum(lin,l=>l.ra),pl:sum(lin,l=>l.pl),pa:sum(lin,l=>l.pa)};
+ T.dv=T.pr?T.r/T.pr-1:null;T.dif=lin.some(l=>l.r!=null)?T.r-T.pr:null;T.dva=T.pl?T.ra/T.pl-1:null;
+ const ativas=lin.filter(l=>l.p!=null||l.r!=null);const sem=ativas.filter(l=>l.r==null);
+ const wd=DIAS[wdi(dia)].toLowerCase();
+ const texto=()=>[`*Faturamento ${wd}, ${fdl(dia)}*`,'',...ativas.map(l=>`${EMAP[l.e].nome}: ${l.r!=null?brl(l.r):'sem lançamento'} | prev. ${brl(l.p)}${l.dv!=null?` | ${spct(l.dv)}`:''}`),'',`*Total: ${brl(T.r)} | prev. ${brl(T.pr)} | ${spct(T.dv)}*`,`Acumulado do mês: ${brl(T.ra)} | prev. ${brl(T.pl)} | ${spct(T.dva)}`].join('\n');
+ const copiar=async()=>{try{await navigator.clipboard.writeText(texto());toast('Resumo do dia copiado')}catch(e){toast('Não foi possível copiar')}};
+ const baixar=()=>{const B=c=>({content:c,styles:{fontStyle:'bold'}});const body=ativas.map(l=>[EMAP[l.e].nome,brl(l.p),l.r!=null?brl(l.r):'-',l.dif!=null?brl(l.dif):'-',spct(l.dv)]);body.push([B('Total'),B(brl(T.p)),B(brl(T.r)),B(T.dif!=null?brl(T.dif):'-'),B(spct(T.dv))]);
+  const acc=ativas.map(l=>[EMAP[l.e].nome,brl(l.pl),brl(l.ra),brl(l.ra-l.pl),spct(l.dva),brl(l.pa)]);acc.push([B('Total'),B(brl(T.pl)),B(brl(T.ra)),B(brl(T.ra-T.pl)),B(spct(T.dva)),B(brl(T.pa))]);
+  pdf(`Faturamento do dia ${dia}.pdf`,{titulo:`Faturamento do dia - ${fdl(dia)}`,rodape:'Faturamento do dia',sub:`${DIAS[wdi(dia)]} · todas as casas`,linhas:[{t:`Realizado ${brl(T.r)} contra previsto ${brl(T.pr)} (${spct(T.dv)})`,b:1,size:10,cor:T.dv<0?'neg':'pos'},...(sem.length?[{t:`Sem lançamento realizado: ${sem.map(l=>EMAP[l.e].nome).join(', ')}`,cor:'neg'}]:[])],
+   secoes:[{titulo:'Previsto x realizado do dia',head:['Casa','Previsto','Realizado','Diferença','Desvio'],body},{titulo:`Acumulado do mês até ${fd(dia)}`,nota:'Previsto dos dias com realizado lançado; última coluna = previsto do mês inteiro até a data.',head:['Casa','Previsto','Realizado','Diferença','Desvio','Previsto até a data'],body:acc}]})};
+ return <Card title={`Relatório do dia · ${wd}, ${fdl(dia)}`} sub="Previsto, realizado e desvio de todas as casas, mais o acumulado do mês até a data"
+  right={<><button className="btn sm" onClick={()=>setDia(addD(dia,-1))} aria-label="Dia anterior">‹</button><input type="date" className="fld" value={dia} onChange={e=>e.target.value&&setDia(e.target.value)} aria-label="Dia do relatório"/><button className="btn sm" onClick={()=>setDia(addD(dia,1))} aria-label="Próximo dia">›</button><button className="btn sm" onClick={copiar}><Ic n="Copy" s={13}/>Copiar texto</button>{pdf&&<button className="btn sm" onClick={baixar}><Ic n="FileDown" s={13}/>PDF</button>}</>}>
+  {!mes?<p className="mu text-sm">Não há lançamentos em {nomeMes(ym)}.</p>:<>
+  <div className="grid gap-3 mb-3" style={{gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))'}}>
+   {[['Realizado do dia',brl0(T.r),''],['Previsto do dia',brl0(T.pr||T.p),''],['Desvio do dia',spct(T.dv),cor(T.dv,true)],['Acumulado do mês',`${brl0(T.ra)} · ${spct(T.dva)}`,cor(T.dva,true)]].map(([l,v,c])=><div key={l} className="rounded-md p-3" style={{background:'var(--pn2)'}}><p className="mu text-[12px]">{l}</p><p className={`text-[20px] font-extrabold ${c}`}>{v}</p></div>)}
+  </div>
+  <div className="scroll"><table className="t"><thead><tr><th className="l">Casa</th><th>Previsto</th><th>Realizado</th><th>Diferença</th><th>Desvio</th><th className="sep">Acum. previsto</th><th>Acum. realizado</th><th>Desvio acum.</th></tr></thead><tbody>
+   {lin.map(l=><tr key={l.e}><td className="l"><span className="inline-flex items-center"><Dot c={EMAP[l.e].cor}/>{EMAP[l.e].nome}</span></td><td>{brl(l.p)}</td><td className={l.r==null&&l.p?'neg':''}>{l.r!=null?brl(l.r):l.p?'sem lançamento':'—'}</td><td className={cor(l.dif,true)}>{l.dif!=null?brl(l.dif):'—'}</td><td className={`b ${cor(l.dv,true)}`}>{spct(l.dv)}</td><td className="sep">{brl(l.pl)}</td><td>{brl(l.ra)}</td><td className={cor(l.dva,true)}>{spct(l.dva)}</td></tr>)}
+   <tr className="tt"><td className="l">Total</td><td>{brl(T.p)}</td><td>{brl(T.r)}</td><td className={cor(T.dif,true)}>{T.dif!=null?brl(T.dif):'—'}</td><td className={cor(T.dv,true)}>{spct(T.dv)}</td><td className="sep">{brl(T.pl)}</td><td>{brl(T.ra)}</td><td className={cor(T.dva,true)}>{spct(T.dva)}</td></tr>
+  </tbody></table></div>
+  <p className="mu text-[12px] mt-2">Desvio = realizado ÷ previsto − 1. O total do dia compara só as casas com realizado lançado; o acumulado compara os dias com realizado lançado.</p></>}
+ </Card>;
+}
+function RelSemana({st,ym,toast,pdf}){
+ const mes=st.meses[ym];const dias=diasMes(ym);const nSem=Math.max(...dias.map(semMes));
+ const temReal=w=>dias.some(d=>semMes(d)===w&&EIDS.some(e=>mes?.dias?.[d]?.[e]?.real!=null));
+ const padrao=()=>{for(let w=nSem;w>=1;w--)if(temReal(w))return w;return 1};
+ const [w,setW]=useState(padrao);useEffect(()=>setW(padrao()),[ym]);
+ const ds_=dias.filter(d=>semMes(d)===w);const ate=ds_[ds_.length-1];
+ const lin=EIDS.map(e=>{let pf=0,pl=0,r=0,n=0,pa=0,ra=0,pla=0;for(const d of ds_){const x=mes?.dias?.[d]?.[e];pf+=+x?.prev||0;if(x?.real!=null){r+=+x.real;pl+=+x.prev||0;n++}}
+  for(const d of dias){if(d>ate)break;const x=mes?.dias?.[d]?.[e];if(x?.real!=null){ra+=+x.real;pla+=+x.prev||0}}
+  return {e,pf,pl,r,n,dv:pl?r/pl-1:null,dif:n?r-pl:null,ra,pla,dva:pla?ra/pla-1:null}});
+ const T={pf:sum(lin,l=>l.pf),pl:sum(lin,l=>l.pl),r:sum(lin,l=>l.r),ra:sum(lin,l=>l.ra),pla:sum(lin,l=>l.pla)};T.dv=T.pl?T.r/T.pl-1:null;T.dva=T.pla?T.ra/T.pla-1:null;
+ const ativas=lin.filter(l=>l.pf||l.n);const nd=Math.max(0,...lin.map(l=>l.n));const parcial=lin.some(l=>l.pf&&l.n<ds_.length);
+ const per=`${fd(ds_[0])} a ${fd(ate)}`;
+ const texto=()=>[`*Faturamento SEMANA ${w} (${per}) · ${nomeMes(ym)}*`,parcial?'_Semana parcial: desvio sobre os dias já lançados_':'','',...ativas.map(l=>`${EMAP[l.e].nome}: ${l.n?brl(l.r):'sem lançamento'} | prev. ${brl(l.pl||l.pf)}${l.dv!=null?` | ${spct(l.dv)}`:''}${l.n&&l.n<ds_.length?` (${l.n}/${ds_.length} dias)`:''}`),'',`*Total: ${brl(T.r)} | prev. ${brl(T.pl)} | ${spct(T.dv)}*`,parcial?`Previsto da semana inteira: ${brl(T.pf)}`:'',`Acumulado do mês até ${fd(ate)}: ${brl(T.ra)} | prev. ${brl(T.pla)} | ${spct(T.dva)}`].filter((x,i,a)=>x!==''||(i>0&&a[i-1]!=='')).join('\n');
+ const copiar=async()=>{try{await navigator.clipboard.writeText(texto());toast(`Resumo da SEMANA ${w} copiado`)}catch(e){toast('Não foi possível copiar')}};
+ const baixar=()=>{const B=c=>({content:c,styles:{fontStyle:'bold'}});
+  const body=ativas.map(l=>[EMAP[l.e].nome,brl(l.pf),brl(l.pl),l.n?brl(l.r):'-',l.dif!=null?brl(l.dif):'-',spct(l.dv),`${l.n}/${ds_.length}`]);body.push([B('Total'),B(brl(T.pf)),B(brl(T.pl)),B(brl(T.r)),B(brl(T.r-T.pl)),B(spct(T.dv)),B('')]);
+  const acc=ativas.map(l=>[EMAP[l.e].nome,brl(l.pla),brl(l.ra),brl(l.ra-l.pla),spct(l.dva)]);acc.push([B('Total'),B(brl(T.pla)),B(brl(T.ra)),B(brl(T.ra-T.pla)),B(spct(T.dva))]);
+  const porDia=ds_.map(d=>{const p=sum(EIDS,e=>mes?.dias?.[d]?.[e]?.prev),rs=EIDS.filter(e=>mes?.dias?.[d]?.[e]?.real!=null);const r=sum(rs,e=>mes.dias[d][e].real),pl=sum(rs,e=>mes.dias[d][e].prev);return [`${DIAS[wdi(d)]} ${fd(d)}`,brl(p),rs.length?brl(r):'-',rs.length?spct(pl?r/pl-1:null):'-']});
+  pdf(`Faturamento SEMANA ${w} ${ym}.pdf`,{titulo:`Faturamento da SEMANA ${w} - ${per}`,sub:`${nomeMes(ym)} · todas as casas`,rodape:'Faturamento semanal',
+   linhas:[{t:`Realizado ${brl(T.r)} contra previsto ${brl(T.pl)} nos dias lançados (${spct(T.dv)})`,b:1,size:10,cor:T.dv<0?'neg':'pos'},...(parcial?[{t:`Semana parcial: previsto da semana inteira ${brl(T.pf)}.`}]:[])],
+   secoes:[{titulo:'Previsto x realizado da semana',nota:'Previsto (dias lançados) = previsto só dos dias que já têm realizado; o desvio usa essa base.',head:['Casa','Previsto semana','Previsto dias lançados','Realizado','Diferença','Desvio','Dias'],body},
+    {titulo:'Total do grupo por dia',head:['Dia','Previsto','Realizado','Desvio'],body:porDia},
+    {titulo:`Acumulado do mês até ${fd(ate)}`,head:['Casa','Previsto','Realizado','Diferença','Desvio'],body:acc}]})};
+ return <span className="inline-flex flex-wrap gap-2 items-center"><select value={w} onChange={e=>setW(+e.target.value)} aria-label="Semana do relatório" style={{minHeight:30,fontSize:13}}>{Array.from({length:nSem},(_,i)=>i+1).map(i=><option key={i} value={i}>SEMANA {i}</option>)}</select>
+  <button className="btn sm" onClick={copiar}><Ic n="Copy" s={13}/>Copiar texto</button>{pdf&&<button className="btn sm" onClick={baixar}><Ic n="FileDown" s={13}/>PDF</button>}</span>;
+}
+function Mensal({st,upd,emps,ask,toast,pdf}){
+ const meses=Object.keys(st.meses).sort();const [ym,setYm]=useState(()=>pickMes(st));
+ const mes=st.meses[ym]||novoMes();const grupo=emps.length>1;
+ const [vg,setVg]=useState(mes.variacao?.geral??0);const [vp,setVp]=useState(mes.variacao?.por||{});
+ useEffect(()=>{setVg(st.meses[ym]?.variacao?.geral??0);setVp(st.meses[ym]?.variacao?.por||{})},[ym]);
+ const dias=diasMes(ym);const nSem=Math.max(...dias.map(semMes));
+ const res=Object.fromEntries(emps.map(e=>[e,resumoMes(mes,e,ym)]));const tot=somaRes(Object.values(res));
+ const setD=(d,e,f,v)=>upd(s=>{ensureDia(s,d,e)[f]=v});
+ const gerar=()=>{const h=[addM(ym,-2),addM(ym,-1)].map(mesCurto).join(' e ');ask(`Gerar a previsão de ${nomeMes(ym)} pela média de ${h} por dia da semana, com variação geral de ${spct(vg)}${Object.values(vp).some(v=>v!=null)?' e ajustes por unidade':''}? Os valores previstos atuais de ${emps.length>1?'todas as unidades':EMAP[emps[0]].nome} serão substituídos; os realizados são mantidos.`,()=>{upd(s=>{const por={...(s.meses[ym]?.variacao?.por||{}),...vp};gerarPrev(s,ym,vg,por,emps);s.meses[ym].variacao.por=por});toast(`Previsão de ${nomeMes(ym)} gerada`)})};
+ const proxMes=()=>{const n=addM(meses[meses.length-1]||ym,1);upd(s=>{s.meses[n]=novoMes()});setYm(n);toast(`${nomeMes(n)} adicionado: defina a variação e gere a previsão`)};
+ const cel=(x)=>{const p=x?.prev,r=x?.real;return {p,r,dv:p&&r!=null?r/p-1:null}};
+ const somaDias=(ds_,e)=>{let p=0,r=0,pl=0;for(const d of ds_){const x=mes.dias?.[d]?.[e];p+=+x?.prev||0;if(x?.real!=null){r+=+x.real;pl+=+x?.prev||0}}return {p,r,dv:pl?r/pl-1:null}};
+ const somaG=ds_=>{const a=emps.map(e=>somaDias(ds_,e));const pl=sum(emps,e=>sum(ds_,d=>mes.dias?.[d]?.[e]?.real!=null?+mes.dias[d][e].prev||0:0));const r=sum(a,x=>x.r);return {p:sum(a,x=>x.p),r,dv:pl?r/pl-1:null}};
+ const TripH=()=><>{emps.map(e=><Fragment key={e}><th className="sep">Previsto</th><th>Realizado</th><th>Desvio</th></Fragment>)}{grupo&&<><th className="sep">Previsto</th><th>Realizado</th><th>Desvio</th></>}</>;
+ const EmpH=({first})=><tr><th className="stk">{first}</th>{first==='Data'&&<th className="l">Sem.</th>}{emps.map(e=><th key={e} colSpan={3} className="sep l"><span className="inline-flex items-center"><Dot c={EMAP[e].cor}/>{EMAP[e].nome}</span></th>)}{grupo&&<th colSpan={3} className="sep l">Total grupo</th>}</tr>;
+ const SumCells=({x,b})=><><td className={'sep '+(b?'b':'')}>{brl0(x.p)}</td><td className={b?'b':''}>{x.r?brl0(x.r):'—'}</td><td className={cor(x.dv,true)+(b?' b':'')}>{spct(x.dv)}</td></>;
+ return <div className="grid gap-4">
+  <div className="flex flex-wrap gap-2 items-end justify-between pt-2">
+   <div><p className="mu text-[13px]">Faturamento mensal e previsão por dia da semana</p><h2 className="text-[30px] font-extrabold">{nomeMes(ym)}</h2></div>
+   <div className="flex flex-wrap gap-2 items-center"><Sel label="Mês" value={ym} onChange={setYm}>{meses.map(m=><option key={m} value={m}>{nomeMes(m)}</option>)}</Sel><button className="btn" onClick={proxMes}><Ic n="Plus"/>Próximo mês</button></div>
+  </div>
+  <RelDia st={st} toast={toast} pdf={pdf}/>
+  <Card title="Gerar previsão do mês" sub={`Previsão do dia = média de ${mesCurto(addM(ym,-2))} e ${mesCurto(addM(ym,-1))} para o mesmo dia da semana × (1 + variação esperada). Usa o realizado; onde não houver, o previsto. Todos os valores continuam editáveis.`}
+   right={<button className="btn pri" onClick={gerar}><Ic n="Wand2"/>Gerar previsão</button>}>
+   <div className="flex flex-wrap gap-3 items-end">
+    <label className="grid gap-1 text-[13px]"><span className="mu">Variação geral (crescimento + / queda −)</span><div className="fld flex items-center w-40"><NumIn kind="pct" value={vg} onChange={v=>setVg(v??0)} title="Variação geral esperada"/></div></label>
+    {emps.map(e=><label key={e} className="grid gap-1 text-[13px]"><span className="mu">{EMAP[e].curto}</span><div className="fld flex items-center w-28"><NumIn kind="pct" value={vp[e]??null} ph={pct(vg)} onChange={v=>setVp({...vp,[e]:v})} title={`Variação ${EMAP[e].nome}`}/></div></label>)}
+   </div>
+   <p className="mu text-[12px] mt-2">Deixe a unidade em branco para usar a variação geral. Última geração: {spct(mes.variacao?.geral)} geral.</p>
+  </Card>
+  <Card title="Quadro resumo de fechamento" sub="Previsão restante = dias ainda sem realizado lançado · ano anterior editável">
+   <div className="scroll"><table className="t"><thead><tr><th className="stk">Unidade</th><th>Previsão original</th><th>Realizado</th><th>Desvio dias lançados</th><th>Previsão restante</th><th>Projeção final</th><th>% vs. previsão</th><th style={{minWidth:130}}>Realizado {+ym.slice(0,4)-1}</th><th>Crescimento YoY</th></tr></thead>
+   <tbody>{emps.map(e=>{const r=res[e];return <tr key={e}><td className="stk"><span className="inline-flex items-center"><Dot c={EMAP[e].cor}/>{EMAP[e].nome}</span></td><td>{brl(r.orig)}</td><td>{brl(r.real)}</td><td className={cor(r.desvio,true)}>{spct(r.desvio)}</td><td>{brl(r.rest)}</td><td className="b">{brl(r.proj)}</td><td className={cor(r.vsOrig,true)}>{spct(r.vsOrig)}</td><td><NumIn value={r.aa} onChange={v=>upd(s=>{(s.meses[ym]||(s.meses[ym]=novoMes())).aa[e]=v})} title={`Realizado ano anterior ${EMAP[e].nome}`}/></td><td className={cor(r.yoy,true)}>{spct(r.yoy)}</td></tr>})}
+   {grupo&&<tr className="tt"><td className="stk">Total grupo</td><td>{brl(tot.orig)}</td><td>{brl(tot.real)}</td><td className={cor(tot.desvio,true)}>{spct(tot.desvio)}</td><td>{brl(tot.rest)}</td><td>{brl(tot.proj)}</td><td className={cor(tot.vsOrig,true)}>{spct(tot.vsOrig)}</td><td>{brl(tot.aa)}</td><td className={cor(tot.yoy,true)}>{spct(tot.yoy)}</td></tr>}</tbody></table></div>
+  </Card>
+  <Card title="Totais por semana do mês" sub="Semanas de segunda a domingo dentro do mês · relatório da semana escolhida com todas as casas" right={<RelSemana st={st} ym={ym} toast={toast} pdf={pdf}/>}>
+   <div className="scroll"><table className="t"><thead><EmpH first="Semana"/><tr><th className="stk"></th><TripH/></tr></thead>
+   <tbody>{Array.from({length:nSem},(_,i)=>i+1).map(w=>{const ds_=dias.filter(d=>semMes(d)===w);return <tr key={w}><td className="stk b">SEMANA {w} <span className="mu font-normal">{fd(ds_[0])}–{fd(ds_[ds_.length-1])}</span></td>{emps.map(e=><SumCells key={e} x={somaDias(ds_,e)}/>)}{grupo&&<SumCells x={somaG(ds_)} b/>}</tr>})}
+    <tr className="tt"><td className="stk">Total do mês</td>{emps.map(e=><SumCells key={e} x={somaDias(dias,e)} b/>)}{grupo&&<SumCells x={somaG(dias)} b/>}</tr></tbody></table></div>
+  </Card>
+  <Card title="Matriz por dia da semana" sub="Previsto e realizado editáveis · desvio = realizado ÷ previsto − 1">
+   <div className="grid gap-5">{DIAS.map((dn,w)=>{const ds_=dias.filter(d=>wdi(d)===w);return <div key={w}><h4 className="font-bold mb-1.5">{dn}</h4><div className="scroll"><table className="t"><thead><EmpH first="Data"/><tr><th className="stk"></th><th></th><TripH/></tr></thead>
+    <tbody>{ds_.map(d=><tr key={d}><td className="stk">{fd(d)}</td><td className="l mu">S{semMes(d)}</td>{emps.map(e=>{const c=cel(mes.dias?.[d]?.[e]);return <Fragment key={e}><td className="sep" style={{minWidth:96}}><NumIn value={c.p??null} onChange={v=>setD(d,e,'prev',v)} title={`Previsto ${fd(d)} ${EMAP[e].nome}`}/></td><td style={{minWidth:96}}><NumIn value={c.r??null} onChange={v=>setD(d,e,'real',v)} ph="lançar" title={`Realizado ${fd(d)} ${EMAP[e].nome}`}/></td><td className={cor(c.dv,true)}>{spct(c.dv)}</td></Fragment>})}{grupo&&<SumCells x={somaG([d])} b/>}</tr>)}
+     <tr className="tt"><td className="stk">Total {dn.toLowerCase()}</td><td></td>{emps.map(e=><SumCells key={e} x={somaDias(ds_,e)} b/>)}{grupo&&<SumCells x={somaG(ds_)} b/>}</tr></tbody></table></div></div>})}</div>
+  </Card>
+ </div>;
+}
+
+/* ---------- Módulo 4: Fluxo de caixa ---------- */
+function Caixa({st,upd,emps,ask,toast}){
+ const snaps=snapsOrd(st);const [id,setId]=useState(snaps[snaps.length-1]?.id);
+ const snap=snaps.find(s=>s.id===id)||snaps[snaps.length-1];
+ const [nd,setNd]=useState(hoje());const [step,setStep]=useState(5);const [nc,setNc]=useState('');
+ useEffect(()=>{if(!snaps.find(s=>s.id===id))setId(snaps[snaps.length-1]?.id)},[snaps.length]);
+ const nova=()=>{const nid=uid();upd(s=>{const base=s.ff.snaps.find(x=>x.id===snap?.id);const datas=genDatas(nd,+step||5);const sn={id:nid,data:nd,datas,saldos:{},aux:structuredClone(base?.aux||{})};
+   for(const e of EIDS){sn.saldos[e]={};for(const d of datas){const v=base?.saldos?.[e]?.[d];if(v!=null)sn.saldos[e][d]=v}}s.ff.snaps.push(sn)});setId(nid);toast(`Fotografia de ${fdl(nd)} criada (saldos copiados nas datas coincidentes)`)};
+ if(!snap)return <Card title="Nenhuma fotografia de caixa"><button className="btn pri" onClick={nova}>Criar fotografia</button></Card>;
+ const datas=[...snap.datas].sort();const ser=ffSerie(snap,emps);const serAll=ffSerie(snap,EIDS);
+ const setV=(e,d,v)=>upd(s=>{const sn=s.ff.snaps.find(x=>x.id===snap.id);(sn.saldos[e]||(sn.saldos[e]={}))[d]=v});
+ const setA=(e,k,v)=>upd(s=>{const sn=s.ff.snaps.find(x=>x.id===snap.id);(sn.aux[e]||(sn.aux[e]={}))[k]=v});
+ const addCol=()=>{if(!nc||datas.includes(nc))return;upd(s=>{s.ff.snaps.find(x=>x.id===snap.id).datas.push(nc)});setNc('')};
+ const rmCol=d=>ask(`Remover a coluna de ${fdl(d)} desta fotografia?`,()=>upd(s=>{const sn=s.ff.snaps.find(x=>x.id===snap.id);sn.datas=sn.datas.filter(x=>x!==d);for(const e of EIDS)if(sn.saldos[e])delete sn.saldos[e][d]}));
+ const rmSnap=()=>ask(`Excluir a fotografia de ${fdl(snap.data)}?`,()=>upd(s=>{s.ff.snaps=s.ff.snaps.filter(x=>x.id!==snap.id)}));
+ const grupo=emps.length>1;const consK=grupo?'cons':emps[0];
+ const negs=ser.filter(r=>r[consK]!=null&&r[consK]<0);
+ const chart=ser.map(r=>{const o={n:fd(r.d)};if(grupo)o['Consolidado']=r.cons;for(const e of emps)o[EMAP[e].curto]=r[e];return o});
+ const mkDot=(c)=>p=>{const {cx,cy,value,index,dataKey}=p;if(value==null||cx==null)return <g key={`${dataKey}-${index}`}/>;return <circle key={`${dataKey}-${index}`} cx={cx} cy={cy} r={value<0?5:2.5} fill={value<0?'#d32f2f':c} stroke={value<0?'#fff':'none'}/>};
+ const auxCols=[['emp','Empréstimos / 13º'],['apo','Aportes'],['lim','Limite de compra'],['meta','Meta fat. mês']];
+ return <div className="grid gap-4">
+  <div className="flex flex-wrap gap-2 items-end justify-between pt-2">
+   <div><p className="mu text-[13px]">Fluxo de caixa futuro · horizonte de 45 dias</p><h2 className="text-[30px] font-extrabold">{negs.length?<>Caixa {grupo?'consolidado ':''}fica <span className="neg">negativo em {fd(negs[0].d)}</span></>:<>Caixa {grupo?'consolidado ':''}positivo nos 45 dias</>}</h2></div>
+   <div className="flex flex-wrap gap-2 items-center"><Sel label="Fotografia de" value={snap.id} onChange={setId}>{snaps.map(s=><option key={s.id} value={s.id}>{fdl(s.data)}</option>)}</Sel><button className="btn" onClick={rmSnap} aria-label="Excluir fotografia"><Ic n="Trash2"/></button></div>
+  </div>
+  <Card title="Evolução do saldo projetado" sub="Pontos vermelhos marcam saldo negativo">
+   <Chart h={280}><LineChart data={chart} margin={{top:5,right:10,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={kbrl} tick={axTick} width={74} stroke="var(--ln)"/><Tooltip formatter={v=>brl(v)} contentStyle={ttStyle}/><Legend wrapperStyle={{fontSize:12}}/><ReferenceLine y={0} stroke="#d32f2f" strokeDasharray="4 3"/>
+    {grupo&&<Line dataKey="Consolidado" stroke="var(--ink)" strokeWidth={3} dot={mkDot('var(--ink)')} isAnimationActive={false}/>}
+    {emps.map(e=><Line key={e} dataKey={EMAP[e].curto} stroke={EMAP[e].cor} strokeWidth={grupo?1.5:3} dot={mkDot(EMAP[e].cor)} isAnimationActive={false}/>)}</LineChart></Chart>
+  </Card>
+  <Card title={`Grade de saldos · fotografia de ${fdl(snap.data)}`} sub="Saldo projetado de cada unidade por data; consolidado soma automaticamente"
+   right={<><input type="date" className="fld" value={nc} onChange={e=>setNc(e.target.value)} aria-label="Nova data"/><button className="btn" onClick={addCol} disabled={!nc}><Ic n="Plus"/>Coluna</button></>}>
+   <div className="scroll"><table className="t"><thead><tr><th className="stk">Empresa</th>{datas.map(d=><th key={d} style={{minWidth:110}}><span className="inline-flex items-center gap-1">{fd(d)}<button className="mu hover:text-[color:var(--acc)]" onClick={()=>rmCol(d)} aria-label={`Remover ${fd(d)}`}><Ic n="X" s={12}/></button></span><div className="font-normal text-[11px]">+{difD(snap.data,d)}d</div></th>)}{auxCols.map(([k,l])=><th key={k} className={k==='emp'?'sep':''} style={{minWidth:120}}>{l}</th>)}</tr></thead>
+   <tbody>
+    <tr className="tt hl"><td className="stk">Saldo consolidado do grupo</td>{serAll.map(r=><td key={r.d} className={r.cons<0?'neg negb':''}>{brl0(r.cons)}</td>)}{auxCols.map(([k])=><td key={k} className={k==='emp'?'sep':''}>{brl0(sum(EIDS,e=>snap.aux?.[e]?.[k]))}</td>)}</tr>
+    {emps.map(e=><tr key={e}><td className="stk"><span className="inline-flex items-center"><Dot c={EMAP[e].cor}/>{EMAP[e].nome}</span></td>{datas.map(d=>{const v=snap.saldos?.[e]?.[d];return <td key={d} className={v<0?'neg negb':''}><NumIn value={v??null} onChange={nv=>setV(e,d,nv)} title={`Saldo ${EMAP[e].nome} ${fd(d)}`}/></td>})}
+     {auxCols.map(([k,l])=><td key={k} className={k==='emp'?'sep':''}><NumIn value={snap.aux?.[e]?.[k]??null} onChange={v=>setA(e,k,v)} title={`${l} ${EMAP[e].nome}`}/></td>)}</tr>)}
+   </tbody></table></div>
+  </Card>
+  <Card title="Nova fotografia" sub="Cria uma análise numa nova data, com colunas no horizonte de 45 dias; copia os saldos das datas que coincidem com a fotografia selecionada">
+   <div className="flex flex-wrap gap-3 items-end"><label className="grid gap-1 text-[13px]"><span className="mu">Data da análise</span><input type="date" className="fld" value={nd} onChange={e=>setNd(e.target.value)}/></label>
+    <label className="grid gap-1 text-[13px]"><span className="mu">Intervalo entre colunas (dias)</span><input type="number" min="1" max="45" className="fld w-28" value={step} onChange={e=>setStep(e.target.value)}/></label>
+    <button className="btn pri" onClick={nova} disabled={!nd}><Ic n="Camera"/>Criar fotografia</button></div>
+  </Card>
+ </div>;
+}
+
+/* ---------- Módulo 5: DRE ---------- */
+function linhasDRE(d,consol){
+ const it=(k,l,x={})=>({t:'item',k,l,...x});
+ return [
+  it('receita','Receitas',{b:1,rec:1}),it('aberto','(−) Valores em Aberto',{ded:1}),
+  {t:'head',l:'CMO — Custo de Mão de Obra'},...CMO.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),
+  {t:'sum',l:'Total CMO',f:c=>c.cmo,cost:1,b:1},{t:'ratio',l:'% CMO sobre Receita',f:c=>div(c.cmo,c.R),cost:1},{t:'ratio',l:'% CMO sobre Despesas Totais',f:c=>div(c.cmo,c.desp)},
+  {t:'head',l:'Estoque e CMV contábil (realizado)'},
+  {t:'est',k:'ei',l:'Estoque inicial',ind:1},{t:'est',k:'compras',l:'(+) Compras do mês',ind:1},{t:'est',k:'ef',l:'(-) Estoque final',ind:1},
+  {t:'estc',l:'= CMV contábil (EI + Compras - EF)',f:c=>c.cmvEst,ind:1},
+  {t:'cmv',k:'cmv',l:'CMV',cost:1,b:1},
+  {t:'sum',l:'Primecost (CMO + CMV)',f:c=>c.prime,cost:1,b:1,hl:1},
+  {t:'item',k:'impostos',l:'Impostos',f:c=>c.imp,imp:1},
+  {t:'head',l:'Despesas Fixas'},...FIX.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),{t:'sum',l:'Total Fixas',f:c=>c.fix,cost:1,b:1},
+  {t:'head',l:'Despesas Variáveis'},...VAR.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),{t:'sum',l:'Total Variáveis',f:c=>c.var,cost:1,b:1},
+  {t:'head',l:'Despesas Financeiras'},...FIN.map(([k,l])=>it(k,l,{ind:1,cost:1,mdl:1})),{t:'sum',l:'Total Financeiras',f:c=>c.fin,cost:1,b:1},
+  {t:'sum',l:'Despesas Totais (CMO + CMV + Fixas + Variáveis + Financeiras)',f:c=>c.desp,cost:1,b:1},
+  {t:'total',l:'Resultado Operacional (EBITDA) = Receitas − Valores em Aberto − Impostos − Despesas Totais',f:c=>c.ebitda,good:1},
+  {t:'head',l:'Movimentações não operacionais e geração de caixa'},
+  it('dividendos','(−) Dividendos',{nop:1}),
+  {t:'sum',l:'(−) Empréstimos',f:c=>c.emp,nop:1,b:1},...(consol?[]:d.contratos.map(c=>it('c_'+c.id,c.nome,{ind:1,nop:1}))),
+  {t:'sum',l:'(−) Ativos / Investimentos',f:c=>c.atv,nop:1,b:1},...(consol?[]:d.ativos.map(a=>it('a_'+a.id,a.nome,{ind:1,nop:1,def:a.parcelas?a.total/a.parcelas:0}))),
+  it('aportes','(+) Aportes e Novos Empréstimos',{nop:1}),
+  {t:'total',l:'(=) Capex / Geração de Caixa Líquida',f:c=>c.ger,good:1,nop:1},
+ ];
+}
+function DRE({st,upd,filtro,setFiltro,ask,toast,pdf}){
+ const e=filtro==='grupo'?null:filtro;
+ const tabs=[['grupo','Consolidado'],...EIDS.map(x=>[x,EMAP[x].nome])];
+ return <div className="grid gap-4">
+  <div className="pt-2"><p className="mu text-[13px]">Balanço e DRE gerencial · orçado vs. realizado</p><h2 className="text-[30px] font-extrabold">{e?EMAP[e].nome:'Consolidado das 6 empresas'}</h2></div>
+  <div className="flex flex-wrap gap-1.5" role="tablist">{tabs.map(([k,l])=><button key={k} role="tab" aria-selected={filtro===k} className={`btn sm ${filtro===k?'pri':''}`} onClick={()=>setFiltro(k)}>{k!=='grupo'&&<Dot c={EMAP[k].cor}/>}{l}</button>)}</div>
+  {e?<DREEmpresa key={e} st={st} upd={upd} e={e} ask={ask} toast={toast} pdf={pdf}/>:<DREConsol st={st} pdf={pdf}/>}
+ </div>;
+}
+function pctCls(row,rp,ip){if(!ok(rp)||!ok(ip))return '';if(row.cost)return rp>ip+.0005?'neg':'pos';if(row.good)return rp>=ip-.0005?'pos':'neg';return ''}
+const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[data-src="${src}"]`)){res();return}const s=document.createElement('script');s.src=src;s.dataset.src=src;s.onload=res;s.onerror=()=>rej(new Error('lib'));document.head.appendChild(s)});
+const pdfTxt=t=>String(t??'').replace(/[\u2014\u2013\u2212]/g,'-').replace(/[\u00a0\u202f]/g,' ').replace(/[^\x00-\xFF]/g,'');
+async function montarPDFSecoes({titulo,sub,linhas,secoes,rodape,paisagem}){
+ await loadJs('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');await loadJs('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:paisagem?'landscape':'portrait',unit:'pt',format:'a4'});const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+ doc.setFillColor(21,19,17);doc.rect(0,0,W,58,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(pdfTxt(titulo),36,30);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfTxt(sub),36,46);
+ let y=76;doc.setTextColor(21,19,17);
+ for(const l of linhas||[]){const cor=l.cor==='neg'?[196,43,28]:l.cor==='pos'?[23,112,58]:[21,19,17];doc.setTextColor(...cor);doc.setFont('helvetica',l.b?'bold':'normal');doc.setFontSize(l.size||9);const t=doc.splitTextToSize(pdfTxt(l.t),W-72);doc.text(t,36,y);y+=t.length*((l.size||9)+3)+2}
+ const fx=c=>c&&typeof c==='object'?{...c,content:pdfTxt(c.content)}:pdfTxt(c);
+ for(const sc of secoes){if(y>H-120){doc.addPage();y=40}doc.setTextColor(21,19,17);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(pdfTxt(sc.titulo),36,y+12);
+  if(sc.nota){doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(100);const t=doc.splitTextToSize(pdfTxt(sc.nota),W-72);doc.text(t,36,y+24);y+=t.length*9}
+  if(!sc.body.length){doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(100);doc.text(pdfTxt(sc.vazio||'Sem lançamentos.'),36,y+30);y+=46;continue}
+  doc.autoTable({startY:y+20,head:[sc.head.map(pdfTxt)],body:sc.body.map(r=>r.map(fx)),theme:'grid',styles:{fontSize:7.5,cellPadding:2.5,halign:'right',lineColor:[220,215,205],lineWidth:.3,textColor:[21,19,17]},headStyles:{fillColor:[200,55,30],textColor:255,halign:'center'},columnStyles:{0:{halign:'left'},...(sc.cols||{})},margin:{left:36,right:36,bottom:30},didParseCell:dt=>{if(sc.destaque&&sc.destaque.includes(dt.column.index)&&!(dt.cell.colSpan>1)){if(dt.section==='head')dt.cell.styles.fillColor=[130,30,15];else{dt.cell.styles.fillColor=[251,235,229];dt.cell.styles.fontStyle='bold'}}}});
+  y=doc.lastAutoTable.finalY+22}
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7);doc.setTextColor(120);doc.setFont('helvetica','normal');doc.text(pdfTxt(`Grupo B&A · ${rodape||'Relatório de fluxo financeiro'} · gerado em ${fdl(hoje())} · página ${i} de ${n}`),36,H-14)}
+ return doc.output('blob');
+}
+async function montarPDF({titulo,sub,head,body}){
+ await loadJs('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');await loadJs('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js');
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
+ doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(pdfTxt(titulo),30,34);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(90);doc.text(pdfTxt(sub),30,48);
+ const fx=c=>c&&typeof c==='object'?{...c,content:pdfTxt(c.content)}:pdfTxt(c);
+ doc.autoTable({startY:58,head:[head.map(pdfTxt)],body:body.map(r=>r.map(fx)),theme:'grid',styles:{fontSize:6.5,cellPadding:2,halign:'right',lineColor:[220,215,205],lineWidth:.3,textColor:[21,19,17]},headStyles:{fillColor:[21,19,17],textColor:255,halign:'center'},columnStyles:{0:{halign:'left',cellWidth:150}},horizontalPageBreak:true,horizontalPageBreakRepeat:0,margin:{left:30,right:30,bottom:28},
+  didDrawPage:()=>{doc.setFontSize(7);doc.setTextColor(120);doc.text(pdfTxt(`Grupo B&A · Controle Executivo & Financeiro · gerado em ${fdl(hoje())}`),30,doc.internal.pageSize.getHeight()-14)}});
+ return doc.output('blob');
+}
+function cellTxt(row,c,side){
+ if(row.t==='est'||row.t==='estc'){if(side==='p')return ['-',''];const val=row.t==='estc'?c.cmvEst:(row.k==='ei'?c.ei:c.v[row.k]);const pp=row.k==='compras'||row.t==='estc'?div(val,c.R):null;return [val==null?'-':brl(+val),pp!=null?pct(pp):'']}
+ if(row.t==='ratio')return ['',pct(row.f(c))];
+ let v;if(row.imp)v=c.imp;else if(row.t==='item')v=c.v[row.k]??(row.def&&c.R>0?row.def:null);else if(row.t==='cmv')v=c.cmv;else v=row.f(c);
+ const p=row.rec?(c.R?1:null):div(typeof v==='number'?v:+v||0,c.R);
+ return [v==null||(v===0&&!c.R)?'-':brl(+v),row.info||row.nop&&row.t==='item'?'':pct(p)];
+}
+function dreMatriz(rows,meses,cols,model){
+ const n=1+(model?2:0)+meses.length*4;
+ const head=['Conta',...(model?['Modelo atual','Modelo ideal']:[]),...meses.flatMap(ym=>[mesCurto(ym)+' Planejado','%',mesCurto(ym)+' Realizado','%'])];
+ const body=rows.map(row=>{if(row.t==='head')return [{content:row.l,colSpan:n,styles:{fontStyle:'bold',fillColor:[243,241,237],halign:'left'}}];
+  const cells=[(row.ind?'    ':'')+row.l+(row.imp&&model?` (${pct(model.imp,2)})`:'')];
+  if(model)cells.push(...model.txt(row));
+  for(const ym of meses)for(const side of ['p','r'])cells.push(...cellTxt(row,cols[ym][side],side));
+  return row.b||row.t==='total'?cells.map(c=>({content:c,styles:{fontStyle:'bold'}})):cells});
+ return {head,body};
+}
+function DRETabela({rows,meses,cols,model,edit,e}){
+ // cols[ym] = {p,r} computed ; model = {a,i} computed or null ; edit(side,ym,k,v) ; e = empresa
+ const cell=(row,c,side,ym)=>{
+  if(row.t==='head')return null;
+  if(row.t==='est'||row.t==='estc'){if(side==='p')return <><td className="sep mu">—</td><td></td></>;
+   const val=row.t==='estc'?c.cmvEst:(row.k==='ei'?c.ei:c.v[row.k]);const pp=row.k==='compras'||row.t==='estc'?div(val,c.R):null;
+   return <><td style={{minWidth:110}} className={row.t==='estc'?'b':''}>{row.t==='est'&&edit&&!cols[ym].lock?<NumIn value={c.v[row.k]??null} ph={row.k==='ei'&&c.ei!=null?nf(c.ei,2):''} onChange={nv=>edit('real',ym,row.k,nv)} title={`${row.l} ${mesCurto(ym)}${row.k==='ei'?' (em branco = estoque final do mês anterior)':''}`}/>:(val==null?'—':brl(val))}</td><td className="mu">{pp!=null?pct(pp):''}</td></>}
+  if(row.t==='ratio'){const v=row.f(c);const ip=model?row.f(model.i):null;return <><td></td><td className={side==='r'?pctCls(row,v,ip):''}>{pct(v)}</td></>}
+  let v;if(row.imp)v=c.imp;else if(row.t==='item')v=c.v[row.k]??(row.def&&c.R>0?row.def:null);else if(row.t==='cmv')v=c.cmv;else v=row.f(c);
+  const p=row.rec?(c.R?1:null):div(typeof v==='number'?v:+v||0,c.R);
+  const ip=model?(row.t==='item'||row.t==='cmv'?(row.t==='cmv'?model.i.cmv:model.i.v[row.k]):row.f?row.f(model.i):null):null;
+  const editable=edit&&(row.t==='item'||(row.t==='cmv'&&side==='r'))&&!(side==='r'&&cols[ym].lock);
+  return <><td className={(side==='p'?'sep ':'')+(row.b||row.t==='total'?'b ':'')+(row.t==='total'?cor(v,true):'')} style={{minWidth:110}}>{editable?<NumIn value={c.v[row.k]??null} ph={row.imp?(c.R>0?nf(c.impCalc,2):''):row.t==='cmv'&&c.cmvEst!=null?nf(c.cmvEst,2):row.def&&c.R>0?nf(row.def):''} onChange={nv=>edit(side==='p'?'plan':'real',ym,row.k,nv)} title={`${row.l} ${side==='p'?'planejado':'realizado'} ${mesCurto(ym)}${row.imp?' (em branco = alíquota × receita)':''}`}/>:(v==null||(v===0&&!c.R)?'—':brl(v))}</td>
+   <td className={(side==='r'&&!row.nop?pctCls(row,p,ip):'')+' mu'}>{row.info||row.nop&&row.t==='item'?'':pct(p)}</td></>;
+ };
+ return <div className="scroll"><table className="t"><thead>
+  <tr><th className="stk" rowSpan={2} style={{minWidth:230}}>Conta</th>{model&&<><th rowSpan={2} className="sep">Modelo atual</th><th rowSpan={2}>Modelo ideal</th></>}{meses.map(ym=><th key={ym} colSpan={4} className="sep l">{cols[ym].hdr}</th>)}</tr>
+  <tr>{meses.map(ym=><Fragment key={ym}><th className="sep">Planejado R$</th><th>%</th><th>Realizado R$</th><th>%</th></Fragment>)}</tr></thead>
+  <tbody>{rows.map((row,ix)=>row.t==='head'?<tr key={ix} className="hd"><td className="stk">{row.l}</td><td colSpan={(model?2:0)+meses.length*4}></td></tr>:
+   <tr key={ix} className={row.t==='total'?'tt':row.hl?'hl':''}><td className={`stk ${row.b||row.t==='total'?'b':''}`} style={{paddingLeft:row.ind?24:8}}>{row.l}{row.imp&&model?<span className="mu font-normal"> ({pct(model.imp,2)})</span>:''}</td>
+    {model&&model.cells(row)}
+    {meses.map(ym=><Fragment key={ym}>{cell(row,cols[ym].p,'p',ym)}{cell(row,cols[ym].r,'r',ym)}</Fragment>)}</tr>)}</tbody></table></div>;
+}
+function DREEmpresa({st,upd,e,ask,toast,pdf}){
+ const [mx,setMx]=useState('');const [todas,setTodas]=useState(false);
+ const ocKey='gba-dre-oc-'+e;const [oc,setOc]=useState(()=>{try{return JSON.parse(lsGet(ocKey))||[]}catch(x){return []}});
+ const toggleOc=ym=>{const n=oc.includes(ym)?oc.filter(x=>x!==ym):[...oc,ym];setOc(n);lsSet(ocKey,JSON.stringify(n))};
+ const d=st.dre[e];const imp=st.config.imposto[e];const meta=st.config.metaCMV[e];
+ const fech=ym=>!!d.fech?.[ym];
+ const toggleFech=ym=>fech(ym)?ask(`Reabrir o realizado de ${mesCurto(ym)} (${EMAP[e].nome})? Os valores realizados voltam a poder ser alterados e o mês poderá ser excluído.`,()=>{upd(s=>{delete s.dre[e].fech[ym]});toast(`Realizado de ${mesCurto(ym)} reaberto`)})
+  :ask(`Fechar o realizado de ${mesCurto(ym)} (${EMAP[e].nome})? Os valores realizados ficam travados e o mês não pode ser excluído enquanto estiver fechado.`,()=>{upd(s=>{const x=s.dre[e];x.fech=x.fech||{};x.fech[ym]=hoje()});toast(`Realizado de ${mesCurto(ym)} fechado`)});
+ const rows=linhasDRE(d,false);const todos=[...d.meses].sort();const meses=todos.filter(ym=>!oc.includes(ym));
+ const cols=Object.fromEntries(meses.map(ym=>[ym,{lock:fech(ym),hdr:<span className="inline-flex items-center gap-2">{mesCurto(ym)}<button className={`btn sm ${fech(ym)?'pri':''}`} onClick={()=>toggleFech(ym)} title={fech(ym)?`Fechado em ${fdl(d.fech[ym])}: clique para reabrir`:'Travar os valores realizados deste mês'}><Ic n={fech(ym)?'Lock':'Unlock'} s={13}/>{fech(ym)?'Realizado fechado':'Fechar realizado'}</button><button className="btn sm" onClick={()=>gerarPlan(ym)} title="Preencher planejado pelo Modelo Ideal"><Ic n="Wand2" s={13}/>Plan. ideal</button><button className="btn sm" onClick={()=>receitaDiario(ym)} title="Receita planejada = previsão diária; realizada = faturamento lançado"><Ic n="RefreshCw" s={13}/>Receita</button></span>,p:cPlan(st,e,ym),r:cReal(st,e,ym)}]));
+ const mA=cDRE({receita:1,...d.atual},{imp,model:1}),mI=cDRE({receita:1,...d.ideal},{imp,cmvMeta:meta,model:1});
+ const setM=(side,k,v)=>upd(s=>{if(side==='ideal'&&k==='cmv')s.config.metaCMV[e]=v??0;else s.dre[e][side][k]=v});
+ const model={a:mA,i:mI,imp,txt:row=>{if(row.nop||row.info||row.ded||row.t==='est'||row.t==='estc')return ['-','-'];if(row.rec)return ['100%','100%'];if(row.t==='item'&&row.mdl)return [pct(d.atual[row.k]),pct(d.ideal[row.k])];if(row.t==='cmv')return [pct(d.atual.cmv),pct(meta)];return [pct(row.f(mA)),pct(row.f(mI))]},cells:row=>{
+  if(row.nop||row.info||row.ded||row.t==='est'||row.t==='estc')return <><td className="sep mu">—</td><td className="mu">—</td></>;
+  if(row.rec)return <><td className="sep">100%</td><td>100%</td></>;
+  if(row.t==='item'&&row.mdl)return <><td className="sep" style={{minWidth:84}}><NumIn kind="pct" value={d.atual[row.k]??null} onChange={v=>setM('atual',row.k,v)} title={`Modelo atual ${row.l}`}/></td><td style={{minWidth:84}}><NumIn kind="pct" value={d.ideal[row.k]??null} onChange={v=>setM('ideal',row.k,v)} title={`Modelo ideal ${row.l}`}/></td></>;
+  if(row.t==='cmv')return <><td className="sep"><NumIn kind="pct" value={d.atual.cmv??null} onChange={v=>setM('atual','cmv',v)} title="Modelo atual CMV"/></td><td><NumIn kind="pct" value={meta} onChange={v=>setM('ideal','cmv',v)} title="Meta de CMV (modelo ideal)"/></td></>;
+  const a=row.f(mA),i=row.f(mI);return <><td className={`sep ${row.b||row.t==='total'?'b':''}`}>{pct(a)}</td><td className={`${row.b||row.t==='total'?'b':''} ${row.t==='total'?cor(i,true):''}`}>{pct(i)}</td></>;
+ }};
+ const edit=(side,ym,k,v)=>side==='real'&&fech(ym)?toast(`O realizado de ${mesCurto(ym)} está fechado`):upd(s=>{const vv=s.dre[e].vals[ym]||(s.dre[e].vals[ym]={plan:{},real:{}});(vv[side]||(vv[side]={}))[k]=v});
+ function gerarPlan(ym){ask(`Preencher o planejado de ${mesCurto(ym)} (${EMAP[e].nome}) aplicando o Modelo Ideal sobre a receita planejada? CMO, fixas e variáveis serão substituídos.`,()=>{upd(s=>{const vv=s.dre[e].vals[ym]||(s.dre[e].vals[ym]={plan:{},real:{}});const p=vv.plan||(vv.plan={});if(!p.receita){const m=s.meses[ym];if(m)p.receita=Math.round(sum(diasMes(ym),x=>m.dias?.[x]?.[e]?.prev))}for(const k of OPK)p[k]=Math.round((s.dre[e].ideal[k]||0)*(p.receita||0))});toast('Planejado gerado pelo Modelo Ideal')})}
+ function receitaDiario(ym){const m=st.meses[ym];if(!m){toast(`Sem lançamentos diários em ${mesCurto(ym)}`);return}upd(s=>{const vv=s.dre[e].vals[ym]||(s.dre[e].vals[ym]={plan:{},real:{}});const r=resumoMes(s.meses[ym],e,ym);(vv.plan||(vv.plan={})).receita=Math.round(r.orig);if(r.nReal&&!s.dre[e].fech?.[ym])(vv.real||(vv.real={})).receita=Math.round(r.real)});toast(`Receita de ${mesCurto(ym)} puxada do faturamento diário`)}
+ const addMes=(n,todas)=>{if(!n)return;const alvo=todas?EIDS:[e];const novos=alvo.filter(x=>!(st.dre[x]?.meses||[]).includes(n));if(!novos.length){toast(`${mesCurto(n)} já existe no DRE`);return}
+  upd(s=>{for(const x of novos){const d=s.dre[x];d.meses.push(n);d.meses.sort();if(!d.vals[n]&&d.removidos?.[n]){d.vals[n]=d.removidos[n];delete d.removidos[n]}if(!d.vals[n]){const m=s.meses[n];const v={plan:{},real:{}};if(m){const r=resumoMes(m,x,n);if(r.orig)v.plan.receita=Math.round(r.orig);if(r.nReal)v.real.receita=Math.round(r.real)}d.vals[n]=v}}});
+  toast(`${mesCurto(n)} adicionado ao DRE${todas?' de todas as empresas':''}`)};
+ const primeiro=meses[0]||hoje().slice(0,7),ultimo=meses[meses.length-1]||hoje().slice(0,7);
+ const rmMes=ym=>fech(ym)?toast(`${mesCurto(ym)} está com o realizado fechado: reabra antes de excluir`):ask(`Excluir ${mesCurto(ym)} do DRE de ${EMAP[e].nome}? Os lançamentos vão para "Meses excluídos" e podem ser restaurados. Para só esconder a coluna, use Ocultar.`,()=>{upd(s=>{const x=s.dre[e];x.meses=x.meses.filter(m=>m!==ym);if(x.vals[ym]){x.removidos=x.removidos||{};x.removidos[ym]=x.vals[ym]}delete x.vals[ym]});toast(`${mesCurto(ym)} excluído (pode ser restaurado)`)});
+ const restaurar=ym=>{upd(s=>{const x=s.dre[e];if(!x.meses.includes(ym)){x.meses.push(ym);x.meses.sort()}x.vals[ym]=x.removidos[ym];delete x.removidos[ym]});toast(`${mesCurto(ym)} restaurado`)};
+ const rem=Object.keys(d.removidos||{}).sort();
+ const lc=lastClosed(st,e);
+ const ks=lc?[['Receita',brl0(lc.r.R),''],['Primecost',pct(div(lc.r.prime,lc.r.R)),pctCls({cost:1},div(lc.r.prime,lc.r.R),mI.prime)],['EBITDA',`${brl0(lc.r.ebitda)} · ${pct(div(lc.r.ebitda,lc.r.R))}`,cor(lc.r.ebitda,true)],['Geração de caixa',brl0(lc.r.ger),cor(lc.r.ger,true)]]:[];
+ return <>
+  {lc&&<div className="grid gap-3" style={{gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))'}}>{ks.map(([l,v,c])=><div key={l} className="pn rounded-lg p-3"><p className="mu text-[12px]">{l} · realizado {mesCurto(lc.ym)}</p><p className={`text-[22px] font-extrabold ${c}`}>{v}</p></div>)}</div>}
+  <Card title="DRE gerencial" sub={`${EMAP[e].tipo} · % sobre a receita; realizado em vermelho quando pior que o Modelo Ideal`}
+   right={<><label className="flex items-center gap-2 text-[13px]"><span className="mu">Alíquota de impostos</span><span className="fld inline-flex items-center w-24"><NumIn kind="pct" value={imp} onChange={v=>upd(s=>{s.config.imposto[e]=v??0})} title="Alíquota de impostos"/></span></label>{pdf&&<button className="btn pri" onClick={()=>pdf(`DRE ${EMAP[e].nome} ${hoje()}.pdf`,{titulo:`DRE gerencial - ${EMAP[e].nome}`,sub:`${EMAP[e].tipo} · alíquota de impostos ${pct(imp,2)} · meta de CMV ${pct(meta)} · ${meses.map(mesCurto).join(', ')}`,...dreMatriz(rows,meses,cols,model)})}><Ic n="FileDown"/>Baixar PDF</button>}<button className="btn" onClick={()=>addMes(addM(primeiro,-1),todas)} title="Adicionar o mês anterior ao primeiro"><Ic n="Plus"/>{mesCurto(addM(primeiro,-1))}</button><button className="btn" onClick={()=>addMes(addM(ultimo,1),todas)} title="Adicionar o mês seguinte ao último"><Ic n="Plus"/>{mesCurto(addM(ultimo,1))}</button>
+    <span className="inline-flex items-center gap-1"><input type="month" className="fld" value={mx} onChange={ev=>setMx(ev.target.value)} aria-label="Escolher mês"/><button className="btn" disabled={!mx} onClick={()=>addMes(mx,todas)}>Adicionar</button></span>
+    <label className="flex items-center gap-1.5 text-[13px]"><input type="checkbox" checked={todas} onChange={ev=>setTodas(ev.target.checked)}/>em todas as empresas</label></>}>
+   <DRETabela rows={rows} meses={meses} cols={cols} model={model} edit={edit} e={e}/>
+   <div className="grid gap-2 mt-3 text-[13px]">
+    <div className="flex flex-wrap gap-2 items-center"><span className="mu">Colunas:</span>{todos.map(ym=><span key={ym} className="inline-flex gap-1"><button className={`btn sm ${oc.includes(ym)?'':''}`} onClick={()=>toggleOc(ym)} title={oc.includes(ym)?'Mostrar este mês':'Esconder este mês só na sua tela (não apaga nada)'}><Ic n={oc.includes(ym)?'Eye':'EyeOff'} s={12}/>{oc.includes(ym)?'Mostrar':'Ocultar'} {mesCurto(ym)}</button><button className="btn sm" disabled={fech(ym)} onClick={()=>rmMes(ym)} title={fech(ym)?'Realizado fechado: reabra para excluir':'Excluir o mês (pode ser restaurado)'} aria-label={`Excluir ${mesCurto(ym)}`}><Ic n="Trash2" s={12}/></button></span>)}</div>
+    {rem.length>0&&<div className="flex flex-wrap gap-2 items-center"><span className="mu">Meses excluídos:</span>{rem.map(ym=><button key={ym} className="btn sm" onClick={()=>restaurar(ym)}><Ic n="RotateCcw" s={12}/>Restaurar {mesCurto(ym)}</button>)}</div>}
+   </div>
+  </Card>
+  <div className="grid gap-4 lg:grid-cols-2">
+   <Card title="Contratos de empréstimo" sub="Cada contrato vira uma linha em (−) Empréstimos" right={<button className="btn sm" onClick={()=>upd(s=>{s.dre[e].contratos.push({id:uid(),nome:'Novo contrato'})})}><Ic n="Plus" s={13}/>Contrato</button>}>
+    {d.contratos.length?<table className="t"><tbody>{d.contratos.map(c=><tr key={c.id}><td className="l"><input className="nin" style={{textAlign:'left'}} defaultValue={c.nome} onBlur={ev=>{const v=ev.target.value.trim();if(v&&v!==c.nome)upd(s=>{s.dre[e].contratos.find(x=>x.id===c.id).nome=v})}} aria-label="Nome do contrato"/></td><td style={{width:44}}><button className="btn sm" aria-label={`Remover ${c.nome}`} onClick={()=>ask(`Remover o contrato ${c.nome} e seus lançamentos?`,()=>upd(s=>{s.dre[e].contratos=s.dre[e].contratos.filter(x=>x.id!==c.id)}))}><Ic n="Trash2" s={13}/></button></td></tr>)}</tbody></table>:<p className="mu text-sm">Nenhum contrato cadastrado.</p>}
+   </Card>
+   <Card title="Ativos e investimentos parcelados" sub="A parcela entra no DRE de cada mês com receita, salvo valor lançado" right={<button className="btn sm" onClick={()=>upd(s=>{s.dre[e].ativos.push({id:uid(),nome:'Novo ativo',total:0,parcelas:12,pagas:0})})}><Ic n="Plus" s={13}/>Ativo</button>}>
+    {d.ativos.length?<div className="scroll"><table className="t"><thead><tr><th className="l">Descrição</th><th>Valor total</th><th>Parcelas</th><th>Pagas</th><th>Parcela</th><th>Saldo a pagar</th><th></th></tr></thead><tbody>{d.ativos.map(a=>{const sa=(f,v)=>upd(s=>{s.dre[e].ativos.find(x=>x.id===a.id)[f]=v});const parc=a.parcelas?a.total/a.parcelas:0;return <tr key={a.id}>
+     <td className="l" style={{minWidth:150}}><input className="nin" style={{textAlign:'left'}} defaultValue={a.nome} onBlur={ev=>{const v=ev.target.value.trim();if(v&&v!==a.nome)sa('nome',v)}} aria-label="Descrição do ativo"/></td>
+     <td style={{minWidth:110}}><NumIn value={a.total} onChange={v=>sa('total',v??0)} title="Valor total"/></td><td style={{minWidth:60}}><NumIn kind="int" value={a.parcelas} onChange={v=>sa('parcelas',Math.max(1,v||1))} title="Parcelas"/></td><td style={{minWidth:60}}><NumIn kind="int" value={a.pagas} onChange={v=>sa('pagas',v??0)} title="Parcelas pagas"/></td>
+     <td>{brl(parc)}</td><td>{brl(Math.max(0,a.total-parc*(a.pagas||0)))}</td><td><button className="btn sm" aria-label={`Remover ${a.nome}`} onClick={()=>ask(`Remover o ativo ${a.nome}?`,()=>upd(s=>{s.dre[e].ativos=s.dre[e].ativos.filter(x=>x.id!==a.id)}))}><Ic n="Trash2" s={13}/></button></td></tr>})}
+     <tr className="tt"><td className="l">Total</td><td>{brl(sum(d.ativos,a=>a.total))}</td><td></td><td></td><td>{brl(sum(d.ativos,a=>a.parcelas?a.total/a.parcelas:0))}</td><td>{brl(sum(d.ativos,a=>Math.max(0,a.total-(a.parcelas?a.total/a.parcelas:0)*(a.pagas||0))))}</td><td></td></tr></tbody></table></div>:<p className="mu text-sm">Nenhum ativo cadastrado.</p>}
+   </Card>
+  </div>
+ </>;
+}
+function DREConsol({st,pdf}){
+ const meses=[...new Set(EIDS.flatMap(e=>st.dre[e]?.meses||[]))].sort();
+ const agg=(ym,side)=>{const cs=EIDS.filter(e=>st.dre[e]).map(e=>side==='p'?cPlan(st,e,ym):cReal(st,e,ym));const v={};for(const c of cs)for(const [k,x] of Object.entries(c.v))if(!k.startsWith('c_')&&!k.startsWith('a_'))v[k]=(v[k]||0)+(+x||0);v.cmv=sum(cs,c=>c.cmv);for(const k of ['ei','ef','compras']){delete v[k];if(cs.some(c=>c[k]!=null))v[k]=sum(cs,c=>c[k])}return cDRE(v,{abs:{imp:sum(cs,c=>c.imp),emp:sum(cs,c=>c.emp),atv:sum(cs,c=>c.atv)}})};
+ const cols=Object.fromEntries(meses.map(ym=>[ym,{hdr:mesCurto(ym),p:agg(ym,'p'),r:agg(ym,'r')}]));
+ const data=meses.map(ym=>({n:mesCurto(ym),'EBITDA planejado':cols[ym].p.ebitda,'EBITDA realizado':cols[ym].r.R?cols[ym].r.ebitda:null,'Geração de caixa realizada':cols[ym].r.R?cols[ym].r.ger:null}));
+ return <>
+  <Card title="Resultado do grupo por mês" sub="Soma das seis empresas"><Chart h={240}><BarChart data={data} margin={{top:5,right:5,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={kbrl} tick={axTick} width={70} stroke="var(--ln)"/><Tooltip formatter={v=>brl(v)} contentStyle={ttStyle} cursor={{fill:'var(--pn2)'}}/><Legend wrapperStyle={{fontSize:12}}/><ReferenceLine y={0} stroke="var(--mu)"/><Bar dataKey="EBITDA planejado" fill="#b9b2a8" radius={[3,3,0,0]}/><Bar dataKey="EBITDA realizado" fill="#151311" radius={[3,3,0,0]}/><Bar dataKey="Geração de caixa realizada" fill="#c8371e" radius={[3,3,0,0]}/></BarChart></Chart></Card>
+  <Card title="DRE consolidado" sub="Somente leitura · edite em cada empresa" right={pdf&&<button className="btn pri" onClick={()=>pdf(`DRE Consolidado ${hoje()}.pdf`,{titulo:'DRE gerencial - Consolidado das 6 empresas',sub:meses.map(mesCurto).join(', '),...dreMatriz(linhasDRE(null,true),meses,Object.fromEntries(meses.map(ym=>[ym,{p:cols[ym].p,r:cols[ym].r}])),null)})}><Ic n="FileDown"/>Baixar PDF</button>}><DRETabela rows={linhasDRE(null,true)} meses={meses} cols={cols} model={null} edit={null}/></Card>
+ </>;
+}
+
+/* ---------- Módulo 6: Fluxo financeiro ---------- */
+const nrm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const FX_ESP=[['TIN','Transf. entrada'],['TOUT','Transf. saída'],['DNO','Desp. não operacional'],['RNO','Rec. não operacional'],['PBA','Pagamentos B&A'],['RBA','Receitas B&A']];
+const FX_IN=new Set(['receita','aportes','RNO','RBA','TIN']);
+const FX_GRUPOS=[{g:'Resultado',items:[['receita','Receitas'],['aberto','Em aberto (deduz do resultado)'],['compras','Compras (CMV)'],['impostos','Impostos']]},{g:'CMO',items:CMO},{g:'Despesas fixas',items:FIX},{g:'Despesas variáveis',items:VAR},{g:'Despesas financeiras',items:FIN},
+ {g:'Não operacionais (DRE)',items:[['dividendos','Dividendos'],['emprestimos','Empréstimos'],['ativos','Ativos / Investimentos'],['aportes','Aportes e novos empréstimos']]},{g:'Indicadores (fora do resultado)',items:[...FX_ESP,['ign','Ignorar']]}];
+const FX_LABEL=Object.fromEntries(FX_GRUPOS.flatMap(g=>g.items));
+const DEPARA_PADRAO={credito:'receita',debito:'receita',pix:'receita',dinheiro:'receita','receita nao identificada':'receita','custo dos produtos':'compras','custo embalagem':'compras',consumiveis:'consumiveis',salario:'salarios',salarios:'salarios','encargos trabalhistas':'encargos',encargos:'encargos',extra:'extras',extras:'extras','horas extras':'horasExtras','custo extra':'custoExtra','comissao (10%)':'comissao',comissao:'comissao','vale transporte':'transporte',ferias:'ferias','13o salario':'decimo','13 salario':'decimo','decimo terceiro':'decimo',rescisao:'turnover',uniforme:'uniforme','custo gestao':'gestao',gestao:'gestao',contabilidade:'contab',aluguel:'aluguel','custo compartilhado':'compartilhado',internet:'internet','locacao de equipamentos':'cameras',sistema:'sistemas',sistemas:'sistemas','mensalidade bancaria':'bancaria','em aberto':'aberto','valores em aberto':'aberto','valor em aberto':'aberto',seguro:'seguro',seguros:'seguro','despesa financeira':'despFin','desp nao identificada':'naoIdent','desp. nao identificada':'naoIdent','despesa nao identificada':'naoIdent','despesas nao identificadas':'naoIdent','despesas financeiras':'despFin','apoios e convenios':'apoios',agua:'agua',energia:'energia',gas:'gas',logistica:'motoboy',motoboy:'motoboy',manutencao:'manutencao','despesa artistas':'atracoes',atracoes:'atracoes',marketing:'marketing',comercial:'marketing',impostos:'impostos',dividendos:'dividendos',aportes:'aportes','transf entrada':'TIN','transf. entrada':'TIN','transf saida':'TOUT','transf. saida':'TOUT','desp nao operacional':'DNO','desp. nao operacional':'DNO','despesa nao operacional':'DNO','rec nao operacional':'RNO','rec. nao operacional':'RNO','receita nao operacional':'RNO'};
+const fxKey=cat=>nrm(cat)||'(sem categoria)';
+function fxDestino(cat,dp){const n=fxKey(cat);if(dp&&dp[n])return dp[n];if(/^pagamentos? b ?& ?a\b/.test(n))return 'PBA';if(/^receitas? b ?& ?a\b/.test(n))return 'RBA';return DEPARA_PADRAO[n]||null}
+function casaDe(r){r=nrm(r);if(!r)return null;if(/conego/.test(r))return 'conego';if(/serra/.test(r))return 'serra';if(/feitoria/.test(r))return 'feitoria';if(/sava/.test(r))return 'sava';if(/rua|burguer|burger|pizza/.test(r))return 'rua';if(/\bcd\b|producao/.test(r))return 'cd';return null}
+function fxCasa(cat,obs){let r=nrm(cat).replace(/^(pagamentos?|receitas?) b ?& ?a/,'').trim();if(!r)r=nrm(obs);if(!r)return '(não informada)';if(/conego/.test(r))return 'conego';if(/serra/.test(r))return 'serra';if(/feitoria/.test(r))return 'feitoria';if(/sava/.test(r))return 'sava';if(/rua|burguer|burger|pizza/.test(r))return 'rua';if(/\bcd\b|producao/.test(r))return 'cd';return r}
+const casaNome=h=>EMAP[h]?.nome||h;
+function fxCalc(lists,dp){
+ const R={t:{},n:{},cats:{},sem:{n:0,v:0},contas:{},ba:{},cred:0,deb:0,qt:0};const ccs=[];
+ for(const {e,rows} of lists)for(const r of rows){const [,,v,s,,cat,obs,conta]=r;R.qt++;if(s>0)R.cred+=v;else R.deb+=v;
+  const key=fxKey(cat);const dest=fxDestino(cat,dp);
+  const c=R.cats[key]||(R.cats[key]={label:cat||'(sem categoria)',n:0,cred:0,deb:0,dest});c.n++;if(s>0)c.cred+=v;else c.deb+=v;
+  const ck=conta||'(sem conta)';const ct=R.contas[ck]||(R.contas[ck]={in:0,out:0});if(s>0)ct.in+=v;else ct.out+=v;
+  if(!dest){R.sem.n++;R.sem.v+=v;continue}if(dest==='ign')continue;
+  const val=v*s*(FX_IN.has(dest)?1:-1);R.t[dest]=(R.t[dest]||0)+val;R.n[dest]=(R.n[dest]||0)+1;
+  if(dest==='PBA'||dest==='RBA'){const h=fxCasa(cat,obs);const b=R.ba[e+'|'+h]||(R.ba[e+'|'+h]={e,h,pag:0,rec:0,cc:0});if(dest==='PBA')b.pag+=val;else b.rec+=val}
+  if(dest==='compartilhado')ccs.push({e,h:casaDe(obs),val})}
+ for(const c of ccs){let h=c.h;if(!h){const cp=Object.values(R.ba).filter(b=>b.e===c.e&&EMAP[b.h]);h=cp.length===1?cp[0].h:'(não informada)'}const b=R.ba[c.e+'|'+h]||(R.ba[c.e+'|'+h]={e:c.e,h,pag:0,rec:0,cc:0});b.cc+=c.val}
+ for(const b of Object.values(R.ba))b.saldo=b.pag-b.rec-b.cc;
+ const g=k=>R.t[k]||0;
+ R.receita=g('receita');R.compras=g('compras');R.cmo=sum(CMO,x=>g(x[0]));R.fix=sum(FIX,x=>g(x[0]));R.var=sum(VAR,x=>g(x[0]));R.fin=sum(FIN,x=>g(x[0]));R.imp=g('impostos');R.aberto=g('aberto');
+ R.saidasOp=R.aberto+R.compras+R.cmo+R.fix+R.var+R.fin+R.imp;R.resOp=R.receita-R.saidasOp;R.ger=R.resOp-g('dividendos')-g('emprestimos')-g('ativos')+g('aportes');R.difTransf=g('TIN')-g('TOUT');
+ return R;
+}
+const MESABR={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+function fxData(v){if(v==null||v==='')return null;if(v instanceof Date&&!isNaN(v))return `${v.getFullYear()}-${pad(v.getMonth()+1)}-${pad(v.getDate())}`;
+ if(typeof v==='number'){if(v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`}return null}
+ const s=String(v).trim().toLowerCase();let m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+ if(m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))return `${m[3].length===2?'20'+m[3]:m[3]}-${pad(+m[2])}-${pad(+m[1])}`;
+ if(m=s.match(/^(\d{1,2})[-\s\/.]+([a-zç]{3})[a-zç.]*[-\s\/.]+(\d{4})/))return MESABR[m[2]]?`${m[3]}-${pad(MESABR[m[2]])}-${pad(+m[1])}`:null;
+ return null}
+function fxValor(v){if(v==null||v==='')return null;if(typeof v==='number')return Math.abs(v);const s=String(v).replace(/[()R$\s ]/g,'').replace(/^-/,'');if(!s||!/\d/.test(s))return null;const n=parseNum(s);return n==null?null:Math.abs(n)}
+function parseDelim(txt){const s=txt.replace(/\r/g,'');const amostra=s.slice(0,6000);const cnt=c=>amostra.split(c).length;const del=cnt('\t')>5?'\t':cnt(';')>=cnt(',')?';':',';
+ const out=[];let row=[],cur='',q=false;
+ for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"'&&cur==='')q=true;else if(ch===del){row.push(cur);cur=''}else if(ch==='\n'){row.push(cur);out.push(row);row=[];cur=''}else cur+=ch}
+ if(cur||row.length){row.push(cur);out.push(row)}return out}
+function fxParse(rows){
+ let hi=-1;for(let i=0;i<Math.min(rows.length,50);i++){const c=(rows[i]||[]).map(nrm);if(c.includes('data')&&c.some(x=>x.startsWith('categoria'))){hi=i;break}}
+ if(hi<0)return {erro:'Não encontrei a linha de cabeçalho com as colunas Data e Categoria.'};
+ const H=rows[hi].map(nrm);const col=f=>H.findIndex(f);
+ const ix={d:col(x=>x==='data'),l:col(x=>x.startsWith('lancamento')||x.startsWith('historico')||x.startsWith('descricao')),c:col(x=>x.startsWith('credito')),b:col(x=>x.startsWith('debito')),f:col(x=>x.startsWith('forn')||x.startsWith('fonercedor')),k:col(x=>x.startsWith('categoria')),o:col(x=>x.startsWith('observ')),t:col(x=>x==='conta'||x.startsWith('conta ')||x==='banco')};
+ if(ix.c<0||ix.b<0)return {erro:'Não encontrei as colunas Crédito e Débito.'};
+ const out=[],meses={};let ign=0;
+ for(const r of rows.slice(hi+1)){if(!r)continue;const d=fxData(r[ix.d]);const cv=fxValor(r[ix.c]),dv=fxValor(r[ix.b]);const v=cv||dv;
+  if(!d||!v){if(r.some(x=>String(x??'').trim()))ign++;continue}
+  const g=i=>i<0?'':String(r[i]??'').trim();
+  out.push([d,g(ix.l).slice(0,120),Math.round(v*100)/100,cv?1:-1,g(ix.f).slice(0,60),g(ix.k).slice(0,60),g(ix.o).slice(0,80),g(ix.t).slice(0,40)]);meses[d.slice(0,7)]=(meses[d.slice(0,7)]||0)+1}
+ const ym=Object.entries(meses).sort((a,b)=>b[1]-a[1])[0]?.[0];
+ return {rows:out,ym,meses,ign};
+}
+async function lerArquivo(file){const n=file.name.toLowerCase();
+ if(/\.pdf$/.test(n))throw new Error('pdf');
+ if(/\.(xlsx|xls|xlsm|ods)$/.test(n)){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const wb=window.XLSX.read(await file.arrayBuffer());return wb.SheetNames.map(s=>({nome:s,rows:window.XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:true,defval:''})}))}
+ return [{nome:file.name,rows:parseDelim(await file.text())}]}
+function FxImport({st,upd,emp0,onClose,toast,ask}){
+ const [emp,setEmp]=useState(emp0||'');const [abas,setAbas]=useState(null);const [ai,setAi]=useState(0);const [txt,setTxt]=useState('');const [nome,setNome]=useState('');const [err,setErr]=useState('');const [ymSel,setYmSel]=useState('');
+ const p=useMemo(()=>abas?fxParse(abas[ai]?.rows||[]):null,[abas,ai]);
+ useEffect(()=>{if(p?.ym)setYmSel(p.ym)},[p]);
+ const usar=(lista,n)=>{const k=Math.max(0,lista.findIndex(a=>!fxParse(a.rows).erro));setAbas(lista);setAi(k);setNome(n);setErr('')};
+ const arq=async ev=>{const f=ev.target.files?.[0];ev.target.value='';if(!f)return;setErr('');try{usar(await lerArquivo(f),f.name)}catch(x){setErr(x.message==='pdf'?'PDF não pode ser lido aqui: no Google Sheets use Arquivo → Fazer download → Microsoft Excel (.xlsx) ou CSV, e envie esse arquivo.':x.message==='lib'?'Não foi possível carregar o leitor de planilhas.':'Não consegui ler o arquivo.')}};
+ const colar=()=>{if(txt.trim())usar([{nome:'Texto colado',rows:parseDelim(txt)}],'texto colado')};
+ const salvar=()=>{const fx=()=>{upd(s=>{s.fluxo=s.fluxo||{};(s.fluxo[emp]||(s.fluxo[emp]={}))[ymSel]={rows:p.rows,arquivo:nome,importado:hoje()}});toast(`${p.rows.length} lançamentos de ${EMAP[emp].nome} (${mesCurto(ymSel)}) importados`);onClose(ymSel)};
+  if(st.fluxo?.[emp]?.[ymSel])ask(`Já existe uma importação de ${EMAP[emp].nome} em ${mesCurto(ymSel)}. Substituir pelos ${p.rows.length} lançamentos deste arquivo?`,fx);else fx()};
+ const sem=p&&!p.erro?new Set(p.rows.map(r=>fxKey(r[5])).filter(k=>!fxDestino(k,st.config.depara))):new Set();
+ const fora=p&&!p.erro&&ymSel?p.rows.filter(r=>r[0].slice(0,7)!==ymSel).length:0;
+ return <Modal title="Importar lançamentos do fluxo financeiro" onClose={()=>onClose()} w="max-w-3xl">
+  <div className="grid gap-3 text-[14px]">
+   <p className="mu text-[13px]">Use a planilha de lançamentos no modelo atual (Data, Lançamento, Dcto., Crédito, Débito, Saldo, Fornecedor/Conta, Categoria, Observação, Conta). No Google Sheets: Arquivo → Fazer download → Excel (.xlsx) ou CSV. Também dá para selecionar a aba inteira, copiar e colar abaixo.</p>
+   <label className="flex items-center gap-2"><span className="mu w-20">Empresa</span><select value={emp} onChange={e=>setEmp(e.target.value)}><option value="">Escolha…</option>{EMPRESAS.map(e=><option key={e.id} value={e.id}>{e.nome}</option>)}</select></label>
+   <label className="flex items-center gap-2"><span className="mu w-20">Arquivo</span><input type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv,.tsv,.txt" onChange={arq}/></label>
+   <details><summary className="cursor-pointer mu text-[13px]">ou colar as células da planilha</summary><textarea className="fld w-full p-2 mt-2 text-[12px]" style={{height:120,fontFamily:'ui-monospace,monospace'}} value={txt} onChange={e=>setTxt(e.target.value)} placeholder="Cole aqui (com o cabeçalho)"/><button className="btn sm mt-1" onClick={colar} disabled={!txt.trim()}>Ler texto colado</button></details>
+   {err&&<p className="neg">{err}</p>}
+   {abas&&abas.length>1&&<label className="flex items-center gap-2"><span className="mu w-20">Aba</span><select value={ai} onChange={e=>setAi(+e.target.value)}>{abas.map((a,i)=><option key={i} value={i}>{a.nome}</option>)}</select></label>}
+   {p&&(p.erro?<p className="neg">{p.erro}</p>:<div className="pn rounded-md p-3 grid gap-1" style={{background:'var(--pn2)'}}>
+    <p><b>{p.rows.length}</b> lançamentos lidos de “{nome}”{p.ign?<span className="mu"> · {p.ign} linhas sem data ou valor ignoradas</span>:''}</p>
+    <p>Créditos {brl(sum(p.rows.filter(r=>r[3]>0),r=>r[2]))} · Débitos {brl(sum(p.rows.filter(r=>r[3]<0),r=>r[2]))}</p>
+    <label className="flex items-center gap-2"><span className="mu">Mês de referência</span><input type="month" className="fld" value={ymSel} onChange={e=>setYmSel(e.target.value)}/>{fora>0&&<span className="mu text-[12px]">{fora} lançamentos com data fora deste mês entram mesmo assim</span>}</label>
+    {sem.size>0&&<p className="acc text-[13px]">{sem.size} categoria{sem.size>1?'s':''} sem destino no de-para: {[...sem].slice(0,8).join(', ')}{sem.size>8?'…':''}. Você define o destino depois de importar.</p>}
+   </div>)}
+   <div className="flex justify-end gap-2"><button className="btn" onClick={()=>onClose()}>Cancelar</button><button className="btn pri" disabled={!emp||!p||p.erro||!p.rows.length||!ymSel} onClick={salvar}><Ic n="Upload"/>Importar</button></div>
+  </div></Modal>;
+}
+const FX_LINHAS=[{h:'Receitas'},{k:'receita',l:'Receitas',b:1},{k:'aberto',l:'(−) Em aberto'},{h:'CMV'},{k:'compras',l:'Compras (custo dos produtos)'},{h:'CMO'},...CMO.map(([k,l])=>({k,l,ind:1})),{s:'cmo',l:'Total CMO',b:1},{k:'impostos',l:'Impostos'},
+ {h:'Despesas fixas'},...FIX.map(([k,l])=>({k,l,ind:1})),{s:'fix',l:'Total fixas',b:1},{h:'Despesas variáveis'},...VAR.map(([k,l])=>({k,l,ind:1})),{s:'var',l:'Total variáveis',b:1},{h:'Despesas financeiras'},...FIN.map(([k,l])=>({k,l,ind:1})),{s:'fin',l:'Total financeiras',b:1},
+ {s:'saidasOp',l:'Saídas operacionais',b:1},{s:'resOp',l:'Resultado operacional de caixa',tot:1},{h:'Não operacionais (entram no DRE)'},{k:'dividendos',l:'(−) Dividendos'},{k:'emprestimos',l:'(−) Empréstimos'},{k:'ativos',l:'(−) Ativos / Investimentos'},{k:'aportes',l:'(+) Aportes e novos empréstimos'},{s:'ger',l:'Geração de caixa',tot:1}];
+function FxComparar({st,emps,dp,mesesDisp,pdf,toast}){
+ const fx=st.fluxo||{};const grupo=emps.length>1;const e1=grupo?null:emps[0];
+ const comDados=mesesDisp.filter(m=>emps.some(e=>fx[e]?.[m]));
+ const [sel,setSel]=useState(()=>comDados.slice(-3));
+ const ms=comDados.filter(m=>sel.includes(m));
+ const tog=m=>setSel(sel.includes(m)?sel.filter(x=>x!==m):[...sel,m]);
+ const lst=m=>emps.filter(e=>fx[e]?.[m]).map(e=>({e,rows:fx[e][m].rows}));
+ const Rm=Object.fromEntries(ms.map(m=>[m,fxCalc(lst(m),dp)]));const T=fxCalc(ms.flatMap(lst),dp);const n=ms.length||1;
+ const val=(R,r)=>r.s?R[r.s]:(R.t[r.k]||0);
+ const linhas=FX_LINHAS.filter(r=>r.h||r.s||r.b||ms.some(m=>(Rm[m].n[r.k]||0)>0));
+ const kpis=[['Entradas operacionais',R=>R.receita],['Saídas operacionais',R=>R.saidasOp],['Resultado operacional',R=>R.resOp,1],['Margem operacional',R=>div(R.resOp,R.receita),1,'pct'],['Geração de caixa',R=>R.ger,1],['Dif. transferências',R=>R.difTransf,0,'dif'],['Sem destino (R$)',R=>R.sem.v,0,'sem']];
+ const ind=[['Transf. entrada',R=>R.t.TIN||0],['Transf. saída',R=>R.t.TOUT||0],['Diferença das transferências',R=>R.difTransf,'dif'],['Desp. não operacional',R=>R.t.DNO||0],['Rec. não operacional',R=>R.t.RNO||0],['Saldo não operacional',R=>(R.t.RNO||0)-(R.t.DNO||0),'res'],['Pagamentos B&A',R=>R.t.PBA||0],['Receitas B&A',R=>R.t.RBA||0]];
+ const pares=[...new Set(ms.flatMap(m=>Object.keys(Rm[m].ba)))].sort();
+ const contas=[...new Set(ms.flatMap(m=>Object.keys(Rm[m].contas)))].sort();
+ const fv=(v,t)=>t==='pct'?pct(v):brl(v);
+ const clsK=(v,good,t)=>t==='dif'?(Math.abs(v)<.01?'pos':'neg'):t==='sem'?(v>0.005?'neg':''):good?cor(v,true):'';
+ const dChart=ms.map(m=>({n:mesCurto(m),'Entradas operacionais':Rm[m].receita,'Saídas operacionais':Rm[m].saidasOp,'Resultado operacional':Rm[m].resOp}));
+ const baixar=()=>{const B=c=>({content:c,styles:{fontStyle:'bold'}});const H=['',...ms.map(mesCurto),'Total','Média'];
+  const linhaV=(l,f,t,b)=>{const c=[l,...ms.map(m=>fv(f(Rm[m]),t)),fv(f(T),t),t==='pct'?'':fv(f(T)/n,t)];return b?c.map(B):c};
+  const HP=['',...ms.flatMap(m=>[mesCurto(m),'%']),'Total','%','Média'];
+  const linhaP=(l,f,t,b)=>{const pp=(v,R)=>t==='pct'?'':pct(div(v,R.receita));const c=[l,...ms.flatMap(m=>{const v=f(Rm[m]);return [fv(v,t),pp(v,Rm[m])]}),fv(f(T),t),pp(f(T),T),t==='pct'?'':fv(f(T)/n,t)];return b?c.map(B):c};
+  const dP=[1+ms.length*2,2+ms.length*2],dH=[1+ms.length];
+  const secoes=[{titulo:'Resumo por mês',destaque:dP,head:['Indicador',...HP.slice(1)],body:kpis.map(([l,f,,t])=>linhaP(l,f,t==='pct'?'pct':''))},
+   {titulo:'Resultado por categoria do DRE',destaque:dP,nota:'% = percentual sobre as receitas do mês (ou do período, na coluna Total).',head:['Categoria',...HP.slice(1)],body:linhas.map(r=>r.h?[{content:r.h,colSpan:HP.length,styles:{fontStyle:'bold',fillColor:[243,241,237],halign:'left'}}]:linhaP((r.ind?'    ':'')+r.l,R=>val(R,r),'',r.b||r.tot))},
+   {titulo:'Indicadores fora do resultado',destaque:dH,head:['Indicador',...H.slice(1)],body:ind.map(([l,f,t])=>linhaV(l,f,'',!!t))},
+   {titulo:'Conta compensação B&A (saldo)',destaque:dH,nota:'Saldo = Pagamentos B&A - Receitas B&A - Custo compartilhado; positivo: a outra casa deve à empresa.',head:['Empresa x outra casa',...H.slice(1)],body:pares.map(k=>{const [e,h]=k.split('|');return linhaV(`${EMAP[e].curto} x ${casaNome(h)}`,R=>R.ba[k]?.saldo||0,'')}),vazio:'Nenhum lançamento B&A nos meses escolhidos.'},
+   {titulo:'Movimento por conta (líquido)',destaque:dH,head:['Conta',...H.slice(1)],body:contas.map(c=>linhaV(c,R=>R.contas[c]?R.contas[c].in-R.contas[c].out:0,''))}];
+  pdf(`Fluxo comparativo ${grupo?'Grupo':EMAP[e1].nome} ${ms[0]} a ${ms[ms.length-1]}.pdf`,{titulo:`Fluxo financeiro comparativo - ${grupo?'Grupo B&A':EMAP[e1].nome}`,sub:ms.map(mesCurto).join(', '),rodape:'Fluxo financeiro comparativo',paisagem:true,linhas:[{t:`Resultado operacional no período ${brl(T.resOp)} (média ${brl(T.resOp/n)} por mês) · geração de caixa ${brl(T.ger)}`,b:1,size:10,cor:T.resOp<0?'neg':'pos'}],secoes})};
+ const Tab=({titulo,sub,rows,pc})=><Card title={titulo} sub={sub}><div className="scroll"><table className="t"><thead><tr><th className="l" style={{minWidth:200}}></th>{ms.map(m=><Fragment key={m}><th className={pc?'sep':''}>{mesCurto(m)}</th>{pc&&<th>% rec.</th>}</Fragment>)}<th className="sep tcol">Total</th>{pc&&<th className="tcol">% rec.</th>}<th className="sep">Média</th></tr></thead><tbody>{rows}</tbody></table></div></Card>;
+ const Linha=({l,f,t,b,good,ind,tot,pc})=>{const vs=ms.map(m=>f(Rm[m]));const tv=f(T);const P=(v,R,tc)=>pc?<td className={tc?'tcol':'mu'}>{t==='pct'?'':pct(div(v,R.receita))}</td>:null;
+  return <tr className={tot?'tt':''}><td className={`l ${b||tot?'b':''}`} style={{paddingLeft:ind?22:8}}>{l}</td>{vs.map((v,i)=><Fragment key={i}><td className={`${pc?'sep ':''}${b||tot?'b ':''}${clsK(v,good||tot,t)}`}>{fv(v,t)}</td>{P(v,Rm[ms[i]])}</Fragment>)}<td className={`sep b tcol ${clsK(tv,good||tot,t)}`}>{fv(tv,t)}</td>{P(tv,T,1)}<td className="sep mu">{t==='pct'?'':fv(tv/n,t)}</td></tr>};
+ return <div className="grid gap-4">
+  <Card title="Meses para comparar" sub={`${grupo?'Grupo (empresas com lançamentos importados)':EMAP[e1].nome} · marque os meses que quer ver juntos`}
+   right={<><button className="btn sm" onClick={()=>setSel(comDados)}>Todos</button><button className="btn sm" onClick={()=>setSel(comDados.slice(-3))}>Últimos 3</button><button className="btn sm" onClick={()=>setSel([])}>Limpar</button>{pdf&&ms.length>0&&<button className="btn sm pri" onClick={baixar}><Ic n="FileDown" s={13}/>PDF comparativo</button>}</>}>
+   {comDados.length?<div className="flex flex-wrap gap-2">{comDados.map(m=><label key={m} className={`btn sm ${sel.includes(m)?'pri':''}`} style={{cursor:'pointer'}}><input type="checkbox" className="sr-only" checked={sel.includes(m)} onChange={()=>tog(m)}/>{sel.includes(m)?<Ic n="Check" s={12}/>:null}{nomeMes(m)}</label>)}</div>:<p className="mu text-sm">Nenhum mês importado para {grupo?'o grupo':EMAP[e1].nome}.</p>}
+  </Card>
+  {ms.length>0&&<>
+   <Card title="Entradas, saídas e resultado operacional por mês"><Chart h={250}><BarChart data={dChart} margin={{top:5,right:5,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={kbrl} tick={axTick} width={74} stroke="var(--ln)"/><Tooltip formatter={v=>brl(v)} contentStyle={ttStyle} cursor={{fill:'var(--pn2)'}}/><Legend wrapperStyle={{fontSize:12}}/><ReferenceLine y={0} stroke="var(--mu)"/><Bar dataKey="Entradas operacionais" fill="#151311" radius={[3,3,0,0]}/><Bar dataKey="Saídas operacionais" fill="#b9b2a8" radius={[3,3,0,0]}/><Bar dataKey="Resultado operacional" radius={[3,3,0,0]}>{dChart.map((d,i)=><Cell key={i} fill={d['Resultado operacional']<0?'#d32f2f':'#1f8a4c'}/>)}</Bar></BarChart></Chart></Card>
+   <Tab titulo="Resumo por mês" pc rows={kpis.map(([l,f,good,t])=><Linha key={l} l={l} f={f} t={t} good={good} b={good} pc/>)}/>
+   <Tab titulo="Resultado por categoria do DRE" pc sub="Valor e % sobre as receitas de cada mês, total do período e média mensal" rows={linhas.map((r,i)=>r.h?<tr key={i} className="hd"><td colSpan={ms.length*2+4}>{r.h}</td></tr>:<Linha key={i} l={r.l} f={R=>val(R,r)} b={r.b} tot={r.tot} ind={r.ind} pc/>)}/>
+   <Tab titulo="Indicadores fora do resultado" rows={ind.map(([l,f,t])=><Linha key={l} l={l} f={f} t={t==='dif'?'dif':''} b={!!t} good={t==='res'}/>)}/>
+   <Tab titulo="Conta compensação B&A (saldo)" sub="Pagamentos B&A − Receitas B&A − Custo compartilhado; positivo: a outra casa deve à empresa" rows={pares.length?pares.map(k=>{const [e,h]=k.split('|');return <Linha key={k} l={`${EMAP[e].curto} x ${casaNome(h)}`} f={R=>R.ba[k]?.saldo||0} good={1}/>}):<tr><td className="l mu" colSpan={ms.length+3}>Nenhum lançamento B&A nos meses escolhidos.</td></tr>}/>
+   <Tab titulo="Movimento por conta (líquido)" rows={contas.map(c=><Linha key={c} l={c} f={R=>R.contas[c]?R.contas[c].in-R.contas[c].out:0} good={1}/>)}/>
+  </>}
+ </div>;
+}
+function Fluxo({st,upd,emps,filtro,ask,toast,pdf}){
+ const [modo,setModo]=useState('mes');
+ const fx=st.fluxo||{};const dp=st.config.depara||{};
+ const mesesDisp=[...new Set(EIDS.flatMap(e=>Object.keys(fx[e]||{})))].sort();
+ const [ym,setYm]=useState(mesesDisp[mesesDisp.length-1]||'');const [imp,setImp]=useState(false);const [sel,setSel]=useState(null);const [q,setQ]=useState('');const [lim,setLim]=useState(150);
+ useEffect(()=>{if(mesesDisp.length&&!mesesDisp.includes(ym))setYm(mesesDisp[mesesDisp.length-1])},[mesesDisp.join()]);
+ const lists=emps.filter(e=>fx[e]?.[ym]).map(e=>({e,rows:fx[e][ym].rows}));
+ const R=fxCalc(lists,dp);const grupo=emps.length>1;const e1=grupo?null:emps[0];
+ const todasCats=useMemo(()=>{const m={};for(const e of EIDS)for(const v of Object.values(fx[e]||{}))for(const r of v.rows){const k=fxKey(r[5]);const c=m[k]||(m[k]={label:r[5]||'(sem categoria)',n:0,v:0});c.n++;c.v+=r[2]}return m},[st.fluxo]);
+ const setDp=(k,t)=>upd(s=>{s.config.depara=s.config.depara||{};if(t)s.config.depara[k]=t;else delete s.config.depara[k]});
+ const fechar=y=>{setImp(false);if(y)setYm(y)};
+ const pct_=v=>div(v,R.receita);
+ const linhas=FX_LINHAS.filter(r=>r.h||r.s||(R.n[r.k]||0)>0||r.b);
+ const filtroRow=r=>{if(!sel)return true;const d=fxDestino(r[5],dp);if(sel==='sem')return !d;if(sel.startsWith('cat:'))return fxKey(r[5])===sel.slice(4);return d===sel};
+ const todos=lists.flatMap(({e,rows})=>rows.map(r=>({e,r}))).filter(({r})=>filtroRow(r)&&(!q||nrm(r.join(' ')).includes(nrm(q)))).sort((a,b)=>a.r[0]<b.r[0]?-1:a.r[0]>b.r[0]?1:0);
+ const enviar=()=>{const e=e1;if(st.dre[e]?.fech?.[ym]){toast(`O realizado de ${mesCurto(ym)} está fechado no DRE de ${EMAP[e].nome}`);return}
+  ask(`Lançar no DRE realizado de ${mesCurto(ym)} (${EMAP[e].nome}) os totais deste fluxo? As linhas do DRE que têm lançamentos aqui serão substituídas; as demais ficam como estão.${R.sem.n?` Atenção: ${R.sem.n} lançamentos sem destino (${brl(R.sem.v)}) não entram.`:''}`,()=>{
+   upd(s=>{const d=s.dre[e];if(!d.meses.includes(ym)){d.meses.push(ym);d.meses.sort()}const vv=d.vals[ym]||(d.vals[ym]={plan:{},real:{}});const real=vv.real||(vv.real={});
+    for(const [k,v] of Object.entries(R.t)){if(FX_ESP.some(x=>x[0]===k)||k==='ign')continue;const val=Math.round(v*100)/100;
+     if(k==='emprestimos'){if(!d.contratos.some(c=>c.id==='fluxo'))d.contratos.push({id:'fluxo',nome:'Empréstimos (fluxo financeiro)'});real.c_fluxo=val}
+     else if(k==='ativos'){if(!d.ativos.some(a=>a.id==='fluxo'))d.ativos.push({id:'fluxo',nome:'Ativos (fluxo financeiro)',total:0,parcelas:1,pagas:0});real.a_fluxo=val}
+     else real[k]=val}});toast(`Totais enviados ao DRE realizado de ${mesCurto(ym)}`)})};
+ const excluir=()=>ask(`Excluir a importação de ${EMAP[e1].nome} em ${mesCurto(ym)}? O DRE não é alterado.`,()=>{upd(s=>{delete s.fluxo[e1][ym]});toast('Importação excluída')});
+ const baList=Object.values(R.ba).sort((a,b)=>a.e<b.e?-1:1);
+ const pares={};for(const b of baList){if(!EMAP[b.h])continue;const [x,y]=[b.e,b.h].sort();const k=x+'|'+y;const p=pares[k]||(pares[k]={x,y,v:0});p.v+=(b.e===x?1:-1)*b.saldo}
+ const difOk=Math.abs(R.difTransf)<0.01;
+ const compRows=baList.filter(b=>b.pag||b.rec||b.cc).map(b=>({k:b.e+b.h,nome:`Compensação ${casaNome(b.h)} x ${EMAP[b.e].nome}`,in:b.pag,out:b.rec+b.cc}));
+ const gerarPDF=()=>{const B=c=>({content:c,styles:{fontStyle:'bold'}});const nomeV=grupo?'Grupo B&A ('+lists.map(l=>EMAP[l.e].curto).join(', ')+')':EMAP[e1].nome;
+  const corpoDRE=FX_LINHAS.filter(r=>r.h||r.s||(R.n[r.k]||0)>0||r.b).map(r=>{if(r.h)return [{content:r.h,colSpan:4,styles:{fontStyle:'bold',fillColor:[243,241,237],halign:'left'}}];const v=r.s?R[r.s]:(R.t[r.k]||0);const c=[(r.ind?'    ':'')+r.l,brl(v),pct(pct_(v)),r.k?nf(R.n[r.k]||0):''];return r.b||r.tot?c.map(B):c});
+  const ind=[['Transf. entrada',brl(R.t.TIN||0)],['Transf. saída',brl(R.t.TOUT||0)],[B('Diferença das transferências'),B(difOk?'Conferem':brl(R.difTransf))],['Desp. não operacional',brl(R.t.DNO||0)],['Rec. não operacional',brl(R.t.RNO||0)],[B('Saldo não operacional'),B(brl((R.t.RNO||0)-(R.t.DNO||0)))],['Pagamentos B&A',brl(R.t.PBA||0)],['Receitas B&A',brl(R.t.RBA||0)]];
+  const ba=baList.map(b=>[EMAP[b.e].nome,casaNome(b.h),brl(b.pag),brl(b.rec),brl(b.cc),B(brl(b.saldo))]);
+  const contas=Object.entries(R.contas).sort((a,b)=>b[1].in+b[1].out-a[1].in-a[1].out).map(([c,v])=>[c,brl(v.in),brl(v.out),brl(v.in-v.out)]);
+  const tc=Object.values(R.contas);contas.push([B('Total contas'),B(brl(sum(tc,v=>v.in))),B(brl(sum(tc,v=>v.out))),B(brl(sum(tc,v=>v.in-v.out)))]);
+  if(compRows.length){contas.push([{content:'Contas de compensação (fora do total)',colSpan:4,styles:{fontStyle:'bold',fillColor:[243,241,237],halign:'left'}}]);for(const c of compRows)contas.push([c.nome,brl(c.in),brl(c.out),B(brl(c.in-c.out))])}
+  const secoes=[{titulo:'Resultado por categoria do DRE',head:['Categoria','Valor','% receita','Lanç.'],body:corpoDRE,cols:{0:{halign:'left',cellWidth:230}}},
+   {titulo:'Indicadores fora do resultado',nota:'Não entram no resultado operacional nem no DRE.',head:['Indicador','Valor'],body:ind,cols:{0:{halign:'left',cellWidth:300}}},
+   {titulo:'Conta compensação B&A',nota:'Pagamentos B&A = pago pela empresa em nome da outra casa (a receber). Receitas B&A = recebido em nome da outra casa (a repassar). Custo compartilhado abate o saldo. Saldo = Pagamentos B&A - Receitas B&A - Custo compartilhado; positivo: a outra casa deve à empresa.',head:['Empresa','Outra casa','Pagamentos B&A','Receitas B&A','Custo compart.','Saldo'],body:ba,vazio:'Nenhum lançamento B&A neste mês.',cols:{1:{halign:'left'}}}];
+  if(grupo&&Object.keys(pares).length)secoes.push({titulo:'Saldo líquido entre as casas',head:['Posição','Valor'],body:Object.values(pares).map(p=>[p.v>=0?`${EMAP[p.y].nome} deve a ${EMAP[p.x].nome}`:`${EMAP[p.x].nome} deve a ${EMAP[p.y].nome}`,brl(Math.abs(p.v))]),cols:{0:{halign:'left',cellWidth:300}}});
+  secoes.push({titulo:'Movimento por conta',head:['Conta','Entradas','Saídas','Líquido'],body:contas});
+  const linhas=[{t:`Entradas operacionais ${brl(R.receita)}   ·   Saídas operacionais ${brl(R.saidasOp)}`,b:1,size:10},{t:`Resultado operacional de caixa ${brl(R.resOp)}   ·   Geração de caixa ${brl(R.ger)}`,b:1,size:10,cor:R.resOp<0?'neg':'pos'},
+   {t:`${R.qt} lançamentos · créditos ${brl(R.cred)} · débitos ${brl(R.deb)} · saldo ${brl(R.cred-R.deb)}`}];
+  if(!difOk)linhas.push({t:`Atenção: transferências não batem (entrada ${brl(R.t.TIN||0)} x saída ${brl(R.t.TOUT||0)}, diferença ${brl(R.difTransf)}).`,cor:'neg',b:1});
+  if(R.sem.n)linhas.push({t:`Atenção: ${R.sem.n} lançamentos (${brl(R.sem.v)}) em categorias sem destino no de-para ficaram fora do resultado.`,cor:'neg',b:1});
+  pdf(`Fluxo financeiro ${grupo?'Grupo':EMAP[e1].nome} ${ym}.pdf`,{titulo:`Relatório de fluxo financeiro - ${nomeV}`,sub:`${nomeMes(ym)}${e1&&fx[e1][ym].arquivo?' · arquivo '+fx[e1][ym].arquivo:''}`,linhas,secoes})};
+ const header=<div className="flex flex-wrap gap-2 items-end justify-between pt-2">
+  <div><p className="mu text-[13px]">Relatório de fluxo financeiro · {grupo?'Grupo (empresas com lançamentos importados)':EMAP[e1].nome}</p><h2 className="text-[30px] font-extrabold">{modo==='comp'?'Comparativo de meses':lists.length?<>Resultado operacional de caixa: <span className={cor(R.resOp,true)}>{brl0(R.resOp)}</span></>:'Fluxo financeiro'}</h2></div>
+  <div className="flex flex-wrap gap-2 items-center">{mesesDisp.length>0&&<span className="inline-flex rounded-md overflow-hidden" role="tablist"><button role="tab" aria-selected={modo==='mes'} className={`btn ${modo==='mes'?'pri':''}`} style={{borderRadius:0}} onClick={()=>setModo('mes')}>Um mês</button><button role="tab" aria-selected={modo==='comp'} className={`btn ${modo==='comp'?'pri':''}`} style={{borderRadius:0}} onClick={()=>setModo('comp')}>Comparar meses</button></span>}{modo==='mes'&&mesesDisp.length>0&&<Sel label="Mês" value={ym} onChange={v=>{setYm(v);setSel(null)}}>{mesesDisp.map(m=><option key={m} value={m}>{nomeMes(m)}</option>)}</Sel>}<button className="btn pri" onClick={()=>setImp(true)}><Ic n="FileUp"/>Importar lançamentos</button>
+   {modo==='mes'&&pdf&&lists.length>0&&<button className="btn" onClick={gerarPDF}><Ic n="FileDown"/>Relatório PDF</button>}
+   {modo==='mes'&&e1&&lists.length>0&&<><button className="btn" onClick={enviar}><Ic n="Send"/>Enviar ao DRE realizado</button><button className="btn" onClick={excluir} aria-label="Excluir importação"><Ic n="Trash2"/></button></>}</div></div>;
+ const modal=imp&&<FxImport st={st} upd={upd} emp0={e1} onClose={fechar} toast={toast} ask={ask}/>;
+ if(modo==='comp')return <div className="grid gap-4">{header}<FxComparar st={st} emps={emps} dp={dp} mesesDisp={mesesDisp} pdf={pdf} toast={toast}/>{modal}</div>;
+ if(!lists.length)return <div className="grid gap-4">{header}<Card title={mesesDisp.length?`Sem lançamentos de ${grupo?'nenhuma empresa':EMAP[e1].nome} em ${ym?nomeMes(ym):'este mês'}`:'Nenhum fluxo importado ainda'} sub="Importe a planilha de lançamentos (Excel ou CSV) de cada casa. As categorias seguem o DRE; as que não tiverem destino aparecem no de-para para você definir."><button className="btn pri" onClick={()=>setImp(true)}><Ic n="FileUp"/>Importar lançamentos</button></Card>{modal}</div>;
+ const kp=[['Entradas operacionais',brl0(R.receita),''],['Saídas operacionais',brl0(R.saidasOp),''],['Resultado operacional',brl0(R.resOp),cor(R.resOp,true)],['Geração de caixa',brl0(R.ger),cor(R.ger,true)],['Sem destino no de-para',R.sem.n?`${R.sem.n} · ${brl0(R.sem.v)}`:'Nenhum',R.sem.n?'neg':'pos']];
+ const Btn=({k,children})=><button className="text-left hover:underline" onClick={()=>{setSel(sel===k?null:k);setLim(150)}}>{children}</button>;
+ return <div className="grid gap-4">
+  {header}
+  <p className="mu text-[13px] -mt-2">{R.qt} lançamentos · créditos {brl(R.cred)} · débitos {brl(R.deb)} · saldo {brl(R.cred-R.deb)}{e1&&fx[e1][ym].arquivo?` · arquivo “${fx[e1][ym].arquivo}” importado em ${fdl(fx[e1][ym].importado)}`:''}</p>
+  <div className="grid gap-3" style={{gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))'}}>{kp.map(([l,v,c])=><div key={l} className="pn rounded-lg p-3"><p className="mu text-[12px]">{l}</p><p className={`text-[22px] font-extrabold ${c}`}>{v}</p></div>)}</div>
+  {(!difOk||R.sem.n>0)&&<div className="grid gap-2">{!difOk&&<div className="rounded-md p-3 negb flex gap-2 items-start"><span className="neg"><Ic n="AlertTriangle"/></span><span>Transferências não batem: entrada {brl(R.t.TIN||0)} × saída {brl(R.t.TOUT||0)}, diferença de <b className="neg">{brl(R.difTransf)}</b>. Confira lançamentos de transferência faltando ou com categoria trocada.</span></div>}
+   {R.sem.n>0&&<div className="rounded-md p-3 negb flex gap-2 items-start"><span className="neg"><Ic n="AlertTriangle"/></span><span>{R.sem.n} lançamentos ({brl(R.sem.v)}) estão em categorias sem destino e ficam fora do resultado. Defina o destino no de-para abaixo.</span></div>}</div>}
+  <div className="grid gap-4 lg:grid-cols-2">
+   <Card title="Resultado por categoria do DRE" sub="Clique numa linha para ver os lançamentos">
+    <div className="scroll"><table className="t"><thead><tr><th className="l">Categoria</th><th>Valor</th><th>% receita</th><th>Lanç.</th></tr></thead><tbody>
+     {linhas.map((r,i)=>r.h?<tr key={i} className="hd"><td colSpan={4}>{r.h}</td></tr>:<tr key={i} className={r.tot?'tt':sel===r.k?'hl':''}><td className={`l ${r.b||r.tot?'b':''}`} style={{paddingLeft:r.ind?22:8}}>{r.k?<Btn k={r.k}>{r.l}</Btn>:r.l}</td><td className={(r.b||r.tot?'b ':'')+(r.tot?cor(R[r.s],true):'')}>{brl(r.s?R[r.s]:(R.t[r.k]||0))}</td><td className="mu">{pct(pct_(r.s?R[r.s]:(R.t[r.k]||0)))}</td><td className="mu">{r.k?nf(R.n[r.k]||0):''}</td></tr>)}
+    </tbody></table></div>
+   </Card>
+   <div className="grid gap-4 content-start">
+    <Card title="Indicadores fora do resultado" sub="Não entram no resultado operacional nem no DRE">
+     <table className="t"><tbody>
+      {[['TIN','Transf. entrada'],['TOUT','Transf. saída']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(R.t[k]||0)}</td></tr>)}
+      <tr className={difOk?'':'negb'}><td className="l b">Diferença das transferências</td><td className={`b ${difOk?'pos':'neg'}`}>{difOk?<span className="inline-flex items-center gap-1"><Ic n="CheckCircle2" s={14}/>Conferem</span>:brl(R.difTransf)}</td></tr>
+      {[['DNO','Desp. não operacional'],['RNO','Rec. não operacional']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(R.t[k]||0)}</td></tr>)}
+      <tr><td className="l b">Saldo não operacional</td><td className={`b ${cor((R.t.RNO||0)-(R.t.DNO||0),true)}`}>{brl((R.t.RNO||0)-(R.t.DNO||0))}</td></tr>
+      {[['PBA','Pagamentos B&A'],['RBA','Receitas B&A']].map(([k,l])=><tr key={k}><td className="l"><Btn k={k}>{l}</Btn></td><td>{brl(R.t[k]||0)}</td></tr>)}
+     </tbody></table>
+    </Card>
+    <Card title="Conta compensação B&A" sub="Pagamentos B&A = pago em nome da outra casa (a receber, entra positivo). Receitas B&A e Custo compartilhado abatem o saldo.">
+     {baList.length?<div className="scroll"><table className="t"><thead><tr><th className="l">Empresa</th><th className="l">Outra casa</th><th>Pagamentos B&A</th><th>Receitas B&A</th><th>Custo compart.</th><th>Saldo</th></tr></thead><tbody>
+      {baList.map(b=><tr key={b.e+b.h}><td className="l">{EMAP[b.e].curto}</td><td className="l">{casaNome(b.h)}</td><td>{brl(b.pag)}</td><td>{brl(b.rec)}</td><td>{brl(b.cc)}</td><td className={`b ${cor(b.saldo,true)}`}>{brl(b.saldo)}</td></tr>)}
+     </tbody></table></div>:<p className="mu text-sm">Nenhum lançamento B&A neste mês.</p>}
+     {baList.length>0&&<p className="mu text-[12px] mt-2">Saldo positivo: a outra casa deve à empresa. Negativo: a empresa deve à outra casa.</p>}
+     {grupo&&Object.keys(pares).length>0&&<div className="mt-3"><p className="font-semibold text-[13px] mb-1">Saldo líquido entre as casas</p><table className="t"><tbody>{Object.values(pares).map(p=><tr key={p.x+p.y}><td className="l">{p.v>=0?`${EMAP[p.y].curto} deve a ${EMAP[p.x].curto}`:`${EMAP[p.x].curto} deve a ${EMAP[p.y].curto}`}</td><td className="b">{brl(Math.abs(p.v))}</td></tr>)}</tbody></table></div>}
+    </Card>
+    <Card title="Movimento por conta" sub="Entradas e saídas de cada banco, cofre e PDV, e as contas de compensação entre as casas">
+     <table className="t"><thead><tr><th className="l">Conta</th><th>Entradas</th><th>Saídas</th><th>Líquido</th></tr></thead><tbody>{Object.entries(R.contas).sort((a,b)=>b[1].in+b[1].out-a[1].in-a[1].out).map(([c,v])=><tr key={c}><td className="l">{c}</td><td>{brl(v.in)}</td><td>{brl(v.out)}</td><td className={cor(v.in-v.out,true)}>{brl(v.in-v.out)}</td></tr>)}
+      {(()=>{const tc=Object.values(R.contas);return <tr className="tt"><td className="l">Total contas</td><td>{brl(sum(tc,v=>v.in))}</td><td>{brl(sum(tc,v=>v.out))}</td><td className={cor(sum(tc,v=>v.in-v.out),true)}>{brl(sum(tc,v=>v.in-v.out))}</td></tr>})()}
+      {compRows.length>0&&<><tr className="hd"><td colSpan={4}>Contas de compensação (fora do total)</td></tr>{compRows.map(c=><tr key={c.k}><td className="l">{c.nome}</td><td>{brl(c.in)}</td><td>{brl(c.out)}</td><td className={`b ${cor(c.in-c.out,true)}`}>{brl(c.in-c.out)}</td></tr>)}</>}
+     </tbody></table>
+     {compRows.length>0&&<p className="mu text-[12px] mt-2">Entradas = Pagamentos B&A. Saídas = Custo compartilhado + Receitas B&A. Líquido positivo: a outra casa deve à empresa.</p>}
+    </Card>
+   </div>
+  </div>
+  <Card title="De-para de categorias" sub="Vale para todas as casas e meses. As categorias sem destino ficam fora do resultado até você escolher para onde vão.">
+   <div className="scroll"><table className="t"><thead><tr><th className="l">Categoria na planilha</th><th>Lanç. (todos os meses)</th><th>Neste relatório</th><th className="l">Destino</th></tr></thead><tbody>
+    {Object.entries(todasCats).sort((a,b)=>{const da=fxDestino(a[0],dp)?1:0,db=fxDestino(b[0],dp)?1:0;return da-db||b[1].n-a[1].n}).map(([k,c])=>{const d=fxDestino(k,dp);const rc=R.cats[k];return <tr key={k} className={d?'':'negb'}>
+     <td className="l"><Btn k={'cat:'+k}>{c.label}</Btn>{!d&&<span className="neg text-[12px] ml-2">sem destino</span>}</td><td className="mu">{nf(c.n)}</td><td>{rc?brl(rc.cred+rc.deb):'—'}</td>
+     <td className="l"><select value={d||''} onChange={ev=>setDp(k,ev.target.value)} aria-label={`Destino de ${c.label}`} style={{minHeight:32,fontSize:13}}><option value="">— sem destino —</option>{FX_GRUPOS.map(g=><optgroup key={g.g} label={g.g}>{g.items.map(([v,l])=><option key={v} value={v}>{l}</option>)}</optgroup>)}</select>{dp[k]&&<button className="mu text-[12px] ml-2 underline" onClick={()=>setDp(k,'')}>padrão</button>}</td></tr>})}
+   </tbody></table></div>
+  </Card>
+  <Card title={`Lançamentos${sel?' · '+(sel==='sem'?'sem destino':sel.startsWith('cat:')?(todasCats[sel.slice(4)]?.label||''):FX_LABEL[sel]||sel):''}`} sub={`${todos.length} lançamentos${sel?' no filtro':''}`}
+   right={<><span className="fld inline-flex items-center gap-1"><Ic n="Search" s={14}/><input className="nin" style={{textAlign:'left',width:180}} placeholder="Buscar" value={q} onChange={e=>{setQ(e.target.value);setLim(150)}} aria-label="Buscar lançamentos"/></span>{sel&&<button className="btn sm" onClick={()=>setSel(null)}><Ic n="X" s={12}/>Limpar filtro</button>}{R.sem.n>0&&<button className="btn sm" onClick={()=>setSel('sem')}>Só sem destino</button>}</>}>
+   <div className="scroll"><table className="t"><thead><tr>{grupo&&<th className="l">Empresa</th>}<th className="l">Data</th><th className="l">Lançamento</th><th className="l">Fornecedor</th><th className="l">Categoria</th><th className="l">Destino</th><th className="l">Conta</th><th>Valor</th></tr></thead><tbody>
+    {todos.slice(0,lim).map(({e,r},i)=>{const d=fxDestino(r[5],dp);return <tr key={i}>{grupo&&<td className="l">{EMAP[e].curto}</td>}<td className="l">{fd(r[0])}</td><td className="l" style={{maxWidth:280,overflow:'hidden',textOverflow:'ellipsis'}} title={r[1]}>{r[1]}</td><td className="l">{r[4]}</td><td className="l">{r[5]||<span className="mu">—</span>}</td><td className={`l ${d?'mu':'neg'}`}>{d?FX_LABEL[d]:'sem destino'}</td><td className="l mu">{r[7]}</td><td className={r[3]>0?'pos':''}>{r[3]>0?'':'−'}{brl(r[2])}</td></tr>})}
+   </tbody></table></div>
+   {todos.length>lim&&<button className="btn sm mt-2" onClick={()=>setLim(lim+300)}>Mostrar mais ({todos.length-lim} restantes)</button>}
+  </Card>
+  {modal}
+ </div>;
+}
+
+/* ---------- App ---------- */
+/* ---------- Persistência compartilhada (base do artefato) ---------- */
+const chunkMap=st=>{const m={config:JSON.stringify({exemplo:!!st.exemplo,config:st.config})};for(const s of st.semanas)m['sem_'+s.inicio]=JSON.stringify(s);for(const [ym,x] of Object.entries(st.meses))m['mes_'+ym]=JSON.stringify(x);for(const sn of st.ff.snaps)m['ff_'+sn.id]=JSON.stringify(sn);for(const [e,ms] of Object.entries(st.fluxo||{}))for(const [ym,x] of Object.entries(ms))m['flx_'+e+'_'+ym]=JSON.stringify(x);for(const [e,d] of Object.entries(st.dre))m['dre_'+e]=JSON.stringify(d);return m};
+const montar=m=>{if(!m.config)return null;const c=JSON.parse(m.config);const st={v:1,exemplo:!!c.exemplo,config:{...baseConfig(),...c.config},semanas:[],meses:{},ff:{snaps:[]},dre:{},fluxo:{}};
+ for(const [k,j] of Object.entries(m)){if(k==='config')continue;const o=JSON.parse(j);if(k.startsWith('sem_'))st.semanas.push(o);else if(k.startsWith('mes_'))st.meses[k.slice(4)]=o;else if(k.startsWith('ff_'))st.ff.snaps.push(o);else if(k.startsWith('flx_')){const [,fe,fym]=k.split('_');(st.fluxo[fe]||(st.fluxo[fe]={}))[fym]=o}else if(k.startsWith('dre_'))st.dre[k.slice(4)]=o}
+ const v=vazio();for(const e of EIDS)if(!st.dre[e])st.dre[e]=v.dre[e];if(!Object.keys(st.meses).length)st.meses=v.meses;return st};
+const difChunks=(a,b)=>{const x=chunkMap(a),y=chunkMap(b);return [...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>x[k]!==y[k])};
+function useStore(toastRef){
+ const [st,setSt]=useState(()=>carregar()||gerarExemplo());const hist=useRef([]);
+ const [sync,setSync]=useState('conectando');const [saving,setSaving]=useState(false);const [localDiff,setLocalDiff]=useState(null);
+ const dbRef=useRef(null),remote=useRef(null),pend=useRef(new Set()),writing=useRef(false),again=useRef(false),ro=useRef(false),stRef=useRef(st);stRef.current=st;
+ const say=m=>toastRef.current&&toastRef.current(m);
+ const apply=useCallback(nextFn=>setSt(prev=>{if(ro.current){setTimeout(()=>say('Seu acesso é somente de leitura: peça ao dono acesso de Contribuidor ou Editor para alterar.'),0);return prev}const n=nextFn(prev);if(n===prev)return prev;for(const k of difChunks(prev,n))pend.current.add(k);hist.current.push(prev);if(hist.current.length>40)hist.current.shift();return n}),[]);
+ const upd=useCallback(fn=>apply(prev=>{const n=structuredClone(prev);fn(n);return n}),[apply]);
+ const replace=useCallback(s=>apply(()=>s),[apply]);
+ const undo=()=>{const p=hist.current.pop();if(!p||ro.current)return;setSt(prev=>{for(const k of difChunks(prev,p))pend.current.add(k);return p})};
+ useEffect(()=>{const t=setTimeout(()=>lsSet(KEY,JSON.stringify(st)),250);return()=>clearTimeout(t)},[st]);
+ useEffect(()=>{let un=null,alive=true;const t=setTimeout(()=>{if(alive&&remote.current==null)setSync(s=>s==='conectando'?'offline':s)},10000);
+  (async()=>{const c=window.claude;if(!c||!c.use){clearTimeout(t);setSync('local');return}
+   try{const u=await c.use('user');if(u&&u.can){const w=await u.can('data.write');if(w===false)ro.current=true}}catch(e){}
+   let db=null;try{db=await c.use('db')}catch(e){}
+   if(!alive)return;if(!db){clearTimeout(t);setSync('local');return}dbRef.current=db;
+   un=db.collection('gba').onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&snap.empty)return;
+    if(!snap.metadata.fromCache)clearTimeout(t);
+    const m={};for(const d of snap.docs){const x=d.data();if(x&&typeof x.j==='string')m[d.id]=x.j}
+    const first=remote.current==null;remote.current=m;
+    if(!Object.keys(m).length){if(!snap.metadata.fromCache)setSync(ro.current?'leitura':'vazio');return}
+    const loc=chunkMap(stRef.current);const merged={...m};for(const k of pend.current){if(loc[k]!=null)merged[k]=loc[k];else delete merged[k]}
+    let novo;try{novo=montar(merged)}catch(e){return}if(!novo)return;
+    if(first){const cur=stRef.current;if(!cur.exemplo&&JSON.stringify(chunkMap(novo))!==JSON.stringify(loc))setLocalDiff(cur)}
+    setSt(prev=>JSON.stringify(chunkMap(prev))===JSON.stringify(chunkMap(novo))?prev:novo);
+    setSync(ro.current?'leitura':'ok');
+   },err=>{clearTimeout(t);setSync('erro')});
+  })();
+  return()=>{alive=false;clearTimeout(t);un&&un()}},[]);
+ const flush=async()=>{const db=dbRef.current;if(!db||ro.current)return;if(writing.current){again.current=true;return}writing.current=true;setSaving(true);
+  try{do{again.current=false;const loc=chunkMap(stRef.current),rem=remote.current||{};const keys=[...new Set([...Object.keys(loc),...Object.keys(rem)])].filter(k=>loc[k]!==rem[k]);
+    for(const k of keys){const ref=db.doc('gba/'+k);if(loc[k]==null){await ref.delete();delete rem[k]}else{await ref.set({k,j:loc[k]});rem[k]=loc[k]}remote.current=rem;pend.current.delete(k)}
+   }while(again.current)}
+  catch(e){const code=e&&e.code;if(code==='permission-denied'||code==='invalid_argument'&&!(e.message||'').match(/256|size|deep/i)){ro.current=true;pend.current.clear();setSync('leitura');try{const r=montar(remote.current||{});if(r)setSt(r)}catch(x){}say('Seu acesso é somente de leitura: a alteração não foi salva.')}
+   else if(code==='quota_exceeded')say('Limite de armazenamento da base atingido: remova meses ou fotografias antigas.');
+   else say('Não foi possível salvar agora; a alteração será enviada na próxima edição.')}
+  finally{writing.current=false;setSaving(false)}};
+ useEffect(()=>{if(sync!=='ok')return;const tm=setTimeout(flush,700);return()=>clearTimeout(tm)},[st,sync]);
+ const publicar=s=>{if(s)setSt(s);setLocalDiff(null);setSync('ok')};
+ return {st,upd,undo,replace,canUndo:hist.current.length>0,sync,saving,localDiff,publicar,descartarLocal:()=>setLocalDiff(null),ro:ro.current};
+}
+const TABS=[['dash','Dashboard','LayoutDashboard'],['semanal','KPIs Semanais','CalendarRange'],['mensal','Faturamento Mensal','CalendarDays'],['ff','Fluxo de Caixa 45d','Wallet'],['dre','DRE & Balanço','FileSpreadsheet'],['fluxo','Fluxo Financeiro','Landmark']];
+function App(){
+ const toastRef=useRef(null);
+ const {st,upd,undo,replace,canUndo,sync,saving,localDiff,publicar,descartarLocal,ro}=useStore(toastRef);
+ const [tab,setTabS]=useState(()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:(lsGet('gba-tab')||'dash')});
+ const [filtro,setFiltroS]=useState(()=>lsGet('gba-filtro')||'grupo');
+ const setTab=t=>{setTabS(t);lsSet('gba-tab',t);try{history.replaceState(null,'','#'+t)}catch(e){}window.scrollTo({top:0})};
+ const setFiltro=f=>{setFiltroS(f);lsSet('gba-filtro',f)};
+ useEffect(()=>{const h=()=>{const x=location.hash.slice(1);if(TABS.some(t=>t[0]===x))setTabS(x)};window.addEventListener('hashchange',h);return()=>window.removeEventListener('hashchange',h)},[]);
+ const [cf,setCf]=useState(null);const ask=(msg,fn)=>setCf({msg,fn});
+ const [tm,setTm]=useState(null);const tRef=useRef();const toast=m=>{setTm(m);clearTimeout(tRef.current);tRef.current=setTimeout(()=>setTm(null),3200)};toastRef.current=toast;
+ const [dl,setDl]=useState(null);useEffect(()=>{let a=true;(async()=>{try{const c=window.claude;const d=c&&c.use?await c.use('downloads'):null;if(a)setDl(d)}catch(e){}})();return()=>{a=false}},[]);
+ const baixar=async(nome,txt)=>{try{await dl.save({filename:nome,data:txt});toast('Arquivo salvo')}catch(e){if(e&&e.code==='declined')return;toast('Não foi possível baixar aqui: use Copiar')}};
+ const SYNC={conectando:['Conectando à base compartilhada…','mu'],ok:[saving?'Salvando…':'Compartilhado · salvo','pos'],vazio:['Base compartilhada vazia','acc'],leitura:['Somente leitura','mu'],offline:['Sem conexão: alterações ficam pendentes','neg'],local:['Salvo só neste navegador','mu'],erro:['Erro na base compartilhada','neg']};
+ const [exp,setExp]=useState(null);const [imp,setImp]=useState(false);const [impTxt,setImpTxt]=useState('');
+ const emps=filtro==='grupo'?EIDS:[filtro];
+ const copiar=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiado para a área de transferência')}catch(e){toast('Não foi possível copiar: selecione o texto e use Ctrl+C')}};
+ const importar=txt=>{txt=txt.trim();if(!txt)return;try{if(txt[0]==='{'){const s=JSON.parse(txt);if(!(s.v===1&&s.meses&&s.semanas&&s.dre))throw new Error('estrutura');replace(s);toast('Backup JSON importado')}else{const {s,n}=fromCSV(txt,st);replace(s);toast(`${n} linhas CSV importadas`)}setImp(false);setImpTxt('')}catch(err){toast('Arquivo não reconhecido: use um backup JSON ou CSV exportado por este painel')}};
+ const lerArq=ev=>{const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>setImpTxt(String(r.result));r.readAsText(f);ev.target.value=''};
+ const baixarPDF=async(nome,dados)=>{toast('Gerando PDF…');try{const blob=await (dados.secoes?montarPDFSecoes:montarPDF)(dados);await dl.save({filename:nome,data:blob});toast('PDF salvo')}catch(err){if(err&&err.code==='declined')return;toast(err&&err.message==='lib'?'Não foi possível carregar o gerador de PDF':'Não foi possível gerar o PDF')}};
+ const P={st,upd,emps,ask,toast,pdf:dl?baixarPDF:null};
+ return <div>
+  <header style={{background:'#151311',color:'#f3efe9'}}>
+   <div className="max-w-[1400px] mx-auto px-4 py-4 flex flex-wrap gap-3 items-center justify-between">
+    <div><p className="text-[12px]" style={{color:'#b9b2a8'}}>Grupo B&amp;A · controladoria multiempresas</p><h1 className="text-[22px] md:text-[28px] font-extrabold">Controle Executivo &amp; Financeiro</h1></div>
+    <div className="flex flex-wrap gap-2 items-center">
+     {window.__usuario&&<span className="text-[12px]" style={{color:'#b9b2a8'}}>{window.__usuario}</span>}{window.__sair&&<button className="btn sm" onClick={window.__sair}><Ic n="LogOut" s={13}/>Sair</button>}
+     <span role="status" className="text-[12px] font-semibold px-2.5 py-1 rounded-full" style={{background:'#2a2622',color:sync==='ok'?'#7fd6a0':sync==='offline'||sync==='erro'?'#ff9a8c':'#d6d0c8'}}>● {SYNC[sync][0]}</span>
+     <label className="flex items-center gap-2 text-[13px]"><span style={{color:'#b9b2a8'}}>Visão</span><select value={filtro} onChange={e=>setFiltro(e.target.value)} aria-label="Filtrar empresa"><option value="grupo">Grupo consolidado</option>{EMPRESAS.map(e=><option key={e.id} value={e.id}>{e.nome}</option>)}</select></label>
+     <button className="btn" onClick={undo} disabled={!canUndo} aria-label="Desfazer"><Ic n="Undo2"/>Desfazer</button>
+     <button className="btn" onClick={()=>setExp('json')}><Ic n="Download"/>Exportar</button>
+     {!ro&&<button className="btn" onClick={()=>setImp(true)}><Ic n="Upload"/>Importar</button>}
+     {st.exemplo?<button className="btn" onClick={()=>ask('Apagar todos os dados de exemplo e começar do zero? Use Exportar antes se quiser guardar uma cópia.',()=>{replace(vazio());toast('Dados de exemplo removidos')})}><Ic n="Trash2"/>Limpar dados de exemplo</button>
+      :<button className="btn" onClick={()=>ask('Substituir todos os seus dados pelos dados de exemplo? Exporte antes para não perder seus lançamentos.',()=>{replace(gerarExemplo());toast('Dados de exemplo restaurados')})}><Ic n="RotateCcw"/>Dados de exemplo</button>}
+    </div>
+   </div>
+   <nav className="max-w-[1400px] mx-auto px-4 flex gap-1 overflow-x-auto" role="tablist">{TABS.map(([k,l,i])=><button key={k} role="tab" aria-selected={tab===k} onClick={()=>setTab(k)} className="tab flex items-center gap-2 px-3 py-2.5 text-[14px] font-semibold whitespace-nowrap rounded-t-md" style={tab===k?{background:'var(--bg)',color:'var(--ink)'}:{color:'#d6d0c8'}}><Ic n={i}/>{l}</button>)}</nav>
+  </header>
+  <main className="max-w-[1400px] mx-auto px-4 pb-16 pt-3">
+   {sync==='vazio'&&<div className="pn rounded-lg p-3 mb-3 flex flex-wrap gap-3 items-center justify-between" style={{borderColor:'var(--acc)'}}><p className="text-[14px]"><b>A base compartilhada ainda está vazia.</b> Publique os dados deste navegador para que as pessoas convidadas vejam as mesmas informações.</p><button className="btn pri" onClick={()=>{publicar();toast('Dados publicados na base compartilhada')}}><Ic n="Upload"/>Publicar estes dados</button></div>}
+   {localDiff&&sync==='ok'&&<div className="pn rounded-lg p-3 mb-3 flex flex-wrap gap-3 items-center justify-between" style={{borderColor:'var(--acc)'}}><p className="text-[14px]">Este navegador tinha lançamentos diferentes da base compartilhada. A tela mostra agora a versão compartilhada.</p><div className="flex gap-2"><button className="btn" onClick={descartarLocal}>Manter a compartilhada</button><button className="btn pri" onClick={()=>ask('Substituir a base compartilhada pelos dados que estavam neste navegador? Todos os convidados passarão a ver essa versão.',()=>{publicar(localDiff);toast('Dados locais enviados para a base compartilhada')})}>Usar os dados deste navegador</button></div></div>}
+   {sync==='leitura'&&<p className="mu text-[12px] mb-1">Você está vendo os dados compartilhados em modo somente leitura.</p>}
+   {st.exemplo&&<p className="mu text-[12px] mb-1">Dados de exemplo para demonstração — edite as células ou use “Limpar dados de exemplo” para começar do zero. {sync==='ok'?'As alterações são salvas na base compartilhada e aparecem para todos os convidados.':'As alterações ficam salvas neste navegador.'}</p>}
+   {tab==='dash'&&<Dashboard st={st} emps={emps} go={setTab}/>}
+   {tab==='semanal'&&<Semanal key={'s'+filtro} {...P}/>}
+   {tab==='mensal'&&<Mensal key={'m'+filtro} {...P}/>}
+   {tab==='ff'&&<Caixa {...P}/>}
+   {tab==='dre'&&<DRE {...P} filtro={filtro} setFiltro={setFiltro}/>}
+   {tab==='fluxo'&&<Fluxo key={'f'+filtro} {...P} filtro={filtro}/>}
+  </main>
+  {cf&&<Modal title="Confirmar" onClose={()=>setCf(null)} w="max-w-md"><p className="text-[15px] mb-4">{cf.msg}</p><div className="flex gap-2 justify-end"><button className="btn" onClick={()=>setCf(null)}>Cancelar</button><button className="btn pri" onClick={()=>{cf.fn();setCf(null)}}>Confirmar</button></div></Modal>}
+  {exp&&<Modal title="Exportar dados" onClose={()=>setExp(null)}>
+   <div className="flex gap-2 mb-3"><button className={`btn sm ${exp==='json'?'pri':''}`} onClick={()=>setExp('json')}>Backup JSON</button><button className={`btn sm ${exp==='csv'?'pri':''}`} onClick={()=>setExp('csv')}>CSV (planilha)</button></div>
+   <p className="mu text-[13px] mb-2">{exp==='json'?'Cópia completa de todos os módulos. Baixe o arquivo ou copie e cole num .json para guardar o backup.':'Formato longo separado por ponto e vírgula (tipo; ref1; ref2; campo; valor), pronto para colar no Google Sheets ou Excel e para reimportar aqui.'}</p>
+   <textarea readOnly className="fld w-full p-2 text-[12px]" style={{height:260,fontFamily:'ui-monospace,monospace'}} value={exp==='json'?JSON.stringify(st):toCSV(st)} onFocus={e=>e.target.select()}/>
+   <div className="flex justify-end gap-2 mt-3">{dl&&<button className="btn" onClick={()=>baixar(`grupo-ba-${exp==='json'?'backup':'dados'}-${hoje()}.${exp}`,exp==='json'?JSON.stringify(st):toCSV(st))}><Ic n="Download"/>Baixar arquivo</button>}<button className="btn pri" onClick={()=>copiar(exp==='json'?JSON.stringify(st):toCSV(st))}><Ic n="Copy"/>Copiar</button></div>
+  </Modal>}
+  {imp&&<Modal title="Importar dados" onClose={()=>setImp(false)}>
+   <p className="mu text-[13px] mb-2">Escolha um arquivo .json (backup completo, substitui tudo) ou .csv (no formato exportado, atualiza os valores correspondentes), ou cole o conteúdo abaixo.</p>
+   <input type="file" accept=".json,.csv,.txt,.tsv" onChange={lerArq} className="mb-3 text-[14px]"/>
+   <textarea className="fld w-full p-2 text-[12px]" style={{height:200,fontFamily:'ui-monospace,monospace'}} value={impTxt} onChange={e=>setImpTxt(e.target.value)} placeholder="Cole aqui o JSON ou CSV" aria-label="Conteúdo para importar"/>
+   <div className="flex justify-end gap-2 mt-3"><button className="btn" onClick={()=>setImp(false)}>Cancelar</button><button className="btn pri" disabled={!impTxt.trim()} onClick={()=>importar(impTxt)}><Ic n="Upload"/>Importar</button></div>
+  </Modal>}
+  {tm&&<div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-md text-[14px] font-semibold shadow-lg" style={{background:'#151311',color:'#f3efe9'}}>{tm}</div>}
+ </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ================== CONFIGURAÇÃO: preencha com os dados do seu projeto Firebase ================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCI454OBvis633C7otu_XLBCVXjuXCvUNw",
+  authDomain: "cef-bea.firebaseapp.com",
+  projectId: "cef-bea",
+  appId: "1:556189062578:web:d8fe3cb7435644297340ab"
+};
+/* E-mails que podem lançar e editar dados. Os demais usuários só visualizam.
+   Mantenha igual à lista "editor()" do arquivo firestore.rules. */
+const EDITORES = ["gabriel@gbea.com.br", 'bernardo@br4branding.com.br'];
+/* ================================================================================================= */
+</script>
+<script>
+(function(){
+ var root=document.getElementById('root');
+ function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ if(typeof FIREBASE_CONFIG==='undefined'||!FIREBASE_CONFIG.apiKey||FIREBASE_CONFIG.apiKey==='COLE_AQUI'){root.innerHTML='<div class="lg"><form><h1>Controle Executivo</h1><p class="er">A configuração do Firebase ainda não foi preenchida no arquivo index.html.</p></form></div>';return}
+ var EDS=(typeof EDITORES!=='undefined'?EDITORES:window.EDITORES)||[];
+ if(!window.firebase){root.innerHTML='<div class="lg"><form><h1>Controle Executivo</h1><p class="er">Não foi possível carregar o login. Verifique a internet e recarregue.</p></form></div>';return}
+ firebase.initializeApp(FIREBASE_CONFIG);
+ var auth=firebase.auth(),fs=firebase.firestore(),iniciado=false;
+ var MSG={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.','auth/user-disabled':'Este usuário foi desativado.','auth/network-request-failed':'Sem conexão com a internet.'};
+ function tela(msg,ok){
+  root.innerHTML='<div class="lg"><form id="lf" novalidate><div><p style="font-size:12px;color:var(--mu)">Grupo B&amp;A</p><h1>Controle Executivo &amp; Financeiro</h1></div>'+
+   '<label>E-mail<input id="le" type="email" autocomplete="username" required></label><label>Senha<input id="ls" type="password" autocomplete="current-password" required></label>'+
+   (msg?'<p class="'+(ok?'ok':'er')+'">'+esc(msg)+'</p>':'')+'<button type="submit">Entrar</button><button type="button" class="lk" id="lr">Esqueci a senha</button></form></div>';
+  var f=document.getElementById('lf'),e=document.getElementById('le'),p=document.getElementById('ls');
+  try{e.value=localStorage.getItem('gba-ultimo-email')||''}catch(x){}
+  (e.value?p:e).focus();
+  f.onsubmit=function(ev){ev.preventDefault();var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Entrando…';
+   try{localStorage.setItem('gba-ultimo-email',e.value.trim())}catch(x){}
+   auth.signInWithEmailAndPassword(e.value.trim(),p.value).catch(function(err){tela(MSG[err.code]||('Não foi possível entrar ('+err.code+').'))})};
+  document.getElementById('lr').onclick=function(){var m=e.value.trim();if(!m){tela('Digite seu e-mail e clique de novo em "Esqueci a senha".');return}
+   auth.sendPasswordResetEmail(m).then(function(){tela('Se o e-mail estiver cadastrado, você vai receber um link para criar uma nova senha.',true)}).catch(function(err){tela(MSG[err.code]||'Não foi possível enviar o e-mail.')})};
+ }
+ function iniciar(u){
+  if(iniciado)return;iniciado=true;
+  var ed=EDS.map(function(x){return x.trim().toLowerCase()}).indexOf((u.email||'').toLowerCase())>=0;
+  window.__usuario=u.email;
+  window.__sair=function(){try{localStorage.removeItem('gba-controle-v1')}catch(x){}auth.signOut().then(function(){location.reload()})};
+  window.claude={use:function(n){return Promise.resolve(
+   n==='db'?fs:
+   n==='user'?{can:function(){return Promise.resolve(ed)},id:function(){return Promise.resolve(u.uid)}}:
+   n==='downloads'?{save:function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return Promise.resolve({status:'saved'})}}:null)}};
+  root.innerHTML='<div style="padding:48px 20px;max-width:1240px;margin:auto"><h1 style="font-size:36px;font-weight:800;margin:0 0 8px">Controle Executivo &amp; Financeiro — Grupo B&amp;A</h1><p class="mu" id="boot">Carregando o painel…</p></div>';
+  var code=Babel.transform(document.getElementById('app-src').textContent,{presets:['react']}).code;
+  (0,eval)(code);
+ }
+ auth.onAuthStateChanged(function(u){if(u)iniciar(u);else if(!iniciado)tela()});
+})();
+</script>
+</body>
+</html>
