@@ -106,6 +106,8 @@ const getDia=(st,d,e)=>st.meses[d.slice(0,7)]?.dias?.[d]?.[e];
 const ensureDia=(s,d,e)=>{const ym=d.slice(0,7);const m=s.meses[ym]||(s.meses[ym]=novoMes());const dd=m.dias[d]||(m.dias[d]={});return dd[e]||(dd[e]={prev:null,real:null})};
 const genDatas=(data,step)=>{const r=[];for(let n=0;n<=45;n+=step)r.push(addD(data,n));if(r[r.length-1]!==addD(data,45))r.push(addD(data,45));return r};
 const segunda=s=>addD(s,-wdi(s));
+const genSegundas=(data,n=5)=>{const m=segunda(data);return Array.from({length:n},(_,i)=>addD(m,7*i))};
+const DSEM=['seg','ter','qua','qui','sex','sáb','dom'];
 const semAnterior=()=>addD(segunda(hoje()),-7);
 function criarSemana(s,ni){const ant=[...s.semanas].filter(x=>x.inicio<ni).sort((a,b)=>a.inicio<b.inicio?-1:1).pop();const d={};for(const e of EIDS){d[e]={estIni:ant?.dados?.[e]?.estFinal??null,fatPrev:sumDaily(s,ni,e,'prev'),fatReal:sumDaily(s,ni,e,'real')}}s.semanas.push({inicio:ni,dados:d});return ant}
 const semanasOrd=st=>[...st.semanas].sort((a,b)=>a.inicio<b.inicio?-1:1);
@@ -241,7 +243,7 @@ function gerarExemplo(){
 }
 function vazio(){
  const h=hoje(),ym=h.slice(0,7);
- const st={v:1,exemplo:false,config:baseConfig(),meses:{[ym]:novoMes()},semanas:[{inicio:semAnterior(),dados:{}}],ff:{snaps:[{id:uid(),data:h,datas:genDatas(h,5),saldos:{},aux:{}}]},dre:{}};
+ const st={v:1,exemplo:false,config:baseConfig(),meses:{[ym]:novoMes()},semanas:[{inicio:semAnterior(),dados:{}}],ff:{snaps:[{id:uid(),data:segunda(h),datas:genSegundas(h),saldos:{},aux:{}}]},dre:{}};
  for(const e of EIDS){const i=idealFor(e);st.dre[e]={atual:{...i,cmv:st.config.metaCMV[e]},ideal:i,meses:[ym],vals:{},contratos:[],ativos:[]}}
  return st;
 }
@@ -536,13 +538,13 @@ function Mensal({st,upd,emps,ask,toast,pdf}){
 }
 
 /* ---------- Módulo 4: Fluxo de caixa ---------- */
-function Caixa({st,upd,emps,ask,toast}){
+function Caixa({st,upd,emps,ask,toast,pdf}){
  const snaps=snapsOrd(st);const [id,setId]=useState(snaps[snaps.length-1]?.id);
  const snap=snaps.find(s=>s.id===id)||snaps[snaps.length-1];
- const [nd,setNd]=useState(hoje());const [step,setStep]=useState(5);const [nc,setNc]=useState('');
+ const [nd,setNd]=useState(()=>segunda(hoje()));const [nc,setNc]=useState('');const ndSeg=nd?segunda(nd):'';
  useEffect(()=>{if(!snaps.find(s=>s.id===id))setId(snaps[snaps.length-1]?.id)},[snaps.length]);
- const nova=()=>{const nid=uid();upd(s=>{const base=s.ff.snaps.find(x=>x.id===snap?.id);const datas=genDatas(nd,+step||5);const sn={id:nid,data:nd,datas,saldos:{},aux:structuredClone(base?.aux||{})};
-   for(const e of EIDS){sn.saldos[e]={};for(const d of datas){const v=base?.saldos?.[e]?.[d];if(v!=null)sn.saldos[e][d]=v}}s.ff.snaps.push(sn)});setId(nid);toast(`Fotografia de ${fdl(nd)} criada (saldos copiados nas datas coincidentes)`)};
+ const nova=()=>{const nid=uid();const nd=ndSeg;if(snaps.some(x=>x.data===nd)){toast(`Já existe uma fotografia de ${fdl(nd)}`);setId(snaps.find(x=>x.data===nd).id);return}upd(s=>{const base=s.ff.snaps.find(x=>x.id===snap?.id);const datas=genSegundas(nd);const sn={id:nid,data:nd,datas,saldos:{},aux:structuredClone(base?.aux||{})};
+   for(const e of EIDS){sn.saldos[e]={};for(const d of datas){const v=base?.saldos?.[e]?.[d];if(v!=null)sn.saldos[e][d]=v}}s.ff.snaps.push(sn)});setId(nid);toast(`Fotografia de segunda ${fdl(nd)} criada com 5 segundas (saldos copiados nas datas coincidentes)`)};
  if(!snap)return <Card title="Nenhuma fotografia de caixa"><button className="btn pri" onClick={nova}>Criar fotografia</button></Card>;
  const datas=[...snap.datas].sort();const ser=ffSerie(snap,emps);const serAll=ffSerie(snap,EIDS);
  const setV=(e,d,v)=>upd(s=>{const sn=s.ff.snaps.find(x=>x.id===snap.id);(sn.saldos[e]||(sn.saldos[e]={}))[d]=v});
@@ -554,11 +556,26 @@ function Caixa({st,upd,emps,ask,toast}){
  const negs=ser.filter(r=>r[consK]!=null&&r[consK]<0);
  const chart=ser.map(r=>{const o={n:fd(r.d)};if(grupo)o['Consolidado']=r.cons;for(const e of emps)o[EMAP[e].curto]=r[e];return o});
  const mkDot=(c)=>p=>{const {cx,cy,value,index,dataKey}=p;if(value==null||cx==null)return <g key={`${dataKey}-${index}`}/>;return <circle key={`${dataKey}-${index}`} cx={cx} cy={cy} r={value<0?5:2.5} fill={value<0?'#d32f2f':c} stroke={value<0?'#fff':'none'}/>};
- const auxCols=[['emp','Empréstimos / 13º'],['apo','Aportes'],['lim','Limite de compra'],['meta','Meta fat. mês']];
+ const auxCols=[['emp','Empréstimos / 13º'],['atr','Contas atrasadas'],['apo','Aportes'],['lim','Limite de compra'],['meta','Meta fat. mês']];
+ const relatorio=()=>{if(!pdf){toast('Download de arquivos indisponível aqui');return}
+  const neg=c=>({content:brl0(c),styles:{textColor:[196,43,28],fontStyle:'bold'}});const cel=v=>v==null?'—':v<0?neg(v):brl0(v);const B=c=>({content:c,styles:{fontStyle:'bold'}});
+  const hd=['Empresa',...datas.map(d=>`${fd(d)} ${DSEM[wdi(d)]}`)];
+  const body=[...(grupo?[[B('Consolidado'),...ser.map(r=>r.cons==null?'—':r.cons<0?neg(r.cons):B(brl0(r.cons)))]]:[]),...emps.map(e=>[EMAP[e].nome,...datas.map(d=>cel(snap.saldos?.[e]?.[d]))])];
+  const aux=[...emps.map(e=>[EMAP[e].nome,...auxCols.map(([k])=>brl0(snap.aux?.[e]?.[k]||0))]),...(grupo?[[B('Total'),...auxCols.map(([k])=>B(brl0(sum(emps,e=>snap.aux?.[e]?.[k]))))]]:[])];
+  const cons=ser.filter(r=>r[consK]!=null);const min=cons.reduce((m,r)=>m==null||r[consK]<m[consK]?r:m,null);
+  const nomeV=grupo?(emps.length===EIDS.length?'Grupo B&A':emps.map(e=>EMAP[e].curto).join(', ')):EMAP[emps[0]].nome;
+  const linhas=[{t:negs.length?`Caixa ${grupo?'consolidado ':''}fica negativo em ${fdl(negs[0].d)} (${brl0(negs[0][consK])})`:`Caixa ${grupo?'consolidado ':''}positivo em todas as datas da fotografia`,b:1,size:11,cor:negs.length?'neg':'pos'},
+   ...(min?[{t:`Menor saldo ${grupo?'consolidado ':''}: ${brl0(min[consK])} em ${fdl(min.d)} · saldo na última data (${fdl(cons[cons.length-1].d)}): ${brl0(cons[cons.length-1][consK])}`}]:[]),
+   {t:`Contas atrasadas: ${brl0(sum(emps,e=>snap.aux?.[e]?.atr))} · Empréstimos / 13º: ${brl0(sum(emps,e=>snap.aux?.[e]?.emp))} · Aportes: ${brl0(sum(emps,e=>snap.aux?.[e]?.apo))}`}];
+  const negLin=[];for(const e of emps)for(const d of datas){const v=snap.saldos?.[e]?.[d];if(v!=null&&v<0)negLin.push([EMAP[e].nome,`${fdl(d)} (${DSEM[wdi(d)]})`,neg(v)])}
+  const secoes=[{titulo:'Saldo projetado por data',nota:'Datas fixas nas segundas-feiras; colunas de meio de semana incluídas manualmente aparecem com o dia.',head:hd,body,cols:{0:{halign:'left',cellWidth:120}}},
+   {titulo:'Itens auxiliares',head:['Empresa',...auxCols.map(x=>x[1])],body:aux,cols:{0:{halign:'left',cellWidth:120}}},
+   ...(negLin.length?[{titulo:'Datas com saldo negativo',head:['Empresa','Data','Saldo'],body:negLin,cols:{0:{halign:'left'},1:{halign:'left'}}}]:[])];
+  pdf(`Fluxo de caixa ${nomeV} ${snap.data}.pdf`,{titulo:`Fluxo de caixa - fotografia de ${fdl(snap.data)}`,sub:`${nomeV} · ${datas.length} datas, de ${fdl(datas[0])} a ${fdl(datas[datas.length-1])} · gerado em ${fdl(hoje())}`,rodape:'Fluxo de caixa 45 dias',paisagem:datas.length>6,linhas,secoes})};
  return <div className="grid gap-4">
   <div className="flex flex-wrap gap-2 items-end justify-between pt-2">
-   <div><p className="mu text-[13px]">Fluxo de caixa futuro · horizonte de 45 dias</p><h2 className="text-[30px] font-extrabold">{negs.length?<>Caixa {grupo?'consolidado ':''}fica <span className="neg">negativo em {fd(negs[0].d)}</span></>:<>Caixa {grupo?'consolidado ':''}positivo nos 45 dias</>}</h2></div>
-   <div className="flex flex-wrap gap-2 items-center"><Sel label="Fotografia de" value={snap.id} onChange={setId}>{snaps.map(s=><option key={s.id} value={s.id}>{fdl(s.data)}</option>)}</Sel><button className="btn" onClick={rmSnap} aria-label="Excluir fotografia"><Ic n="Trash2"/></button></div>
+   <div><p className="mu text-[13px]">Fluxo de caixa futuro · horizonte de 45 dias</p><h2 className="text-[30px] font-extrabold">{negs.length?<>Caixa {grupo?'consolidado ':''}fica <span className="neg">negativo em {fd(negs[0].d)}</span></>:<>Caixa {grupo?'consolidado ':''}positivo em todas as datas</>}</h2></div>
+   <div className="flex flex-wrap gap-2 items-center"><Sel label="Fotografia de" value={snap.id} onChange={setId}>{snaps.map(s=><option key={s.id} value={s.id}>{fdl(s.data)}</option>)}</Sel><button className="btn" onClick={relatorio}><Ic n="FileDown"/>Relatório PDF</button><button className="btn" onClick={rmSnap} aria-label="Excluir fotografia"><Ic n="Trash2"/></button></div>
   </div>
   <Card title="Evolução do saldo projetado" sub="Pontos vermelhos marcam saldo negativo">
    <Chart h={280}><LineChart data={chart} margin={{top:5,right:10,left:5,bottom:0}}><CartesianGrid stroke="var(--ln)" vertical={false}/><XAxis dataKey="n" tick={axTick} stroke="var(--ln)"/><YAxis tickFormatter={kbrl} tick={axTick} width={74} stroke="var(--ln)"/><Tooltip formatter={v=>brl(v)} contentStyle={ttStyle}/><Legend wrapperStyle={{fontSize:12}}/><ReferenceLine y={0} stroke="#d32f2f" strokeDasharray="4 3"/>
@@ -567,17 +584,17 @@ function Caixa({st,upd,emps,ask,toast}){
   </Card>
   <Card title={`Grade de saldos · fotografia de ${fdl(snap.data)}`} sub="Saldo projetado de cada unidade por data; consolidado soma automaticamente"
    right={<><input type="date" className="fld" value={nc} onChange={e=>setNc(e.target.value)} aria-label="Nova data"/><button className="btn" onClick={addCol} disabled={!nc}><Ic n="Plus"/>Coluna</button></>}>
-   <div className="scroll"><table className="t"><thead><tr><th className="stk">Empresa</th>{datas.map(d=><th key={d} style={{minWidth:110}}><span className="inline-flex items-center gap-1">{fd(d)}<button className="mu hover:text-[color:var(--acc)]" onClick={()=>rmCol(d)} aria-label={`Remover ${fd(d)}`}><Ic n="X" s={12}/></button></span><div className="font-normal text-[11px]">+{difD(snap.data,d)}d</div></th>)}{auxCols.map(([k,l])=><th key={k} className={k==='emp'?'sep':''} style={{minWidth:120}}>{l}</th>)}</tr></thead>
+   <div className="scroll"><table className="t"><thead><tr><th className="stk">Empresa</th>{datas.map(d=><th key={d} style={{minWidth:110}}><span className="inline-flex items-center gap-1">{fd(d)}<button className="mu hover:text-[color:var(--acc)]" onClick={()=>rmCol(d)} aria-label={`Remover ${fd(d)}`}><Ic n="X" s={12}/></button></span><div className={`font-normal text-[11px] ${wdi(d)?'acc':''}`}>{DSEM[wdi(d)]} · +{difD(snap.data,d)}d</div></th>)}{auxCols.map(([k,l])=><th key={k} className={k==='emp'?'sep':''} style={{minWidth:120}}>{l}</th>)}</tr></thead>
    <tbody>
     <tr className="tt hl"><td className="stk">Saldo consolidado do grupo</td>{serAll.map(r=><td key={r.d} className={r.cons<0?'neg negb':''}>{brl0(r.cons)}</td>)}{auxCols.map(([k])=><td key={k} className={k==='emp'?'sep':''}>{brl0(sum(EIDS,e=>snap.aux?.[e]?.[k]))}</td>)}</tr>
     {emps.map(e=><tr key={e}><td className="stk"><span className="inline-flex items-center"><Dot c={EMAP[e].cor}/>{EMAP[e].nome}</span></td>{datas.map(d=>{const v=snap.saldos?.[e]?.[d];return <td key={d} className={v<0?'neg negb':''}><NumIn value={v??null} onChange={nv=>setV(e,d,nv)} title={`Saldo ${EMAP[e].nome} ${fd(d)}`}/></td>})}
      {auxCols.map(([k,l])=><td key={k} className={k==='emp'?'sep':''}><NumIn value={snap.aux?.[e]?.[k]??null} onChange={v=>setA(e,k,v)} title={`${l} ${EMAP[e].nome}`}/></td>)}</tr>)}
    </tbody></table></div>
   </Card>
-  <Card title="Nova fotografia" sub="Cria uma análise numa nova data, com colunas no horizonte de 45 dias; copia os saldos das datas que coincidem com a fotografia selecionada">
-   <div className="flex flex-wrap gap-3 items-end"><label className="grid gap-1 text-[13px]"><span className="mu">Data da análise</span><input type="date" className="fld" value={nd} onChange={e=>setNd(e.target.value)}/></label>
-    <label className="grid gap-1 text-[13px]"><span className="mu">Intervalo entre colunas (dias)</span><input type="number" min="1" max="45" className="fld w-28" value={step} onChange={e=>setStep(e.target.value)}/></label>
-    <button className="btn pri" onClick={nova} disabled={!nd}><Ic n="Camera"/>Criar fotografia</button></div>
+  <Card title="Nova fotografia" sub="A fotografia é sempre na segunda-feira e cria 5 colunas fixas: a segunda escolhida e as 4 seguintes. Para incluir um dia de meio de semana, use + Coluna na grade. Copia os saldos e itens auxiliares das datas que coincidem com a fotografia selecionada.">
+   <div className="flex flex-wrap gap-3 items-end"><label className="grid gap-1 text-[13px]"><span className="mu">Semana da análise</span><input type="date" className="fld" value={nd} onChange={e=>setNd(e.target.value)}/></label>
+    <button className="btn pri" onClick={nova} disabled={!nd}><Ic n="Camera"/>Criar fotografia de segunda {fd(ndSeg)}</button></div>
+   {nd&&<p className="mu text-[12px] mt-2">Colunas: {genSegundas(ndSeg).map(fd).join(' · ')}{nd!==ndSeg?` (a data escolhida, ${fdl(nd)}, foi ajustada para a segunda da semana)`:''}</p>}
   </Card>
  </div>;
 }
